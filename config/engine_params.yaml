@@ -1,0 +1,107 @@
+# Every numeric threshold used by orbital_lab lives here, never in .py files.
+sentinel2:
+  stac_url: https://earth-search.aws.element84.com/v1/search
+  collection: sentinel-2-l2a
+  reflectance_scale: 0.0001
+  boa_offset: -0.1                 # Baseline 04.00+, applied only if not already applied upstream
+  baseline_with_offset: 4.0
+  scl_clear_classes: [4, 5, 6]     # vegetation, bare soil, water
+  ring_inner_m: 100.0
+  ring_outer_m: 400.0
+  ring_clear_min: 0.85
+  max_core_nodata_ratio: 0.01
+  publication_latency_hours: 6.0
+  max_window_bytes: 250000         # decoded pixels per pass, all bands together
+  read_concurrency: 32
+optical:
+  tai_off: 0.08
+  tai_on: 0.32
+  b12_peak_min: 0.35
+  b12_ramp_start: 0.20             # ordinary ground and roofs reach about this; the B12 ramp starts here
+  b12_floor: 0.10                  # ignore dark pixels, where the TAI ratio is only noise
+  # The two gates below were tuned on 2021 windows only (Hayden, Miami, Dearborn, Cleveland, Gijon) and then
+  # frozen before any validation plant was scored. Do not retune them on validation plants. See DIAGNOSTICS.md.
+  nhi_swir_min: 0.30               # (B12 - B11) / (B12 + B11): idle Hayden median 0.01, Cleveland C-6 median 0.56
+  delta_b12_min: 0.10              # B12 above the 90th percentile of the ring
+  delta_b12_ring_percentile: 90.0
+state_space:
+  staleness_days_max: 1
+  swir_half_width: 0.05
+  viirs_min_frp_mw: 1.5
+  viirs_mid_floor: 0.85
+  viirs_low_floor: 0.70
+  viirs_radius_km: 1.5
+  so2_prev_weight: 0.75
+  so2_new_weight: 0.25
+  so2_half_width: 0.15
+  hold_low_step: 0.06              # nothing observed: mid stays put, only the range widens each day
+  hold_high_step: 0.04
+  initial_low: 0.0
+  initial_mid: 0.50                # neutral start; the earlier 0.80 assumed a running furnace
+  initial_high: 1.0
+so2:
+  half_cone_deg: 30.0
+  wind_speed_min_ms: 1.5
+  solar_hour_start: 9.0
+  solar_hour_end: 17.0
+  trailing_days: 7
+  min_valid_hours: 4
+  upwind_offset_min_deg: 90.0
+  min_reference_delta: 1.0         # below this known-on excess, the monitor cannot see the plant
+  eea_utc_offset_hours: 1          # EEA files are stamped UTC+1
+  utd_publication_latency_hours: 3.0
+wind:
+  asos_max_km: 35.0                # farther airports fall back to Open-Meteo ERA5
+  knots_to_ms: 0.514444
+  era5_publication_latency_hours: 120.0
+  asos_publication_latency_hours: 1.0
+atlas:
+  window_start: 2025-12-01
+  window_end: 2026-11-30
+  min_clear_passes: 6
+  tier1_tai_p90_min: 0.60          # running benchmark sites reach 0.93+, closed Hayden 0.46, idle Dearborn 0.48
+  tier1_b12_p90_min: 0.35
+  tier1_heat_p90_min: 0.50         # gated heat score, so sunlit desert alone cannot reach Tier 1
+  tier2_so2_max_km: 10.0
+a2:
+  adsb:
+    archive_start: 2023-11-19      # nothing earlier is ever requested
+    max_payload_mb: 25             # hard cap per archive day
+    sample_every_days: 5           # one day in five, cycling through all weekdays
+    snapshot_hours_utc: [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 0, 1, 2, 3, 4, 5]   # 06:00 to 22:00 in Seattle (winter)
+    snapshot_bytes: 210000
+    parallel_days: 6
+    low_height_ft: 800             # this low within field_radius_km counts as at the field
+    publication_latency_hours: 24.0
+    region: {lat: 47.6, lon: -121.5, radius_km: 500}   # test flights are counted only when seen in the Northwest
+    flight_gap_minutes: 95         # a longer silence starts a new flight
+    delivery_min_km: 300           # a delivery must be seen this far from the field the same day
+    new_build_types: [B37M, B38M, B39M, B3XM, B788, B789, B78X, B778, B779, B77L, B77W, B762, B763, B764]
+    # Airlines that use these four fields routinely: cargo at Boeing Field, passengers at Paine Field. United and Southwest
+    # are not here: their flights from Boeing Field start with an aircraft not seen elsewhere that day, so they are deliveries.
+    regular_operators: [UPS, FDX, GTI, CKS, ABX, ATN, ASA, QXE, SKW, FFT]
+    min_detection_share: 0.05
+    rolling_days: 14
+  sar:
+    archive_start: 2017-01-01
+    stac_url: https://planetarycomputer.microsoft.com/api/stac/v1/search
+    collection: sentinel-1-rtc
+    erosion_m: 30.0
+    min_enl: 600.0
+    cell_area_m2: 459.0
+    single_pixel_enl: 4.4
+    min_valid_share: 0.98
+    min_history_passes: 12         # earlier dry passes on the same orbit needed before a Z-score is given
+    trend_days: 90                 # chart line only
+    publication_latency_hours: 24.0
+    max_window_bytes: 250000
+    read_concurrency: 32
+  dry_gate:
+    hours_before: 6
+    max_precip_mm: 0.5
+    max_snowfall_cm: 0.0
+    max_snow_depth_m: 0.0
+    min_temp_c: 1.0
+  chart_events:
+    - {date: 2024-09-13, label: "Machinists strike begins"}
+    - {date: 2024-11-04, label: "Strike ends"}

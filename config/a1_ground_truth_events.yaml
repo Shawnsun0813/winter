@@ -1,0 +1,149 @@
+# A1 deep benchmark cohort: 8 sites with known outages.
+# lat/lon = the furnace or smelter that is measured. spec_lat/spec_lon = the coordinate written in SPEC.md, kept for audit.
+# viirs_isolates_unit = false where a second furnace stands inside the same 375 m VIIRS pixel; detections are then logged, not used.
+# running_reference = a period when the unit was known (or assumed) to run. It calibrates SO2 and the satellite hit rate.
+# 60 m x 60 m boxes on single furnaces, used by `unit-check` to test whether 20 m Sentinel-2 can tell neighbours apart.
+# Burns Harbor centres are OpenStreetMap furnace objects, checked on NAIP aerial photos (2025-08-01). No map object marks
+# the Dearborn furnace, so its two boxes sit on the two places that glowed most in 2021, before any benchmark date.
+unit_groups:
+  - group: BURNS_HARBOR_C_VS_D
+    window: {start: 2025-01-01, end: 2026-12-30}
+    units:
+      - {unit_id: CLF_BURNS_HARBOR_BFC_BOX, lat: 41.63626, lon: -87.14110, side_m: 60}
+      - {unit_id: CLF_BURNS_HARBOR_BFD_BOX, lat: 41.63749, lon: -87.14103, side_m: 60}
+      - {unit_id: CLF_BURNS_HARBOR_BETWEEN_C_AND_D, lat: 41.63688, lon: -87.14107, side_m: 60}
+  - group: DEARBORN_FURNACE_LINE
+    window: {start: 2025-01-01, end: 2025-12-31}
+    units:
+      - {unit_id: CLF_DEARBORN_SOUTH_BOX, lat: 42.30274, lon: -83.15576, side_m: 60}
+      - {unit_id: CLF_DEARBORN_NORTH_BOX, lat: 42.30515, lon: -83.15715, side_m: 60}
+sites:
+  - site_id: MT_ASTURIAS_BF_B
+    name: ArcelorMittal Asturias, blast furnace B
+    chart_note: "measured at Gijon (Verina), where the furnace stands"
+    lat: 43.52463
+    lon: -5.73583
+    spec_lat: 43.5554
+    spec_lon: -5.9045
+    coordinate_note: >-
+      spec_lat/spec_lon is the first SPEC coordinate, the Aviles works, which has no blast furnace. Blast furnace B stands
+      at Gijon (Verina), about 14 km east (OpenStreetMap object "horno alto B"). The approximate point given on 2026-12-31
+      (43.5435, -5.7010) is 3.5 km from the furnace: 0 of 37 clear passes were hot there, against 18 of 22 here while running.
+    core_radius_m: 100
+    window: {start: 2025-06-01, end: 2026-05-01}
+    running_reference: {start: 2025-01-01, end: 2025-05-31}
+    so2: {source: eea, country: ES, station: SP_33024099_1_38, name: ES2132A, lat: 43.5427, lon: -5.7093}
+    asos_station: LEAS
+    viirs_isolates_unit: false
+    firms_region: Europe
+    equity: [{effective_from: 2000-01-01, equity_share: 1.0}]
+    events:
+      - {date: 2025-09-30, label: "First restart attempt fails (late Sep)", source: "Spanish press via web search; exact day not published"}
+      - {date: 2025-12-11, label: "Trade press reports repeated failed restarts", source: "https://gmk.center/en/news/arcelormittal-makes-new-attempts-to-restart-blast-furnace-b-at-its-plant-in-gijon/"}
+      - {date: 2026-02-13, label: "Company announces cold shutdown", source: "https://www.steelorbis.com/steel-news/latest-news/arcelormittal-spain-to-carry-out-cold-shutdown-of-bf-b-at-gijn-after-failed-restart-1436335.htm"}
+  - site_id: CLF_BURNS_HARBOR_BFC
+    name: Cleveland-Cliffs Burns Harbor, blast furnace C
+    chart_note: "25 Dec heat sits between furnaces C and D, so it does not prove C is running"
+    lat: 41.63633
+    lon: -87.14110
+    spec_lat: 41.6300
+    spec_lon: -87.1450
+    coordinate_note: SPEC coordinate is the plant centre. Furnace C is 0.8 km north-east (OpenStreetMap "Blast Furnace C").
+    core_radius_m: 65        # furnace D is only 137 m north, so a wider circle would mix the two
+    window: {start: 2026-12-01, end: 2026-12-30}
+    running_reference: {start: 2026-06-01, end: 2026-11-30}
+    so2: {source: epa, station: 18-127-0028, name: Burns Harbor Site 1, lat: 41.635404, lon: -87.150567}
+    asos_station: GYY
+    viirs_isolates_unit: false
+    firms_region: USA_contiguous_and_Hawaii
+    equity: [{effective_from: 2000-01-01, equity_share: 1.0}]
+    events:
+      - {date: 2026-12-18, label: "Molten iron leak, furnace C offline", source: "https://www.steelorbis.com/steel-news/latest-news/cleveland-cliffs-blast-furnace-c-at-burns-harbor-remains-offline-after-molten-iron-leak-1499572.htm"}
+  - site_id: CLF_CLEVELAND_C6
+    name: Cleveland-Cliffs Cleveland, blast furnace C-6
+    lat: 41.46311
+    lon: -81.67543
+    core_radius_m: 65
+    window: {start: 2024-09-15, end: 2025-07-31}
+    running_reference: {start: 2025-08-15, end: 2025-12-31}
+    so2: {source: epa, station: 39-035-0038, name: St Theodosius, lat: 41.477011, lon: -81.682383}
+    asos_station: CLE
+    viirs_isolates_unit: false
+    firms_region: USA_contiguous_and_Hawaii
+    equity: [{effective_from: 2000-01-01, equity_share: 1.0}]
+    events:
+      - {date: 2025-07-18, label: "Planned full restart of C-6", source: "https://www.steelmarketupdate.com/2025/03/25/cliffs-to-idle-dearborn-blast-furnace-and-restart-cleveland-furnace-by-july"}
+  - site_id: CLF_DEARBORN_BF
+    name: Cleveland-Cliffs Dearborn, blast furnace C
+    lat: 42.3035
+    lon: -83.1570
+    core_radius_m: 250       # furnace position inferred from Sentinel-2 heat, not from a map object
+    window: {start: 2025-07-01, end: 2025-12-31}
+    running_reference: {start: 2025-01-01, end: 2025-06-30}
+    so2: {source: epa, station: 26-163-0099, name: Trinity St Marks, lat: 42.295824, lon: -83.129431}
+    asos_station: DTW
+    viirs_isolates_unit: true
+    firms_region: USA_contiguous_and_Hawaii
+    equity: [{effective_from: 2000-01-01, equity_share: 1.0}]
+    events:
+      - {date: 2025-07-18, label: "Indefinite idle begins", source: "https://news.bloomberglaw.com/us-law-week/cliffs-to-idle-facilities-at-dearborn-plant-lay-off-600-workers"}
+  - site_id: FCX_MIAMI_AZ
+    name: Freeport-McMoRan Miami smelter
+    lat: 33.4155
+    lon: -110.8585
+    core_radius_m: 700
+    window: {start: 2025-01-01, end: 2025-04-30}
+    running_reference: {start: 2022-01-01, end: 2022-12-31}
+    so2: {source: epa, station: 04-007-0011, name: Miami Jones Ranch, lat: 33.3855, lon: -110.867267}
+    asos_station: null       # nearest airport is 74 km away, so ERA5 wind is used
+    viirs_isolates_unit: true
+    firms_region: USA_contiguous_and_Hawaii
+    equity: [{effective_from: 2000-01-01, equity_share: 1.0}]
+    events:
+      - {date: 2025-01-01, label: "Q1 2025 major turnaround ($73M charge)", source: "SPEC.md section 2, not independently checked"}
+  - site_id: ASARCO_HAYDEN_AZ
+    name: ASARCO Hayden smelter
+    chart_note: "idle for years, and now reads cold as it should"
+    lat: 33.0040
+    lon: -110.7790
+    core_radius_m: 700
+    window: {start: 2025-01-01, end: 2025-12-31}
+    running_reference: {start: 2018-01-01, end: 2018-12-31}
+    so2: {source: epa, station: 04-007-1001, name: Hayden Old Jail, lat: 33.006179, lon: -110.785797}
+    asos_station: null
+    viirs_isolates_unit: true
+    firms_region: USA_contiguous_and_Hawaii
+    equity: [{effective_from: 2000-01-01, equity_share: 1.0}]
+    events: []
+  - site_id: FCX_ATLANTIC_HUELVA
+    name: Atlantic Copper Huelva smelter
+    chart_note: "roof hides the heat; SO2 drives the line"
+    lat: 37.2275
+    lon: -6.9480
+    core_radius_m: 700
+    window: {start: 2022-04-01, end: 2022-06-30}
+    running_reference: {start: 2022-01-01, end: 2022-03-31}
+    so2: {source: eea, country: ES, station: SP_21041015_1_38, name: ES1328A, lat: 37.2526, lon: -6.9422}
+    asos_station: null
+    viirs_isolates_unit: true
+    firms_region: Europe
+    equity: [{effective_from: 2000-01-01, equity_share: 1.0}]
+    events:
+      - {date: 2022-04-01, label: "Q2 2022 78-day turnaround", source: "SPEC.md section 2, not independently checked"}
+  - site_id: FCX_GRESIK_PT_SMELTING
+    name: PT Smelting Gresik
+    chart_note: "never looks hot, even when running"
+    lat: -7.13666
+    lon: 112.63921
+    core_radius_m: 700
+    window: {start: 2023-05-01, end: 2023-07-31}
+    running_reference: {start: 2023-08-15, end: 2023-12-31}
+    so2: null                # no open hourly monitor feed for Indonesia
+    asos_station: WARR
+    viirs_isolates_unit: true
+    firms_region: SouthEast_Asia
+    equity:
+      - {effective_from: 2000-01-01, effective_to: 2024-06-29, equity_share: 0.1926}
+      - {effective_from: 2024-06-30, equity_share: 0.3218}
+    events:
+      - {date: 2023-05-01, label: "May-July 2023 72-day tie-in shutdown", source: "SPEC.md section 2, not independently checked"}

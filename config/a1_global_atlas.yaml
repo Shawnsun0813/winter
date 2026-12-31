@@ -1,0 +1,652 @@
+# A1 global atlas: 50 plants (31 steel blast-furnace sites, 19 primary copper smelters). No mainland China plants.
+# Steel plants and furnace status: Global Energy Monitor, Global Iron and Steel Tracker wiki pages, CC BY 4.0, read 2026-12-31.
+# Smelter list: USGS Open-File Report 03-075 (public domain); its coordinates are rough or wrong, so positions were
+# re-located with OpenStreetMap (ODbL) and Sentinel-2. Kansanshi (built after 2003) is an addition.
+# so2_station: nearest open monitor (US: EPA AQS active since 2025-12; Europe: EEA reporting SO2 in 2022 or later). null = no open feed integrated.
+plants:
+- plant_id: CLF_BURNS_HARBOR
+  name: Cleveland-Cliffs Burns Harbor
+  country: US
+  region: North America
+  type: steel_blast_furnace
+  lat: 41.63695
+  lon: -87.1411
+  core_radius_m: 1000
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: BF C, D operating
+  so2_station:
+    id: 18-127-0028
+    network: EPA_AQS
+    lat: 41.6354
+    lon: -87.15057
+- plant_id: CLF_CLEVELAND
+  name: Cleveland-Cliffs Cleveland
+  country: US
+  region: North America
+  type: steel_blast_furnace
+  lat: 41.46316
+  lon: -81.67474
+  core_radius_m: 1000
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: BF 5, 6 operating
+  so2_station:
+    id: 39-035-0038
+    network: EPA_AQS
+    lat: 41.47701
+    lon: -81.68238
+- plant_id: CLF_DEARBORN
+  name: Cleveland-Cliffs Dearborn
+  country: US
+  region: North America
+  type: steel_blast_furnace
+  lat: 42.3035
+  lon: -83.157
+  core_radius_m: 1000
+  coordinate_source: USGS OFR 03-075 listing, position refined on Sentinel-2
+  status_note: BF C mothballed
+  so2_station:
+    id: 26-163-0099
+    network: EPA_AQS
+    lat: 42.29582
+    lon: -83.12943
+- plant_id: CLF_INDIANA_HARBOR
+  name: Cleveland-Cliffs Indiana Harbor
+  country: US
+  region: North America
+  type: steel_blast_furnace
+  lat: 41.669553
+  lon: -87.438429
+  core_radius_m: 1200
+  coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
+  status_note: BF 7 operating; 3, 4 mothballed
+  so2_station:
+    id: 18-089-0034
+    network: EPA_AQS
+    lat: 41.6535
+    lon: -87.43556
+- plant_id: CLF_MIDDLETOWN
+  name: Cleveland-Cliffs Middletown
+  country: US
+  region: North America
+  type: steel_blast_furnace
+  lat: 39.488589
+  lon: -84.386197
+  core_radius_m: 1200
+  coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
+  status_note: BF 3 operating
+  so2_station:
+    id: 39-017-0020
+    network: EPA_AQS
+    lat: 39.47244
+    lon: -84.39495
+- plant_id: USS_GARY
+  name: U.S. Steel Gary Works
+  country: US
+  region: North America
+  type: steel_blast_furnace
+  lat: 41.6165
+  lon: -87.3277
+  core_radius_m: 1000
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: BF 4, 6, 8, 14 operating
+  so2_station:
+    id: 18-089-0022
+    network: EPA_AQS
+    lat: 41.60666
+    lon: -87.30494
+- plant_id: USS_EDGAR_THOMSON
+  name: U.S. Steel Edgar Thomson
+  country: US
+  region: North America
+  type: steel_blast_furnace
+  lat: 40.39346
+  lon: -79.85542
+  core_radius_m: 1000
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: BF 1, 3 operating
+  so2_station:
+    id: 42-003-1301
+    network: EPA_AQS
+    lat: 40.40233
+    lon: -79.86097
+- plant_id: USS_GRANITE_CITY
+  name: U.S. Steel Granite City
+  country: US
+  region: North America
+  type: steel_blast_furnace
+  lat: 38.6948
+  lon: -90.128
+  core_radius_m: 1000
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: BF B operating; A mothballed
+  so2_station:
+    id: 29-510-0085
+    network: EPA_AQS
+    lat: 38.65643
+    lon: -90.19835
+- plant_id: AM_DOFASCO
+  name: ArcelorMittal Dofasco
+  country: CA
+  region: North America
+  type: steel_blast_furnace
+  lat: 43.269255
+  lon: -79.804858
+  core_radius_m: 1200
+  coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
+  status_note: BF 2, 4 operating; 3 mothballed
+  so2_station: null
+- plant_id: AM_LAZARO_CARDENAS
+  name: ArcelorMittal Lazaro Cardenas
+  country: MX
+  region: North America
+  type: steel_blast_furnace
+  lat: 17.930688
+  lon: -102.201498
+  core_radius_m: 1200
+  coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
+  status_note: BF 1 operating
+  so2_station: null
+- plant_id: AM_TUBARAO
+  name: ArcelorMittal Tubarao
+  country: BR
+  region: South America
+  type: steel_blast_furnace
+  lat: -20.253447
+  lon: -40.242298
+  core_radius_m: 1200
+  coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
+  status_note: BF 1-3 operating
+  so2_station: null
+- plant_id: TERNIUM_SANTA_CRUZ
+  name: Ternium Brasil Santa Cruz
+  country: BR
+  region: South America
+  type: steel_blast_furnace
+  lat: -22.912549
+  lon: -43.741614
+  core_radius_m: 1200
+  coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
+  status_note: BF 1, 2 operating
+  so2_station: null
+- plant_id: AM_GIJON
+  name: ArcelorMittal Asturias (Gijon)
+  country: ES
+  region: Europe
+  type: steel_blast_furnace
+  lat: 43.5255
+  lon: -5.7345
+  core_radius_m: 1000
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: BF A, B operating
+  so2_station:
+    id: ES2132A
+    network: EEA
+    lat: 43.5427
+    lon: -5.7093
+- plant_id: AM_GHENT
+  name: ArcelorMittal Gent
+  country: BE
+  region: Europe
+  type: steel_blast_furnace
+  lat: 51.17038
+  lon: 3.80286
+  core_radius_m: 1000
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: BF A, B operating
+  so2_station:
+    id: BETR721
+    network: EEA
+    lat: 51.089
+    lon: 3.7161
+- plant_id: AM_DUNKIRK
+  name: ArcelorMittal Dunkerque
+  country: FR
+  region: Europe
+  type: steel_blast_furnace
+  lat: 51.041274
+  lon: 2.292948
+  core_radius_m: 1200
+  coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
+  status_note: BF 3, 4 operating; 2 mothballed
+  so2_station:
+    id: FR10017
+    network: EEA
+    lat: 51.0328
+    lon: 2.3324
+- plant_id: AM_FOS
+  name: ArcelorMittal Fos-sur-Mer
+  country: FR
+  region: Europe
+  type: steel_blast_furnace
+  lat: 43.43424
+  lon: 4.8892
+  core_radius_m: 1000
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: BF 1, 2 operating
+  so2_station:
+    id: FR03043
+    network: EEA
+    lat: 43.3053
+    lon: 5.3947
+- plant_id: TK_DUISBURG
+  name: thyssenkrupp Steel Duisburg
+  country: DE
+  region: Europe
+  type: steel_blast_furnace
+  lat: 51.50579
+  lon: 6.73967
+  core_radius_m: 1000
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: BF 1, 2, 8 operating; 9 mothballed
+  so2_station:
+    id: NL00722
+    network: EEA
+    lat: 52.0918
+    lon: 6.6054
+- plant_id: VOEST_LINZ
+  name: voestalpine Linz
+  country: AT
+  region: Europe
+  type: steel_blast_furnace
+  lat: 48.27754
+  lon: 14.33339
+  core_radius_m: 1000
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: BF 5, 6, A operating
+  so2_station:
+    id: AT4S416
+    network: EEA
+    lat: 48.2733
+    lon: 14.3148
+- plant_id: TATA_IJMUIDEN
+  name: Tata Steel IJmuiden
+  country: NL
+  region: Europe
+  type: steel_blast_furnace
+  lat: 52.47874
+  lon: 4.59021
+  core_radius_m: 1000
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: BF 6, 7 operating
+  so2_station:
+    id: NL00553
+    network: EEA
+    lat: 52.494
+    lon: 4.602
+- plant_id: ADI_TARANTO
+  name: Acciaierie d'Italia Taranto
+  country: IT
+  region: Europe
+  type: steel_blast_furnace
+  lat: 40.508993
+  lon: 17.207589
+  core_radius_m: 1200
+  coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
+  status_note: BF 2, 4 operating; 1 mothballed; 5 retired
+  so2_station:
+    id: IT1660A
+    network: EEA
+    lat: 40.4944
+    lon: 17.2331
+- plant_id: USS_KOSICE
+  name: U.S. Steel Kosice
+  country: SK
+  region: Europe
+  type: steel_blast_furnace
+  lat: 48.612001
+  lon: 21.191401
+  core_radius_m: 1200
+  coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
+  status_note: BF 1-3 operating
+  so2_station:
+    id: SK0267A
+    network: EEA
+    lat: 48.7263
+    lon: 21.2588
+- plant_id: NSC_KIMITSU
+  name: Nippon Steel Kimitsu
+  country: JP
+  region: Japan/Korea
+  type: steel_blast_furnace
+  lat: 35.360912
+  lon: 139.881953
+  core_radius_m: 1200
+  coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
+  status_note: BF 2, 4 operating
+  so2_station: null
+- plant_id: JFE_FUKUYAMA
+  name: JFE Fukuyama
+  country: JP
+  region: Japan/Korea
+  type: steel_blast_furnace
+  lat: 34.465222
+  lon: 133.431205
+  core_radius_m: 1200
+  coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
+  status_note: BF 3, 4, 5 operating
+  so2_station: null
+- plant_id: JFE_KURASHIKI
+  name: JFE Kurashiki
+  country: JP
+  region: Japan/Korea
+  type: steel_blast_furnace
+  lat: 34.501198
+  lon: 133.722123
+  core_radius_m: 1200
+  coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
+  status_note: BF 2, 3, 4 operating
+  so2_station: null
+- plant_id: POSCO_POHANG
+  name: POSCO Pohang
+  country: KR
+  region: Japan/Korea
+  type: steel_blast_furnace
+  lat: 36.00931
+  lon: 129.394508
+  core_radius_m: 1200
+  coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
+  status_note: BF 2-4 operating; 1 retired
+  so2_station: null
+- plant_id: POSCO_GWANGYANG
+  name: POSCO Gwangyang
+  country: KR
+  region: Japan/Korea
+  type: steel_blast_furnace
+  lat: 34.920086
+  lon: 127.74865
+  core_radius_m: 1200
+  coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
+  status_note: BF 1-5 operating
+  so2_station: null
+- plant_id: TATA_JAMSHEDPUR
+  name: Tata Steel Jamshedpur
+  country: IN
+  region: India
+  type: steel_blast_furnace
+  lat: 22.788598
+  lon: 86.1996
+  core_radius_m: 1200
+  coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
+  status_note: BF C, E, F operating; D mothballed
+  so2_station: null
+- plant_id: JSW_VIJAYANAGAR
+  name: JSW Vijayanagar
+  country: IN
+  region: India
+  type: steel_blast_furnace
+  lat: 15.18053
+  lon: 76.693455
+  core_radius_m: 1200
+  coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
+  status_note: BF operating
+  so2_station: null
+- plant_id: KRAKATAU_POSCO
+  name: Krakatau POSCO Cilegon
+  country: ID
+  region: Indonesia
+  type: steel_blast_furnace
+  lat: -5.998661
+  lon: 105.99866
+  core_radius_m: 1200
+  coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
+  status_note: BF 1 operating
+  so2_station: null
+- plant_id: BSL_PORT_KEMBLA
+  name: BlueScope Port Kembla
+  country: AU
+  region: Australia
+  type: steel_blast_furnace
+  lat: -34.46259
+  lon: 150.88734
+  core_radius_m: 1000
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: BF 5 operating; 6 mothballed
+  so2_station: null
+- plant_id: AM_VANDERBIJLPARK
+  name: ArcelorMittal Vanderbijlpark
+  country: ZA
+  region: Africa
+  type: steel_blast_furnace
+  lat: -26.657367
+  lon: 27.82231
+  core_radius_m: 1200
+  coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
+  status_note: BF C, D operating
+  so2_station: null
+- plant_id: FCX_MIAMI_AZ
+  name: Freeport-McMoRan Miami
+  country: US
+  region: North America
+  type: primary_copper_smelter
+  lat: 33.4155
+  lon: -110.8585
+  core_radius_m: 700
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: not in GEM; status not verified for this atlas
+  so2_station:
+    id: 04-007-0013
+    network: EPA_AQS
+    lat: 33.39861
+    lon: -110.84502
+- plant_id: ASARCO_HAYDEN_AZ
+  name: ASARCO Hayden
+  country: US
+  region: North America
+  type: primary_copper_smelter
+  lat: 33.004
+  lon: -110.779
+  core_radius_m: 700
+  coordinate_source: USGS OFR 03-075 listing, position refined on Sentinel-2
+  status_note: not in GEM; status not verified for this atlas
+  so2_station:
+    id: 04-007-1001
+    network: EPA_AQS
+    lat: 33.00618
+    lon: -110.7858
+- plant_id: RIO_GARFIELD
+  name: Rio Tinto Kennecott Garfield
+  country: US
+  region: North America
+  type: primary_copper_smelter
+  lat: 40.723
+  lon: -112.1965
+  core_radius_m: 700
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: not in GEM; status not verified for this atlas
+  so2_station:
+    id: 49-035-1007
+    network: EPA_AQS
+    lat: 40.71215
+    lon: -112.11128
+- plant_id: GLEN_HORNE
+  name: Glencore Horne
+  country: CA
+  region: North America
+  type: primary_copper_smelter
+  lat: 48.2527
+  lon: -79.0165
+  core_radius_m: 700
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: not in GEM; status not verified for this atlas
+  so2_station: null
+- plant_id: GLEN_ALTONORTE
+  name: Glencore Altonorte
+  country: CL
+  region: South America
+  type: primary_copper_smelter
+  lat: -23.8265
+  lon: -70.32
+  core_radius_m: 700
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: not in GEM; status not verified for this atlas
+  so2_station: null
+- plant_id: CODELCO_CHUQUICAMATA
+  name: Codelco Chuquicamata
+  country: CL
+  region: South America
+  type: primary_copper_smelter
+  lat: -22.3155
+  lon: -68.8845
+  core_radius_m: 700
+  coordinate_source: USGS OFR 03-075 listing, position refined on Sentinel-2
+  status_note: not in GEM; status not verified for this atlas
+  so2_station: null
+- plant_id: CODELCO_CALETONES
+  name: Codelco Caletones
+  country: CL
+  region: South America
+  type: primary_copper_smelter
+  lat: -34.1065
+  lon: -70.4535
+  core_radius_m: 700
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: not in GEM; status not verified for this atlas
+  so2_station: null
+- plant_id: SCC_ILO
+  name: Southern Copper Ilo
+  country: PE
+  region: South America
+  type: primary_copper_smelter
+  lat: -17.501
+  lon: -71.36
+  core_radius_m: 700
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: not in GEM; status not verified for this atlas
+  so2_station: null
+- plant_id: FCX_ATLANTIC_HUELVA
+  name: Atlantic Copper Huelva
+  country: ES
+  region: Europe
+  type: primary_copper_smelter
+  lat: 37.2275
+  lon: -6.948
+  core_radius_m: 700
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: not in GEM; status not verified for this atlas
+  so2_station:
+    id: ES1328A
+    network: EEA
+    lat: 37.2526
+    lon: -6.9422
+- plant_id: AURUBIS_HAMBURG
+  name: Aurubis Hamburg
+  country: DE
+  region: Europe
+  type: primary_copper_smelter
+  lat: 53.5135
+  lon: 10.0365
+  core_radius_m: 700
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: not in GEM; status not verified for this atlas
+  so2_station:
+    id: DEHB002
+    network: EEA
+    lat: 53.06
+    lon: 8.917
+- plant_id: BOLIDEN_RONNSKAR
+  name: Boliden Ronnskar
+  country: SE
+  region: Europe
+  type: primary_copper_smelter
+  lat: 64.6655
+  lon: 21.279
+  core_radius_m: 700
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: not in GEM; status not verified for this atlas
+  so2_station:
+    id: FI00356
+    network: EEA
+    lat: 67.9671
+    lon: 24.1123
+- plant_id: KGHM_GLOGOW
+  name: KGHM Glogow
+  country: PL
+  region: Europe
+  type: primary_copper_smelter
+  lat: 51.684
+  lon: 15.988
+  core_radius_m: 700
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: not in GEM; status not verified for this atlas
+  so2_station:
+    id: PL0212A
+    network: EEA
+    lat: 51.7997
+    lon: 16.3175
+- plant_id: JX_SAGANOSEKI
+  name: Pan Pacific Copper Saganoseki
+  country: JP
+  region: Japan/Korea
+  type: primary_copper_smelter
+  lat: 33.2545
+  lon: 131.879
+  core_radius_m: 700
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: not in GEM; status not verified for this atlas
+  so2_station: null
+- plant_id: MMC_NAOSHIMA
+  name: Mitsubishi Materials Naoshima
+  country: JP
+  region: Japan/Korea
+  type: primary_copper_smelter
+  lat: 34.4705
+  lon: 133.976
+  core_radius_m: 700
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: not in GEM; status not verified for this atlas
+  so2_station: null
+- plant_id: LS_ONSAN
+  name: LS MnM Onsan
+  country: KR
+  region: Japan/Korea
+  type: primary_copper_smelter
+  lat: 35.4325
+  lon: 129.3465
+  core_radius_m: 700
+  coordinate_source: USGS OFR 03-075 listing, position refined on Sentinel-2
+  status_note: not in GEM; status not verified for this atlas
+  so2_station: null
+- plant_id: BIRLA_DAHEJ
+  name: Hindalco Birla Copper Dahej
+  country: IN
+  region: India
+  type: primary_copper_smelter
+  lat: 21.7035
+  lon: 72.5395
+  core_radius_m: 800
+  coordinate_source: USGS OFR 03-075 listing, position refined on Sentinel-2
+  status_note: not in GEM; status not verified for this atlas
+  so2_station: null
+- plant_id: FCX_GRESIK_PT_SMELTING
+  name: PT Smelting Gresik
+  country: ID
+  region: Indonesia
+  type: primary_copper_smelter
+  lat: -7.13666
+  lon: 112.63921
+  core_radius_m: 700
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: not in GEM; status not verified for this atlas
+  so2_station: null
+- plant_id: GLEN_MOUNT_ISA
+  name: Glencore Mount Isa
+  country: AU
+  region: Australia
+  type: primary_copper_smelter
+  lat: -20.7315
+  lon: 139.48
+  core_radius_m: 700
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: not in GEM; status not verified for this atlas
+  so2_station: null
+- plant_id: FQM_KANSANSHI
+  name: First Quantum Kansanshi
+  country: ZM
+  region: Africa
+  type: primary_copper_smelter
+  lat: -12.0808
+  lon: 26.3975
+  core_radius_m: 700
+  coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
+  status_note: not in GEM; status not verified for this atlas
+  so2_station: null

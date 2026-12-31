@@ -1,0 +1,17 @@
+# Python environment and build leftovers
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.coverage*
+
+# Downloaded source data, rebuilt by the pipeline
+data_cache/
+
+# Keys
+.env
+.env.*
+
+# Recycle folder
+.trash/

@@ -1,0 +1,497 @@
+# A1 quarterly signals. All values are decimals (0.32 = 32 percent). pit_safe=false means late-published SO2 was used.
+MT_ASTURIAS_BF_B:
+- site_id: MT_ASTURIAS_BF_B
+  event_time_utc: '2025-06-30T23:59:59Z'
+  knowledge_time_utc: '2025-06-30T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:52.414338Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2025Q2
+  days: 30
+  utilization:
+    low: 0.5526666666666665
+    mid: 0.8333333333333334
+    high: 0.9366666666666668
+  equity_weighted_utilization:
+    low: 0.5526666666666665
+    mid: 0.8333333333333334
+    high: 0.9366666666666668
+  operator_days:
+    HOLD: 22
+    S2_SWIR: 8
+  pit_safe: true
+- site_id: MT_ASTURIAS_BF_B
+  event_time_utc: '2025-09-30T23:59:59Z'
+  knowledge_time_utc: '2025-09-30T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:52.414338Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2025Q3
+  days: 92
+  utilization:
+    low: 0.48989130434782585
+    mid: 0.9347826086956522
+    high: 0.9423913043478261
+  equity_weighted_utilization:
+    low: 0.48989130434782585
+    mid: 0.9347826086956522
+    high: 0.9423913043478261
+  operator_days:
+    HOLD: 79
+    S2_SWIR: 13
+  pit_safe: true
+- site_id: MT_ASTURIAS_BF_B
+  event_time_utc: '2025-12-31T23:59:59Z'
+  knowledge_time_utc: '2025-12-31T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:52.414338Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2025Q4
+  days: 92
+  utilization:
+    low: 0.3468260869565217
+    mid: 0.4658478260869566
+    high: 0.5582391304347827
+  equity_weighted_utilization:
+    low: 0.3468260869565217
+    mid: 0.4658478260869566
+    high: 0.5582391304347827
+  operator_days:
+    HOLD: 64
+    S2_SWIR: 28
+  pit_safe: true
+- site_id: MT_ASTURIAS_BF_B
+  event_time_utc: '2026-03-31T23:59:59Z'
+  knowledge_time_utc: '2026-03-31T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:52.414338Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2026Q1
+  days: 90
+  utilization:
+    low: 0.10799999999999994
+    mid: 0.5222222222222223
+    high: 0.6127777777777778
+  equity_weighted_utilization:
+    low: 0.10799999999999994
+    mid: 0.5222222222222223
+    high: 0.6127777777777778
+  operator_days:
+    HOLD: 74
+    S2_SWIR: 16
+  pit_safe: true
+- site_id: MT_ASTURIAS_BF_B
+  event_time_utc: '2026-05-01T23:59:59Z'
+  knowledge_time_utc: '2026-05-01T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:52.414338Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2026Q2
+  days: 31
+  utilization:
+    low: 0.0
+    mid: 0.0
+    high: 0.2577419354838709
+  equity_weighted_utilization:
+    low: 0.0
+    mid: 0.0
+    high: 0.2577419354838709
+  operator_days:
+    HOLD: 25
+    S2_SWIR: 6
+  pit_safe: true
+CLF_BURNS_HARBOR_BFC:
+- site_id: CLF_BURNS_HARBOR_BFC
+  event_time_utc: '2026-12-30T23:59:59Z'
+  knowledge_time_utc: '2026-12-30T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:52.475324Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2026Q4
+  days: 30
+  utilization:
+    low: 0.4496666666666665
+    mid: 0.8166666666666667
+    high: 1.0
+  equity_weighted_utilization:
+    low: 0.4496666666666665
+    mid: 0.8166666666666667
+    high: 1.0
+  operator_days:
+    HOLD: 26
+    S2_SWIR: 4
+  pit_safe: true
+CLF_CLEVELAND_C6:
+- site_id: CLF_CLEVELAND_C6
+  event_time_utc: '2024-09-30T23:59:59Z'
+  knowledge_time_utc: '2024-09-30T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:43.423228Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2024Q3
+  days: 16
+  utilization:
+    low: 0.0
+    mid: 0.5
+    high: 1.0
+  equity_weighted_utilization:
+    low: 0.0
+    mid: 0.5
+    high: 1.0
+  operator_days:
+    HOLD: 16
+  pit_safe: true
+- site_id: CLF_CLEVELAND_C6
+  event_time_utc: '2024-12-31T23:59:59Z'
+  knowledge_time_utc: '2024-12-31T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:43.423228Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2024Q4
+  days: 92
+  utilization:
+    low: 0.08955797101449274
+    mid: 0.14292753623188406
+    high: 0.7677101449275362
+  equity_weighted_utilization:
+    low: 0.08955797101449274
+    mid: 0.14292753623188406
+    high: 0.7677101449275362
+  operator_days:
+    HOLD: 84
+    S2_SWIR: 8
+  pit_safe: true
+- site_id: CLF_CLEVELAND_C6
+  event_time_utc: '2025-03-31T23:59:59Z'
+  knowledge_time_utc: '2025-03-31T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:43.423228Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2025Q1
+  days: 90
+  utilization:
+    low: 0.011822222222222227
+    mid: 0.08365185185185188
+    high: 0.7944962962962963
+  equity_weighted_utilization:
+    low: 0.011822222222222227
+    mid: 0.08365185185185188
+    high: 0.7944962962962963
+  operator_days:
+    HOLD: 86
+    S2_SWIR: 4
+  pit_safe: true
+- site_id: CLF_CLEVELAND_C6
+  event_time_utc: '2025-06-30T23:59:59Z'
+  knowledge_time_utc: '2025-06-30T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:43.424750Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2025Q2
+  days: 91
+  utilization:
+    low: 0.312087912087912
+    mid: 0.6757435897435898
+    high: 0.9114285714285714
+  equity_weighted_utilization:
+    low: 0.312087912087912
+    mid: 0.6757435897435898
+    high: 0.9114285714285714
+  operator_days:
+    HOLD: 78
+    S2_SWIR: 13
+  pit_safe: true
+- site_id: CLF_CLEVELAND_C6
+  event_time_utc: '2025-07-31T23:59:59Z'
+  knowledge_time_utc: '2025-07-31T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:43.424750Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2025Q3
+  days: 31
+  utilization:
+    low: 0.7003225806451611
+    mid: 1.0
+    high: 1.0
+  equity_weighted_utilization:
+    low: 0.7003225806451611
+    mid: 1.0
+    high: 1.0
+  operator_days:
+    HOLD: 23
+    S2_SWIR: 8
+  pit_safe: true
+CLF_DEARBORN_BF:
+- site_id: CLF_DEARBORN_BF
+  event_time_utc: '2025-09-30T23:59:59Z'
+  knowledge_time_utc: '2025-09-30T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:44.425000Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2025Q3
+  days: 92
+  utilization:
+    low: 0.21521739130434772
+    mid: 0.7010869565217391
+    high: 0.7867391304347826
+  equity_weighted_utilization:
+    low: 0.21521739130434772
+    mid: 0.7010869565217391
+    high: 0.7867391304347826
+  operator_days:
+    HOLD: 81
+    S2_SWIR: 11
+  pit_safe: true
+- site_id: CLF_DEARBORN_BF
+  event_time_utc: '2025-12-31T23:59:59Z'
+  knowledge_time_utc: '2025-12-31T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:44.425000Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2025Q4
+  days: 92
+  utilization:
+    low: 0.0
+    mid: 0.0
+    high: 0.44934782608695656
+  equity_weighted_utilization:
+    low: 0.0
+    mid: 0.0
+    high: 0.44934782608695656
+  operator_days:
+    S2_SWIR: 13
+    HOLD: 79
+  pit_safe: true
+FCX_MIAMI_AZ:
+- site_id: FCX_MIAMI_AZ
+  event_time_utc: '2025-03-31T23:59:59Z'
+  knowledge_time_utc: '2025-03-31T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:45.925335Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2025Q1
+  days: 90
+  utilization:
+    low: 0.34888888888888875
+    mid: 0.6277777777777778
+    high: 0.7461111111111112
+  equity_weighted_utilization:
+    low: 0.34888888888888875
+    mid: 0.6277777777777778
+    high: 0.7461111111111112
+  operator_days:
+    HOLD: 79
+    S2_SWIR: 11
+  pit_safe: true
+- site_id: FCX_MIAMI_AZ
+  event_time_utc: '2025-04-30T23:59:59Z'
+  knowledge_time_utc: '2025-04-30T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:45.925335Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2025Q2
+  days: 30
+  utilization:
+    low: 0.4766666666666665
+    mid: 0.7333333333333333
+    high: 0.8053333333333333
+  equity_weighted_utilization:
+    low: 0.4766666666666665
+    mid: 0.7333333333333333
+    high: 0.8053333333333333
+  operator_days:
+    HOLD: 26
+    S2_SWIR: 4
+  pit_safe: true
+ASARCO_HAYDEN_AZ:
+- site_id: ASARCO_HAYDEN_AZ
+  event_time_utc: '2025-03-31T23:59:59Z'
+  knowledge_time_utc: '2025-03-31T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:48.399585Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2025Q1
+  days: 90
+  utilization:
+    low: 0.03263148509837964
+    mid: 0.11964663952261945
+    high: 0.3441058987818787
+  equity_weighted_utilization:
+    low: 0.03263148509837964
+    mid: 0.11964663952261945
+    high: 0.3441058987818787
+  operator_days:
+    HOLD: 48
+    SO2_DOWNWIND: 33
+    S2_SWIR: 9
+  pit_safe: false
+- site_id: ASARCO_HAYDEN_AZ
+  event_time_utc: '2025-06-30T23:59:59Z'
+  knowledge_time_utc: '2025-06-30T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:48.399585Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2025Q2
+  days: 91
+  utilization:
+    low: 0.0
+    mid: 0.0
+    high: 0.18208791208791208
+  equity_weighted_utilization:
+    low: 0.0
+    mid: 0.0
+    high: 0.18208791208791208
+  operator_days:
+    HOLD: 70
+    S2_SWIR: 16
+    SO2_DOWNWIND: 5
+  pit_safe: false
+- site_id: ASARCO_HAYDEN_AZ
+  event_time_utc: '2025-09-30T23:59:59Z'
+  knowledge_time_utc: '2025-09-30T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:48.399585Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2025Q3
+  days: 92
+  utilization:
+    low: 0.0
+    mid: 0.0015620889351919247
+    high: 0.15830121936997452
+  equity_weighted_utilization:
+    low: 0.0
+    mid: 0.0015620889351919247
+    high: 0.15830121936997452
+  operator_days:
+    HOLD: 45
+    SO2_DOWNWIND: 33
+    S2_SWIR: 14
+  pit_safe: false
+- site_id: ASARCO_HAYDEN_AZ
+  event_time_utc: '2025-12-31T23:59:59Z'
+  knowledge_time_utc: '2025-12-31T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:48.399585Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2025Q4
+  days: 92
+  utilization:
+    low: 0.0
+    mid: 0.0017948444292200214
+    high: 0.13962093138574175
+  equity_weighted_utilization:
+    low: 0.0
+    mid: 0.0017948444292200214
+    high: 0.13962093138574175
+  operator_days:
+    S2_SWIR: 18
+    HOLD: 33
+    SO2_DOWNWIND: 41
+  pit_safe: false
+FCX_ATLANTIC_HUELVA:
+- site_id: FCX_ATLANTIC_HUELVA
+  event_time_utc: '2022-06-30T23:59:59Z'
+  knowledge_time_utc: '2022-06-30T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:52.000202Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2022Q2
+  days: 91
+  utilization:
+    low: 0.09366916794230462
+    mid: 0.17065655988651318
+    high: 0.29933787856783184
+  equity_weighted_utilization:
+    low: 0.09366916794230462
+    mid: 0.17065655988651318
+    high: 0.29933787856783184
+  operator_days:
+    SO2_DOWNWIND: 60
+    HOLD: 7
+    S2_SWIR: 24
+  pit_safe: false
+FCX_GRESIK_PT_SMELTING:
+- site_id: FCX_GRESIK_PT_SMELTING
+  event_time_utc: '2023-06-30T23:59:59Z'
+  knowledge_time_utc: '2023-06-30T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:48.402759Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2023Q2
+  days: 61
+  utilization:
+    low: 0.0
+    mid: 0.11475409836065574
+    high: 0.2949180327868852
+  equity_weighted_utilization:
+    low: 0.0
+    mid: 0.02210163934426229
+    high: 0.0568012131147541
+  operator_days:
+    HOLD: 35
+    S2_SWIR: 26
+  pit_safe: true
+- site_id: FCX_GRESIK_PT_SMELTING
+  event_time_utc: '2023-07-31T23:59:59Z'
+  knowledge_time_utc: '2023-07-31T23:59:59Z'
+  generated_at_utc: '2026-12-31T14:49:48.402759Z'
+  source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+    Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+  is_valid: true
+  warnings: []
+  quarter: 2023Q3
+  days: 31
+  utilization:
+    low: 0.0
+    mid: 0.0
+    high: 0.14161290322580644
+  equity_weighted_utilization:
+    low: 0.0
+    mid: 0.0
+    high: 0.027274645161290318
+  operator_days:
+    HOLD: 17
+    S2_SWIR: 14
+  pit_safe: true

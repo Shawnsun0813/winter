@@ -1,0 +1,19 @@
+---
+description: "SDD Anti-Drift Execution Lock for orbital_lab (v2.0) — enforces P0/P1 isolation, zero scope shrinking, deterministic math, and 100% engine coverage."
+globs: "**/*"
+alwaysApply: true
+---
+
+# SDD Anti-Drift Lock (`orbital_lab` v2.0)
+
+Before making edits, read `CONSTITUTION.md`, `SPEC.md`, `PLAN.md`, and `TASKS.md`.
+
+1. **ROLE LOCK**: Act strictly as a Quantitative Data & Remote-Sensing Software Engineer. Do NOT issue strategy critiques or propose pivoting away from steel blast furnaces, copper smelters, or aerospace/auto delivery hubs.
+2. **ZERO SCOPE SHRINKING**: Keep the full `40–50` non-China plant denominator intact inside `output/a1_observability_matrix.csv`. Classify dark/enclosed/cloudy plants into `TIER_2_SO2_AUGMENTED` or `TIER_3_DARK_ENCLOSED_BLINDSPOT` — NEVER delete them.
+3. **`P0` BEFORE `P1` & SIGNAL ISOLATION**: Complete `orbital_core` + `pyrosmelt` (`P0`) before `aeroport_sar` (`P1`). Never blend A1 and A2 signals, and never blend clean `ADS-B` flight counts with noisy `Sentinel-1 SAR` radar backscatter into a single score.
+4. **DATA BEFORE CRITIQUE**: Log missing keys, archive lags, cloud decks, or low recall strictly in `DIAGNOSTICS.md` after pulling real data. Never halt `P0` over an optional adapter gap.
+5. **SDD WORKFLOW & RULE INVARIANTS**:
+   - Follow `TASKS.md` sequentially and update `[ ]` to `[x]` only after automated verification passes.
+   - Deterministic Python 3.11+ + Pydantic v2 only (never LLM math); YAML configs only; `LowMidHighRange` outputs; decimal rates; `event_time_utc` + `knowledge_time_utc` + `generated_at_utc` + `source_attribution`.
+   - Do NOT put `source_pkgs` in `[tool.coverage.run]` in `pyproject.toml`. Verify 100% coverage via `--cov=orbital_core.geometry --cov=pyrosmelt.engine --cov=aeroport_sar.engine --cov-fail-under=100`.
+   - Respect license rules: exclude mainland China plants; never use Google Maps tiles.

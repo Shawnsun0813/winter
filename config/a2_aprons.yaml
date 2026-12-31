@@ -1,0 +1,68 @@
+# P1 (Sub-Project A2) sites. Flight counts and radar stock are separate series and are never combined.
+# aprons = outlines as [lon, lat] rings, before the inward erosion set in engine_params.yaml (a2.sar.erosion_m).
+# elevation_ft and field_radius_km say when a low aircraft counts as being at that airfield.
+sites:
+  - site_id: BA_MOSES_LAKE_STORAGE
+    name: Boeing storage, Moses Lake
+    chart_note: "Aerial photos: one jet in July 2019, packed in July 2021 and 2023. The score fades once a full lot becomes normal"
+    icao: KMWH
+    lat: 47.2077
+    lon: -119.3202
+    elevation_ft: 1189
+    field_radius_km: 3.5
+    adsb_flow: true
+    sar_stock: true
+    apron_source: Drawn on USDA NAIP aerial photo 2023-07-02 around the rows of parked jets
+    aprons: [[[-119.318544, 47.192435], [-119.31864, 47.194638], [-119.331501, 47.194377], [-119.331404, 47.192174]]]
+  - site_id: BA_RENTON_RAMP
+    name: Boeing 737 factory, Renton
+    icao: KRNT
+    lat: 47.4931
+    lon: -122.2160
+    elevation_ft: 32
+    field_radius_km: 1.8
+    adsb_flow: true
+    sar_stock: true          # attempted, but the aprons are too small and fail the ENL gate
+    apron_source: OpenStreetMap contributors (ODbL), the three largest aprons
+    aprons: [[[-122.211916, 47.491874], [-122.211282, 47.490148], [-122.211168, 47.489838], [-122.211229, 47.48983], [-122.211159, 47.489635], [-122.211116, 47.489636], [-122.211116, 47.489611], [-122.210566, 47.489618], [-122.210567, 47.489664], [-122.209603, 47.489677], [-122.209635, 47.48975], [-122.209478, 47.489756], [-122.209564, 47.489992], [-122.20991, 47.490934], [-122.209924, 47.490973], [-122.210155, 47.491597], [-122.210763, 47.491594], [-122.210766, 47.491883]], [[-122.212601, 47.490078], [-122.212731, 47.490066], [-122.212725, 47.490035], [-122.212691, 47.48983], [-122.212669, 47.489694], [-122.212357, 47.487795], [-122.212333, 47.487482], [-122.212251, 47.486913], [-122.212156, 47.48692], [-122.212107, 47.486529], [-122.213146, 47.486441], [-122.213672, 47.490136], [-122.213717, 47.490243], [-122.21406, 47.490635], [-122.21411, 47.490926], [-122.213836, 47.490946], [-122.212966, 47.49101], [-122.212711, 47.490473]], [[-122.218082, 47.498408], [-122.219237, 47.498329], [-122.219225, 47.498252], [-122.219215, 47.498176], [-122.219271, 47.498174], [-122.219235, 47.497642], [-122.218696, 47.497678], [-122.218694, 47.497662], [-122.21869, 47.497643], [-122.21865, 47.497391], [-122.218898, 47.497373], [-122.218857, 47.497189], [-122.218885, 47.497187], [-122.218877, 47.497145], [-122.219105, 47.497132], [-122.219065, 47.496828], [-122.219029, 47.496829], [-122.219016, 47.496756], [-122.21901, 47.496713], [-122.219133, 47.496704], [-122.219125, 47.496652], [-122.218733, 47.496679], [-122.218674, 47.496295], [-122.218507, 47.496307], [-122.218468, 47.495996], [-122.218461, 47.495939], [-122.218834, 47.495916], [-122.218813, 47.495775], [-122.219021, 47.495766], [-122.218899, 47.495505], [-122.218856, 47.495414], [-122.218764, 47.495418], [-122.218473, 47.495438], [-122.218459, 47.49544], [-122.218334, 47.49459], [-122.218398, 47.494584], [-122.218393, 47.494551], [-122.218389, 47.49452], [-122.218163, 47.494535], [-122.21795, 47.493142], [-122.218195, 47.493125], [-122.218185, 47.493071], [-122.217379, 47.493134]]]
+  - site_id: BA_PAINE_FIELD_EVERETT
+    name: Boeing widebody factory, Everett
+    icao: KPAE
+    lat: 47.9063
+    lon: -122.2816
+    elevation_ft: 607
+    field_radius_km: 2.5
+    adsb_flow: true
+    sar_stock: true
+    apron_source: Drawn on USDA NAIP aerial photo 2023-10-07 along the flight line, leaving out hangars
+    aprons: [[[-122.274925, 47.913788], [-122.274953, 47.911764], [-122.280105, 47.911797], [-122.28238, 47.911811], [-122.282236, 47.922202], [-122.279961, 47.922188], [-122.280077, 47.913821]]]
+  - site_id: BA_BOEING_FIELD
+    name: Boeing Field, Seattle
+    icao: KBFI
+    lat: 47.5300
+    lon: -122.3019
+    elevation_ft: 21
+    field_radius_km: 2.2
+    adsb_flow: true
+    sar_stock: false
+    aprons: []
+  - site_id: TSLA_GIGA_TEXAS_LOT
+    name: Tesla Giga Texas car lots
+    chart_note: "Staff cars and new cars share these lots"
+    icao: null
+    lat: 30.2220
+    lon: -97.6170
+    adsb_flow: false
+    sar_stock: true
+    operational_start_date: 2022-07-01
+    apron_source: Drawn on USDA NAIP aerial photo 2024-08-21. Staff cars and new cars share these lots
+    aprons: [[[-97.612365, 30.222808], [-97.6123, 30.227409], [-97.615573, 30.227444], [-97.615637, 30.222843]]]
+  - site_id: PORT_ZEEBRUGGE_ICO_RORO
+    name: Zeebrugge car terminal (ICO)
+    icao: null
+    lat: 51.3060
+    lon: 3.2260
+    adsb_flow: false
+    sar_stock: true
+    apron_source: Drawn on Sentinel-2 image 2026-05-01 inside the OpenStreetMap area named ICO
+    aprons: [[[3.216511, 51.3107], [3.221682, 51.311949], [3.233088, 51.29772], [3.227488, 51.296472], [3.221356, 51.303857]]]
