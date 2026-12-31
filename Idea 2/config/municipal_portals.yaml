@@ -1,0 +1,90 @@
+# Field maps checked against live rows by `reit-sno phase0-discover`.
+# match_mode: point = numeric lat/lon columns, envelope = ArcGIS geometry, street = no coordinates published.
+lookback_start: "2023-01-01"
+radius_m: 180
+portals:
+  austin:
+    platform: OPEN_REST_SOCRATA
+    cities: ["Austin, TX"]
+    url: https://data.austintexas.gov/resource/3syk-w9eu.json
+    match_mode: point
+    where: "permit_class_mapped='Commercial'"
+    one_request: true      # Austin throttles repeated requests, so all centers are asked for in one
+    fields: {permit_id: permit_number, project_id: masterpermitnum, type: permittype, status: status_current, description: description, address: original_address1, issue_date: issue_date, completed_date: completed_date, cost: total_job_valuation, lat: latitude, lon: longitude}
+    date_format: iso
+    banned_date_columns: [expiresdate]
+    kind_rules: [['^(EP|MP|PP)$', MEP], ['^BP$', BUILDING]]
+    status_rules: [['^(Final|Closed)', FINAL], ['Expired|Withdrawn|VOID|Cancel|Aborted', EXPIRED_OR_CANCELLED]]
+  nyc:
+    platform: OPEN_REST_SOCRATA
+    cities: ["New York, NY"]
+    url: https://data.cityofnewyork.us/resource/rbx6-tga4.json
+    match_mode: point
+    fields: {permit_id: work_permit, project_id: job_filing_number, type: work_type, status: permit_status, description: job_description, address: street_name, issue_date: issued_date, completed_date: null, cost: estimated_job_costs, lat: latitude, lon: longitude, parcel: bbl}
+    date_format: iso
+    banned_date_columns: [expired_date, completion_date]     # completion_date (dm9a-ab7w) holds planned dates up to year 2280
+    kind_rules: [['^Sign$', SIGN], ['Plumbing|Mechanical Systems|Sprinklers|Standpipe|Boiler', MEP], ['General Construction|Structural|Foundation|Earth Work', BUILDING]]
+    status_rules: [['Signed-off', FINAL], ['Expired|Revoked|Withdrawn', EXPIRED_OR_CANCELLED]]
+    certificate_of_occupancy: {url: "https://data.cityofnewyork.us/resource/pkdm-hqz6.json", job: job_filing_name, date: c_of_o_issuance_date, filing_type: c_of_o_filing_type, parcel: bbl}
+  phoenix:
+    platform: OPEN_REST_ARCGIS
+    cities: ["Phoenix, AZ"]
+    url: https://maps.phoenix.gov/pub/rest/services/Public/Planning_Permit/MapServer/1
+    match_mode: envelope
+    fields: {permit_id: PER_NUM, project_id: PROJECT, type: PER_TYPE_DESC, status: PERMIT_STAT, description: PERMIT_NAME, description_2: SCOPE_DESC, address: STREET_FULL_NAME, issue_date: PER_ISSUE_DATE, completed_date: PER_COMPL_DATE, cost: null}
+    date_format: epoch_ms
+    banned_date_columns: [PER_EXPIRE_DATE]
+    exclude_type: '\bRES\b|RESIDENTIAL|^FP |FIRE PREVENTION|FIRE SPECIAL|CIVIL|TRENCH|PAVEMENT|WATER SERVICES'
+    kind_rules: [['SIGN', SIGN], ['CERTIFICATE OF OCC', TCO_OR_CO], ['STRUC|SITE PERMIT|DEMO', BUILDING], ['ELEC|PLMB|MECH', MEP]]
+    status_rules: [['DONE', FINAL], ['EXPR|VOID', EXPIRED_OR_CANCELLED]]
+  scottsdale:
+    platform: OPEN_REST_ARCGIS
+    cities: ["Scottsdale, AZ"]
+    url: https://maps.scottsdaleaz.gov/arcgis/rest/services/OpenData_Tabular/MapServer/12
+    match_mode: point
+    fields: {permit_id: PermitNumber, project_id: permit_id, type: PermitType, status: PermitStatus, description: PermitType, address: Address, issue_date: IssueDate, completed_date: null, cost: Valuation, lat: Latitude, lon: Longitude, parcel: APN}
+    date_format: epoch_ms
+    banned_date_columns: []
+    exclude_type: 'SFR|RES-|POOL|SPA|FENCE|GUEST HOUSE|RAMADA|NATIVE PLANT|MULTI-FAMILY|APARTMENT|SPECIAL EVENT|WATER HEATER|PATIO'
+    kind_rules: [['SIGN', SIGN], ['C OF O', TCO_OR_CO], ['ELECTRICAL|PLUMBING|MECHANICAL|ELEC-', MEP], ['TENANT IMPROVEMENT|COMM|MINIMUM', BUILDING]]
+    status_rules: [['FINALLED', FINAL], ['EXPIRED|WITHDRAWN|REFUND', EXPIRED_OR_CANCELLED]]
+  gilbert:
+    platform: OPEN_REST_ARCGIS
+    cities: ["Gilbert, AZ"]
+    url: https://maps.gilbertaz.gov/arcgis/rest/services/OD/Growth_Development_Tables_1/MapServer/3
+    match_mode: point
+    fields: {permit_id: PermitNumber, project_id: PermitId, type: PermitType, status: PermitStatus, description: ProjectName, description_2: WorkClass, address: AddressFull, issue_date: IssuedDate, completed_date: FinalDate, cost: PermitValuation, lat: Latitude, lon: Longitude, parcel: ParcelNumber}
+    date_format: epoch_ms
+    banned_date_columns: []
+    exclude_type: 'Residential|Traffic|Engineering|Swimming|Donation|Agreement|Multi-Family|Backflow'
+    kind_rules: [['Sign', SIGN], ['Commercial Trades', MEP], ['Commercial Building|Demolition', BUILDING]]
+    status_rules: [['Finaled|Closed', FINAL], ['Expired|Cancel', EXPIRED_OR_CANCELLED]]
+  fort_worth:
+    platform: OPEN_REST_ARCGIS
+    cities: ["Fort Worth, TX"]
+    url: https://mapit.fortworthtexas.gov/ags/rest/services/CIVIC/Permits/MapServer/0
+    match_mode: envelope
+    fields: {permit_id: Permit_No, project_id: Permit_No, type: Permit_Type, status: Current_Status, description: B1_WORK_DESC, description_2: Specific_Use, address: Address, issue_date: File_Date, completed_date: Status_Date, cost: JobValue}
+    date_format: epoch_ms
+    banned_date_columns: []
+    completed_only_when_final: true      # Status_Date is the date of the last status, not always a completion
+    exclude_type: 'Residential'
+    kind_rules: [['Sign', SIGN], ['Occupancy', TCO_OR_CO], ['Electrical|Plumbing|Mechanical', MEP], ['Building|Commercial', BUILDING]]
+    status_rules: [['Final', FINAL], ['Expired|Withdrawn|Void|Cancel', EXPIRED_OR_CANCELLED]]
+  prince_georges:
+    platform: OPEN_REST_SOCRATA
+    cities: ["Glenarden, MD"]
+    url: https://data.princegeorgescountymd.gov/resource/weik-ttee.json
+    match_mode: street
+    streets: {"Woodmore Towne Centre": [PETRIE, RUBY LOCKHART]}
+    fields: {permit_id: permit_case_id, project_id: permit_case_id, type: permit_type, status: null, description: case_name, address: street_address, issue_date: permit_issuance_date, completed_date: null, cost: expected_construction_cost}
+    date_format: iso
+    banned_date_columns: []
+    kind_rules: [['SIGN', SIGN], ['EC$|MECC|PLUMB|GAS', MEP], ['^C', BUILDING]]
+    status_rules: []
+no_portal_notes:
+  "Houston, TX": "City publishes no bulk permit API"
+  "San Antonio, TX": "City has a public CKAN permit API, which is outside the Socrata/ArcGIS contract; possible future adapter"
+  "Mesa, AZ": "Socrata jtqq-sfuz answers but returns empty rows and no columns"
+  "Chandler, AZ": "No permit dataset found"
+  "Jersey City, NJ": "No city permit API found; the NJ statewide file was not tested"

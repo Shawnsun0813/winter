@@ -1,0 +1,1395 @@
+utility: pge_grip
+region: Silicon Valley spillover / East Bay
+as_of_utc: '2026-12-31T00:00:00Z'
+generated_at_utc: '2026-12-31T15:23:41Z'
+schema:
+  utility: PG&E GRIP
+  url: https://services2.arcgis.com/mJaJSax0KPHoCNB6/arcgis/rest/services/DRPComplianceRelProd/FeatureServer/3
+  layer_name: LineDetail
+  load_field: LoadCapacity_kW
+  load_field_type: esriFieldTypeInteger
+  fields:
+  - FeederId
+  - FeederName
+  - CSV_LineSection
+  - LoadCapacity_kW
+  - voltage_kv
+  - phase_cnt
+  - limiting_month_hour
+  - limiting_criteria
+  - ICA_Analysis_Date
+  - GenCapacity_kW
+  - GenericPVCapacity_kW
+  - GenCapacity_no_OpFlex_kW
+  - GenericCapacity_no_OpFlex_kW
+  - limiting_criteria_of
+  - limiting_month_hour_of
+  - limiting_criteria_noof
+  - limiting_month_hour_noof
+  - limiting_criteria_pvof
+  - limiting_month_hour_pvof
+  - limiting_criteria_pvnoof
+  - limiting_month_hour_pvnoof
+  - ScreenL
+  - Publish
+  - OBJECTID
+  - globalid
+  - lica_analysis_date
+  - Division
+  - Last_Update_On_Map
+  - Shape__Length
+  excluded_generation_fields:
+  - GenCapacity_kW
+  - GenericPVCapacity_kW
+  - GenCapacity_no_OpFlex_kW
+  - GenericCapacity_no_OpFlex_kW
+  - limiting_criteria_pvof
+  - limiting_month_hour_pvof
+  - limiting_criteria_pvnoof
+  - limiting_month_hour_pvnoof
+  max_record_count: 2000
+funnel:
+- layer: 'Layer 1a: line sections `Load ICA >= 3.0 MW`'
+  count: 23135
+  note: 296 feeders, 3-phase only
+- layer: 'Layer 1b: still `>= 3.0 MW` after feeder and substation-bank limits'
+  count: 20494
+  note: 236 feeders; wire capacity alone overstates what the bank can serve
+- layer: 'Layer 2: within `35 km` of a core IXP'
+  count: 19794
+  note: 235 feeders; 12 core facilities from cached `/api/fac`
+- layer: 'Layer 3a-i: `USA Structures` `40,000-120,000 sq ft`'
+  count: 3864
+  note: All uses, inside the feeder envelope
+- layer: 'Layer 3a-ii: warehouse / industrial occupancy'
+  count: 1519
+  note: Drops offices, retail, schools, labs, unclassified
+- layer: 'Layer 3a-iii: within `300 m` of a qualifying feeder'
+  count: 860
+  note: Nearest qualifying section, not the best one
+- layer: 'Layer 3c: outside `FEMA NFHL` 100-year flood zones'
+  count: 686
+  note: Run before LiDAR; 0 dropped because no flood zone could be verified
+- layer: 'Layer 5: `BAAQMD 305 m` school / hospital / PM2.5 flagged'
+  count: 53
+  note: Kept in the ranking with +12-18 months and Tier-4 CapEx
+- layer: Shortlist sent to 3DEP LiDAR
+  count: 250
+  note: Best 250 of 686 by base-case NPV
+- layer: 'Layer 3b: `3DEP nDSM p95 >= 9.5 m`'
+  count: 70
+  note: 26 of these also have a MEDIAN roof height at or above it
+- layer: Ranked Top 5
+  count: 5
+  note: By base-case NPV; at most one site per feeder and per substation bank
+height_tiers:
+  AWS_3DEP_EPT: 214
+  NO_HEIGHT_FROM_ANY_TIER: 11
+  USA_STRUCTURES_HEIGHT_FALLBACK: 6
+  PC_3DEP_HAG_COG: 19
+review_source: USGS NAIP Plus aerial imagery (public domain), visual read by Claude, to be confirmed by a person
+tariff_source: PG&E Electric Schedule B-20, Cal. P.U.C. Sheet No. 61081-E, Advice 7846-E, effective 2026-03-01 (https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_B-20.pdf)
+tariff_effective: '2026-03-01'
+assumption_sources:
+  rent: 'CBRE H1 2026: Silicon Valley asking 200-275 USD/kW-mo at 250-500 kW; discounted here for 3-15 MW wholesale blocks'
+  conversion_capex: 'Turner & Townsend 2025-26 index: Silicon Valley 13.3 USD/W new-build; 2026-27 index: AI facilities 14-16 USD/W; less shell already in place'
+  acquisition: 'Kidder Mathews 2025-2026 East Bay industrial comps: 238.59 / 495.32 / 592.60 USD/sq ft'
+  other: Occupancy, recovery share, opex, exit cap and discount rates are analyst assumptions pending IC review
+finance_assumptions:
+  operating_months: 120
+  build_months:
+    low: 10.0
+    mid: 11.0
+    high: 12.0
+  control_delay_months: 36
+  control_upgrade_usd:
+    low: 1500000.0
+    mid: 2750000.0
+    high: 4000000.0
+  rent_usd_per_kw_month:
+    low: 170.0
+    mid: 200.0
+    high: 235.0
+  occupancy:
+    low: 0.85
+    mid: 0.92
+    high: 0.96
+  lease_up_months:
+    low: 3.0
+    mid: 6.0
+    high: 12.0
+  rent_escalator:
+    low: 0.02
+    mid: 0.03
+    high: 0.035
+  it_load_factor: 0.8
+  power_cost_recovery_share:
+    low: 0.9
+    mid: 0.95
+    high: 1.0
+  utility_escalator:
+    low: 0.03
+    mid: 0.04
+    high: 0.05
+  opex_usd_per_kw_month:
+    low: 20.0
+    mid: 24.0
+    high: 29.0
+  opex_escalator: 0.03
+  property_tax_insurance_rate: 0.014
+  conversion_capex_usd_per_mw_it:
+    low: 11500000.0
+    mid: 13000000.0
+    high: 15000000.0
+  acquisition_usd_per_sqft:
+    low: 240.0
+    mid: 340.0
+    high: 500.0
+  include_terminal_value: true
+  exit_cap_rate:
+    low: 0.065
+    mid: 0.07
+    high: 0.08
+  selling_cost_share: 0.015
+  discount_rate:
+    low: 0.09
+    mid: 0.1
+    high: 0.12
+  energy_community: false
+bess:
+  itc_rate_base: 0.3
+  itc_rate_energy_community: 0.4
+  itc_monetization_month: 12
+  itc_transfer_price:
+    low: 0.9
+    mid: 0.93
+    high: 0.96
+  bess_mw_per_site_mw: 0.2
+  duration_hours: 4.0
+  usable_depth: 0.9
+  round_trip_efficiency: 0.86
+  capex_usd_per_kwh:
+    low: 350.0
+    mid: 425.0
+    high: 550.0
+  owner_share_of_savings:
+    low: 0.5
+    mid: 0.75
+    high: 1.0
+  source: IRC Sec. 48E; US C&I BESS price range from public 2026 market commentary (380-580 USD/kWh), assumption-grade
+  compliance_flags:
+  - Sec. 48E 0.30 rate assumes prevailing-wage and apprenticeship compliance; without it the rate is 0.06.
+  - BESS construction starting after 2025-12-31 must pass the prohibited-foreign-entity (FEOC) material-assistance test; cell sourcing is unverified.
+sites:
+- rank: 1
+  site:
+    source_attribution:
+    - PG&E GRIP Load ICA (https://services2.arcgis.com/mJaJSax0KPHoCNB6/arcgis/rest/services/DRPComplianceRelProd/FeatureServer/3)
+    - PeeringDB public REST API (/api/fac, /api/netfac)
+    - FEMA / ORNL / USGS USA Structures (CC BY 4.0)
+    - FEMA National Flood Hazard Layer
+    - USGS Seismic Design Web Service (ASCE 7-16 mapped MCE_G PGA)
+    - NOAA/FAA ASOS hourly METAR via Iowa Environmental Mesonet
+    - EPA AQS AirData annual concentration by monitor
+    - NCES EDGE public (2024-25) and private (2023-24) K-12 school locations
+    - HIFLD Hospitals (FEMA RAPT mirror)
+    - PG&E Electric Schedule B-20, Cal. P.U.C. Sheet No. 61081-E, Advice 7846-E, effective 2026-03-01 (https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_B-20.pdf)
+    - USGS 3DEP LiDAR point clouds, AWS Open Data (s3://usgs-lidar-public)
+    - US Census Bureau Geocoder
+    generated_at_utc: '2026-12-31T15:23:38Z'
+    structure_id: USAS-52380475
+    lat: 37.410887
+    lon: -121.913503
+    footprint_sqft: 41590.0
+    nearest_ixp_id: pdb-fac-436
+    ixp_distance_km: 3.35
+    feeder_id: 083892101
+    load_hc_mw: 12.32
+    feeder_distance_m: 52.9
+    ndsm_p95_m: 10.54
+    roof_flatness_std_m: 1.281
+    height_source_tier: AWS_3DEP_EPT
+    fema_flood_zone: X
+    seismic_pga_g: 0.745
+    downwind_school_count_305m: 0
+    downwind_hospital_count_305m: 0
+    radius_school_count_305m: 0
+    radius_hospital_count_305m: 0
+    nearest_ixp_name: Equinix SV3 - Silicon Valley, San Jose
+    feeder_name: MONTAGUE 2101
+    occupancy: Industrial/Light
+    place: Milpitas, Santa Clara County
+    section_load_mw: 12.32
+    feeder_load_mw: 12.41
+    bank_load_mw: 12.41
+    bank_id: 0838901
+    queued_load_mw: 0.0
+    lica_analysis_date: Jan 2026
+    limiting_criteria: Thermal
+    ndsm_p50_m: 8.97
+    height_uncertainty_m: 0.3
+    height_source_detail: CA_SantaClaraCounty_2020
+    warnings:
+    - 'PARTIAL_HIGH_BAY: the median roof height is 9.0 m; only part of the roof reaches 9.5 m.'
+    - 'FOOTPRINT_NEAR_LIMIT: 41,590 sq ft is within 0.05 (decimal share) of the 40,000 sq ft limit, which is inside the mapping error; survey the real floor area.'
+    - 'HIGH_DENSITY: 296 W per sq ft of footprint is above the 200 W review level; the building may not hold this many megawatts.'
+    - 'FLOOD_NOTE: footprint touches ''0.2 PCT ANNUAL CHANCE FLOOD HAZARD''.'
+  thermal:
+    station_id: SJC
+    hours_used: 87440
+    uhi_delta_c:
+      low: 1.0
+      mid: 2.5
+      high: 4.0
+    annual_avg_pue:
+      low: 1.17958032590831
+      mid: 1.1868046736889748
+      high: 1.1948247092712696
+    peak_pue:
+      low: 1.3489
+      mid: 1.3639000000000001
+      high: 1.3789
+    billable_it_mw_avg:
+      low: 10.322977216238192
+      mid: 10.390828097807185
+      high: 10.45297482895763
+    billable_it_mw_peak:
+      low: 8.93465806077308
+      mid: 9.032920302074931
+      high: 9.133367929423976
+  diesel:
+    rule_jurisdiction: BAAQMD Reg 2 Rule 5
+    triggered_305m_buffer: false
+    trigger_reasons: []
+    background_pm25_ug_m3: 7.982353
+    added_delay_months:
+      low: 0.0
+      mid: 0.0
+      high: 0.0
+    tier4_dpf_scr_capex_usd:
+      low: 0.0
+      mid: 0.0
+      high: 0.0
+    seismic_capex_usd:
+      low: 623845.336785351
+      mid: 831793.782380468
+      high: 1039742.227975585
+  underwriting:
+    source_attribution:
+    - PG&E GRIP Load ICA (https://services2.arcgis.com/mJaJSax0KPHoCNB6/arcgis/rest/services/DRPComplianceRelProd/FeatureServer/3)
+    - PeeringDB public REST API (/api/fac, /api/netfac)
+    - FEMA / ORNL / USGS USA Structures (CC BY 4.0)
+    - FEMA National Flood Hazard Layer
+    - USGS Seismic Design Web Service (ASCE 7-16 mapped MCE_G PGA)
+    - NOAA/FAA ASOS hourly METAR via Iowa Environmental Mesonet
+    - EPA AQS AirData annual concentration by monitor
+    - NCES EDGE public (2024-25) and private (2023-24) K-12 school locations
+    - HIFLD Hospitals (FEMA RAPT mirror)
+    - PG&E Electric Schedule B-20, Cal. P.U.C. Sheet No. 61081-E, Advice 7846-E, effective 2026-03-01 (https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_B-20.pdf)
+    - USGS 3DEP LiDAR point clouds, AWS Open Data (s3://usgs-lidar-public)
+    - US Census Bureau Geocoder
+    generated_at_utc: '2026-12-31T15:23:17Z'
+    site_id: USAS-52380475
+    tariff_id: PGE_B20_PRIMARY
+    power_mw: 12.32
+    billable_it_mw:
+      low: 8.93465806077308
+      mid: 10.390828097807185
+      high: 10.45297482895763
+    total_capex_usd:
+      low: 134264181.25836372
+      mid: 154241853.35434183
+      high: 161275257.69908348
+    bess_itc_usd:
+      low: 1034880.0000000001
+      mid: 1256640.0000000002
+      high: 1626240.0000000002
+    speed_to_market_npv_delta_usd:
+      low: -6073112.613780066
+      mid: 20182060.54158461
+      high: 45969466.82619658
+    project_irr:
+      low: 0.034610816148089585
+      mid: 0.16547692568348915
+      high: 0.2693986984818615
+    project_npv_usd:
+      low: -72088538.2213534
+      mid: 80659314.2766475
+      high: 249490661.25212872
+    annual_utility_bill_usd:
+      low: 8638871.8002692
+      mid: 13783393.942722557
+      high: 16215665.053231716
+    bess_annual_savings_usd:
+      low: 490550.2109916281
+      mid: 492726.7853916279
+      high: 492726.7853916279
+    months_to_energization:
+      low: 10.0
+      mid: 11.0
+      high: 12.0
+    as_of_utc: '2026-12-31T00:00:00Z'
+    warnings:
+    - Sec. 48E 0.30 rate assumes prevailing-wage and apprenticeship compliance; without it the rate is 0.06.
+    - BESS construction starting after 2025-12-31 must pass the prohibited-foreign-entity (FEOC) material-assistance test; cell sourcing is unverified.
+  weather_source: NOAA/FAA ASOS hourly METAR via Iowa Environmental Mesonet
+  air_monitors:
+    pm25:
+      lat: 37.348497
+      lon: -121.894898
+      year: 2024
+      value: 7.982353
+      name: San Jose - Jackson
+      complete: true
+      distance_m: 7117.7171157675375
+    no2:
+      lat: 37.348497
+      lon: -121.894898
+      year: 2024
+      value: 11.70396
+      name: San Jose - Jackson
+      complete: false
+      distance_m: 7117.7171157675375
+  plume_bearings_deg: &id002
+  - 135.0
+  - 157.5
+  nearest_ixp:
+    id: pdb-fac-436
+    fac_id: 436
+    name: Equinix SV3 - Silicon Valley, San Jose
+    city: San Jose
+    lat: 37.388235
+    lon: -121.888457
+    ix_count: 2
+    net_count: 22
+  sensitivities:
+  - scenario: Base case
+    irr: 0.16547692568348915
+    npv_usd: 80659314.2766475
+  - scenario: No terminal value (10-year cash flows only)
+    irr: 0.0447657175897882
+    npv_usd: -35624288.72945977
+  - scenario: Rent 15% lower
+    irr: 0.1314589221755651
+    npv_usd: 35942031.04811156
+  - scenario: Conversion CapEx 15% higher
+    irr: 0.14373302811946131
+    npv_usd: 58076042.47083554
+  - scenario: Only 80% of the power bill recovered from tenants
+    irr: 0.13952062834827506
+    npv_usd: 45856953.88739824
+  - scenario: Utility confirms 25% less capacity
+    irr: 0.15942517951259694
+    npv_usd: 56135372.94819318
+  - scenario: Building holds only 200 W per sq ft (8.3 MW)
+    irr: 0.1568326026075848
+    npv_usd: 48793620.12020587
+  review:
+    date: '2026-12-31'
+    building_type: not_warehouse_likely
+    note: 'Looks like an office or R&D building in an office park: car parking on all sides, no visible truck docks.'
+  zoning:
+    city: Milpitas
+    district: BPRD
+    share: 1.0
+    status: permitted
+    permit: Permitted use (P), no use permit
+    verification: PRIMARY
+    checked: '2026-12-31'
+    source: Milpitas Comprehensive Zoning Ordinance, Table B.10.020-A, PDF page 76 (adopted 2025-09-02, effective 2025-10-02)
+    note: Three limits matter. (1) All uses must take place inside an enclosed building (B.10.040.B, PDF page 80). (2) Outdoor ground equipment such as tanks, transformers
+      and cooling units is allowed if it is screened, outside the front setback and no taller than the building (C.2.140.D, PDF page 196). (3) Generators are not
+      allowed next to a residential zone or use (same page). Battery storage is not mentioned, so ask the city. The map also lists an overlay named 'Tier 2 Quarter
+      Mile'; ask what it requires.
+    warnings: []
+    reading:
+      city: Milpitas
+      district: BPRD
+      method: KEYWORD_SCAN
+      status: unknown
+      permit: ''
+      pages_in_document: 464
+      pages_read:
+      - 38
+      - 56
+      - 73
+      - 74
+      - 75
+      - 76
+      - 77
+      - 78
+      - 79
+      - 80
+      - 86
+      - 91
+      - 100
+      - 138
+      - 196
+      - 201
+      - 203
+      - 204
+      - 210
+      - 212
+      - 286
+      - 331
+      - 332
+      - 333
+      - 443
+      - 450
+      - 452
+      - 453
+      - 457
+      - 460
+      facts:
+      - topic: keyword_match
+        finding: Not interpreted; a person must read this line.
+        page: 56
+        quote: Data Center C - - - n/a
+      - topic: keyword_match
+        finding: Not interpreted; a person must read this line.
+        page: 76
+        quote: Data Center P - P P n/a
+      - topic: keyword_match
+        finding: Not interpreted; a person must read this line.
+        page: 78
+        quote: 6 When conducted wholly within a completely enclosed building or within an area enclosed on all sides with a solid wall or
+      - topic: keyword_match
+        finding: Not interpreted; a person must read this line.
+        page: 80
+        quote: enclosed building.
+      - topic: keyword_match
+        finding: Not interpreted; a person must read this line.
+        page: 91
+        quote: 12 All operations must be conducted completely within an enclosed building.
+      - topic: keyword_match
+        finding: Not interpreted; a person must read this line.
+        page: 138
+        quote: completely enclosed building or behind a
+      - topic: keyword_match
+        finding: Not interpreted; a person must read this line.
+        page: 196
+        quote: e. Generators are not allowed adjacent to residential zones or residential use.
+      - topic: keyword_match
+        finding: Not interpreted; a person must read this line.
+        page: 210
+        quote: within an enclosed building.
+      - topic: keyword_match
+        finding: Not interpreted; a person must read this line.
+        page: 212
+        quote: Data Center 1 per 1,500 sf
+      - topic: keyword_match
+        finding: Not interpreted; a person must read this line.
+        page: 286
+        quote: generators for cultivation of cannabis is prohibited. Use of gas products shall be
+      - topic: keyword_match
+        finding: Not interpreted; a person must read this line.
+        page: 331
+        quote: and emergency generators, shall be screened from view by a wall or landscaping,
+      - topic: keyword_match
+        finding: Not interpreted; a person must read this line.
+        page: 332
+        quote: generators and air conditioning units, shall not generate continuous noise in
+      - topic: keyword_match
+        finding: Not interpreted; a person must read this line.
+        page: 333
+        quote: property. Backup generators shall only be operated during power outages and for
+      - topic: keyword_match
+        finding: Not interpreted; a person must read this line.
+        page: 443
+        quote: limited to a booth, tent, canopy, stage, barricade, fencing, generator, heating equipment,
+      - topic: keyword_match
+        finding: Not interpreted; a person must read this line.
+        page: 450
+        quote: Data Center. A facility dedicated to the storage of computer and information technology systems
+      - topic: keyword_match
+        finding: Not interpreted; a person must read this line.
+        page: 452
+        quote: Indoor Entertainment. Predominantly spectator uses conducted within an enclosed building. Typical
+      - topic: keyword_match
+        finding: Not interpreted; a person must read this line.
+        page: 453
+        quote: are conducted primarily within an enclosed building. Includes, but is not limited to operations such
+      - topic: keyword_match
+        finding: Not interpreted; a person must read this line.
+        page: 453
+        quote: enclosed buildings and producing minimal impacts on nearby properties. Includes, but is not limited
+      - topic: keyword_match
+        finding: Not interpreted; a person must read this line.
+        page: 457
+        quote: are typically outfitted with a solar and back-up battery storage system that can operate off the
+      - topic: keyword_match
+        finding: Not interpreted; a person must read this line.
+        page: 460
+        quote: Warehousing and Distribution. A facility, primarily within an enclosed building, for the storage of
+      dropped_facts: []
+      usage: null
+      warnings:
+      - 'ZONING_LLM_UNAVAILABLE: BadRequestError; keyword scan only.'
+      document:
+        url: https://www.milpitas.gov/DocumentCenter/View/8585/Updated-Zoning-Ordinance-Final
+        title: Milpitas Comprehensive Zoning Ordinance
+        effective: '2025-10-02'
+        file: milpitas_code.pdf
+      read_at_utc: '2026-12-31T15:22:08Z'
+- rank: 2
+  site:
+    source_attribution:
+    - PG&E GRIP Load ICA (https://services2.arcgis.com/mJaJSax0KPHoCNB6/arcgis/rest/services/DRPComplianceRelProd/FeatureServer/3)
+    - PeeringDB public REST API (/api/fac, /api/netfac)
+    - FEMA / ORNL / USGS USA Structures (CC BY 4.0)
+    - FEMA National Flood Hazard Layer
+    - USGS Seismic Design Web Service (ASCE 7-16 mapped MCE_G PGA)
+    - NOAA/FAA ASOS hourly METAR via Iowa Environmental Mesonet
+    - EPA AQS AirData annual concentration by monitor
+    - NCES EDGE public (2024-25) and private (2023-24) K-12 school locations
+    - HIFLD Hospitals (FEMA RAPT mirror)
+    - PG&E Electric Schedule B-20, Cal. P.U.C. Sheet No. 61081-E, Advice 7846-E, effective 2026-03-01 (https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_B-20.pdf)
+    - USGS 3DEP LiDAR point clouds, AWS Open Data (s3://usgs-lidar-public)
+    - US Census Bureau Geocoder
+    generated_at_utc: '2026-12-31T15:23:38Z'
+    structure_id: USAS-50528785
+    lat: 37.702981
+    lon: -122.162929
+    footprint_sqft: 46746.0
+    nearest_ixp_id: pdb-fac-2
+    ixp_distance_km: 20.84
+    feeder_id: '013111115'
+    load_hc_mw: 7.821
+    feeder_distance_m: 173.7
+    ndsm_p95_m: 9.97
+    roof_flatness_std_m: 1.185
+    height_source_tier: AWS_3DEP_EPT
+    fema_flood_zone: X
+    seismic_pga_g: 0.804
+    downwind_school_count_305m: 0
+    downwind_hospital_count_305m: 0
+    radius_school_count_305m: 0
+    radius_hospital_count_305m: 0
+    nearest_ixp_name: Digital Realty SFO (200 Paul)
+    feeder_name: SAN LEANDRO U 1115
+    occupancy: Industrial/Light
+    place: San Leandro, Alameda County
+    section_load_mw: 7.821
+    feeder_load_mw: 8.05
+    bank_load_mw: null
+    bank_id: ''
+    queued_load_mw: 0.0
+    lica_analysis_date: Aug 2026
+    limiting_criteria: Thermal
+    ndsm_p50_m: 9.44
+    height_uncertainty_m: 0.3
+    height_source_detail: CA_AlamedaCo_2_2021
+    warnings:
+    - 'BANK_CAPACITY_UNVERIFIED: no substation-bank record, so capacity rests on wire and feeder values only.'
+    - 'PARTIAL_HIGH_BAY: the median roof height is 9.4 m; only part of the roof reaches 9.5 m.'
+  thermal:
+    station_id: OAK
+    hours_used: 87491
+    uhi_delta_c:
+      low: 1.0
+      mid: 2.5
+      high: 4.0
+    annual_avg_pue:
+      low: 1.1700838268274918
+      mid: 1.1767093756561067
+      high: 1.184033215033914
+    peak_pue:
+      low: 1.2688460059502322
+      mid: 1.281022370348154
+      high: 1.3344
+    billable_it_mw_avg:
+      low: 6.6088129475139645
+      mid: 6.649389581081069
+      high: 6.6865433882107554
+    billable_it_mw_peak:
+      low: 5.861061151079136
+      mid: 6.1052797991922825
+      high: 6.163868557195712
+  diesel:
+    rule_jurisdiction: BAAQMD Reg 2 Rule 5
+    triggered_305m_buffer: false
+    trigger_reasons: []
+    background_pm25_ug_m3: 6.145682
+    added_delay_months:
+      low: 0.0
+      mid: 0.0
+      high: 0.0
+    tier4_dpf_scr_capex_usd:
+      low: 0.0
+      mid: 0.0
+      high: 0.0
+    seismic_capex_usd:
+      low: 701182.7201882892
+      mid: 934910.2935843857
+      high: 1168637.8669804821
+  underwriting:
+    source_attribution:
+    - PG&E GRIP Load ICA (https://services2.arcgis.com/mJaJSax0KPHoCNB6/arcgis/rest/services/DRPComplianceRelProd/FeatureServer/3)
+    - PeeringDB public REST API (/api/fac, /api/netfac)
+    - FEMA / ORNL / USGS USA Structures (CC BY 4.0)
+    - FEMA National Flood Hazard Layer
+    - USGS Seismic Design Web Service (ASCE 7-16 mapped MCE_G PGA)
+    - NOAA/FAA ASOS hourly METAR via Iowa Environmental Mesonet
+    - EPA AQS AirData annual concentration by monitor
+    - NCES EDGE public (2024-25) and private (2023-24) K-12 school locations
+    - HIFLD Hospitals (FEMA RAPT mirror)
+    - PG&E Electric Schedule B-20, Cal. P.U.C. Sheet No. 61081-E, Advice 7846-E, effective 2026-03-01 (https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_B-20.pdf)
+    - USGS 3DEP LiDAR point clouds, AWS Open Data (s3://usgs-lidar-public)
+    - US Census Bureau Geocoder
+    generated_at_utc: '2026-12-31T15:23:17Z'
+    site_id: USAS-50528785
+    tariff_id: PGE_B20_PRIMARY
+    power_mw: 7.821
+    billable_it_mw:
+      low: 5.861061151079136
+      mid: 6.649389581081069
+      high: 6.6865433882107554
+    total_capex_usd:
+      low: 91005235.2076246
+      mid: 105929589.83857283
+      high: 115898552.47277716
+    bess_itc_usd:
+      low: 656964.0
+      mid: 797742.0
+      high: 1032372.0
+    speed_to_market_npv_delta_usd:
+      low: -2728730.104339905
+      mid: 13808463.083988912
+      high: 29882259.74878937
+    project_irr:
+      low: 0.021095505276046866
+      mid: 0.1522090320027747
+      high: 0.25554552624186755
+    project_npv_usd:
+      low: -58495878.088569224
+      mid: 43230923.234416895
+      high: 153510400.83493578
+    annual_utility_bill_usd:
+      low: 5498846.620135181
+      mid: 8764699.515924767
+      high: 10308757.336971205
+    bess_annual_savings_usd:
+      low: 311411.78572772094
+      mid: 312793.5217977209
+      high: 312793.5217977209
+    months_to_energization:
+      low: 10.0
+      mid: 11.0
+      high: 12.0
+    as_of_utc: '2026-12-31T00:00:00Z'
+    warnings:
+    - Sec. 48E 0.30 rate assumes prevailing-wage and apprenticeship compliance; without it the rate is 0.06.
+    - BESS construction starting after 2025-12-31 must pass the prohibited-foreign-entity (FEOC) material-assistance test; cell sourcing is unverified.
+  weather_source: NOAA/FAA ASOS hourly METAR via Iowa Environmental Mesonet
+  air_monitors:
+    pm25:
+      lat: 37.743065
+      lon: -122.169935
+      year: 2024
+      value: 6.145682
+      name: Oakland
+      complete: true
+      distance_m: 4491.67246919052
+    no2:
+      lat: 37.743065
+      lon: -122.169935
+      year: 2024
+      value: 9.282726
+      name: Oakland
+      complete: false
+      distance_m: 4491.67246919052
+  plume_bearings_deg:
+  - 90.0
+  - 112.5
+  nearest_ixp:
+    id: pdb-fac-2
+    fac_id: 2
+    name: Digital Realty SFO (200 Paul)
+    city: San Francisco
+    lat: 37.723407
+    lon: -122.397923
+    ix_count: 2
+    net_count: 45
+  sensitivities:
+  - scenario: Base case
+    irr: 0.1522090320027747
+    npv_usd: 43230923.234416895
+  - scenario: No terminal value (10-year cash flows only)
+    irr: 0.02982999592715818
+    npv_usd: -30687169.290749103
+  - scenario: Rent 15% lower
+    irr: 0.11904216310204796
+    npv_usd: 14615048.311336666
+  - scenario: Conversion CapEx 15% higher
+    irr: 0.13242798306136816
+    npv_usd: 28779238.45637907
+  - scenario: Only 80% of the power bill recovered from tenants
+    irr: 0.12706030425956394
+    npv_usd: 21106672.21045716
+  - scenario: Utility confirms 25% less capacity
+    irr: 0.14278234397038858
+    npv_usd: 27524561.548847914
+  review:
+    date: '2026-12-31'
+    building_type: warehouse
+    note: Looks like an industrial building made of two joined sections, in a warehouse district.
+  zoning:
+    city: San Leandro
+    district: IG
+    share: 1.0
+    status: conditional
+    permit: Conditional Use Permit (reported)
+    verification: SECONDARY
+    checked: '2026-12-31'
+    source: San Leandro public meeting records, July-September 2026; the use table itself (https://ecode360.com/44059811) was not readable by this tool
+    note: Residents asked the council on 2026-09-08 to ban or pause data centers. No moratorium was found.
+    warnings:
+    - 'ZONING_SECONDARY_SOURCE: the San Leandro rule comes from a secondary source; get it in writing from the city.'
+    reading: null
+- rank: 3
+  site:
+    source_attribution:
+    - PG&E GRIP Load ICA (https://services2.arcgis.com/mJaJSax0KPHoCNB6/arcgis/rest/services/DRPComplianceRelProd/FeatureServer/3)
+    - PeeringDB public REST API (/api/fac, /api/netfac)
+    - FEMA / ORNL / USGS USA Structures (CC BY 4.0)
+    - FEMA National Flood Hazard Layer
+    - USGS Seismic Design Web Service (ASCE 7-16 mapped MCE_G PGA)
+    - NOAA/FAA ASOS hourly METAR via Iowa Environmental Mesonet
+    - EPA AQS AirData annual concentration by monitor
+    - NCES EDGE public (2024-25) and private (2023-24) K-12 school locations
+    - HIFLD Hospitals (FEMA RAPT mirror)
+    - PG&E Electric Schedule B-20, Cal. P.U.C. Sheet No. 61081-E, Advice 7846-E, effective 2026-03-01 (https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_B-20.pdf)
+    - USGS 3DEP LiDAR point clouds, AWS Open Data (s3://usgs-lidar-public)
+    - US Census Bureau Geocoder
+    generated_at_utc: '2026-12-31T15:23:38Z'
+    structure_id: USAS-51397194
+    lat: 37.511226
+    lon: -121.949736
+    footprint_sqft: 40101.0
+    nearest_ixp_id: pdb-fac-702
+    ixp_distance_km: 2.89
+    feeder_id: 012232108
+    load_hc_mw: 7.179
+    feeder_distance_m: 79.0
+    ndsm_p95_m: 10.76
+    roof_flatness_std_m: 0.969
+    height_source_tier: AWS_3DEP_EPT
+    fema_flood_zone: X
+    seismic_pga_g: 0.904
+    downwind_school_count_305m: 0
+    downwind_hospital_count_305m: 0
+    radius_school_count_305m: 0
+    radius_hospital_count_305m: 0
+    nearest_ixp_name: Hurricane Electric Fremont 1
+    feeder_name: NEWARK 21KV 2108
+    occupancy: Industrial/Light
+    place: Fremont, Alameda County
+    section_load_mw: 7.179
+    feeder_load_mw: 8.92
+    bank_load_mw: 8.35
+    bank_id: '0122322'
+    queued_load_mw: 0.0
+    lica_analysis_date: Jul 2026
+    limiting_criteria: Thermal
+    ndsm_p50_m: 10.31
+    height_uncertainty_m: 0.3
+    height_source_detail: CA_AlamedaCo_2_2021
+    warnings:
+    - 'FOOTPRINT_NEAR_LIMIT: 40,101 sq ft is within 0.05 (decimal share) of the 40,000 sq ft limit, which is inside the mapping error; survey the real floor area.'
+    - 'FLOOD_NOTE: footprint touches ''0.2 PCT ANNUAL CHANCE FLOOD HAZARD''.'
+  thermal:
+    station_id: NUQ
+    hours_used: 77991
+    uhi_delta_c:
+      low: 1.0
+      mid: 2.5
+      high: 4.0
+    annual_avg_pue:
+      low: 1.1738552265788997
+      mid: 1.1807245014081402
+      high: 1.1882031930896835
+    peak_pue:
+      low: 1.2791610218990987
+      mid: 1.3306
+      high: 1.3456000000000001
+    billable_it_mw_avg:
+      low: 6.046217811865273
+      mid: 6.0838072897457245
+      high: 6.1188144696318565
+    billable_it_mw_peak:
+      low: 5.335166468489892
+      mid: 5.395310386291898
+      high: 5.612272323105766
+  diesel:
+    rule_jurisdiction: BAAQMD Reg 2 Rule 5
+    triggered_305m_buffer: false
+    trigger_reasons: []
+    background_pm25_ug_m3: 7.982353
+    added_delay_months:
+      low: 0.0
+      mid: 0.0
+      high: 0.0
+    tier4_dpf_scr_capex_usd:
+      low: 0.0
+      mid: 0.0
+      high: 0.0
+    seismic_capex_usd:
+      low: 601513.276351018
+      mid: 802017.7018013573
+      high: 1002522.1272516967
+  underwriting:
+    source_attribution:
+    - PG&E GRIP Load ICA (https://services2.arcgis.com/mJaJSax0KPHoCNB6/arcgis/rest/services/DRPComplianceRelProd/FeatureServer/3)
+    - PeeringDB public REST API (/api/fac, /api/netfac)
+    - FEMA / ORNL / USGS USA Structures (CC BY 4.0)
+    - FEMA National Flood Hazard Layer
+    - USGS Seismic Design Web Service (ASCE 7-16 mapped MCE_G PGA)
+    - NOAA/FAA ASOS hourly METAR via Iowa Environmental Mesonet
+    - EPA AQS AirData annual concentration by monitor
+    - NCES EDGE public (2024-25) and private (2023-24) K-12 school locations
+    - HIFLD Hospitals (FEMA RAPT mirror)
+    - PG&E Electric Schedule B-20, Cal. P.U.C. Sheet No. 61081-E, Advice 7846-E, effective 2026-03-01 (https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_B-20.pdf)
+    - USGS 3DEP LiDAR point clouds, AWS Open Data (s3://usgs-lidar-public)
+    - US Census Bureau Geocoder
+    generated_at_utc: '2026-12-31T15:23:13Z'
+    site_id: USAS-51397194
+    tariff_id: PGE_B20_PRIMARY
+    power_mw: 7.179
+    billable_it_mw:
+      low: 5.335166468489892
+      mid: 6.0838072897457245
+      high: 6.1188144696318565
+    total_capex_usd:
+      low: 82602212.09873365
+      mid: 95966673.39911884
+      high: 104239221.69963402
+    bess_itc_usd:
+      low: 603036.0
+      mid: 732258.0000000001
+      high: 947628.0000000001
+    speed_to_market_npv_delta_usd:
+      low: -2145493.835384667
+      mid: 12877377.392142303
+      high: 27487032.17664036
+    project_irr:
+      low: 0.022762286601524684
+      mid: 0.15402526476152745
+      high: 0.2574711405424117
+    project_npv_usd:
+      low: -51885370.13635324
+      mid: 40649482.91730327
+      high: 141289421.20306915
+    annual_utility_bill_usd:
+      low: 5050770.121880893
+      mid: 8048539.9644679595
+      high: 9465851.190307671
+    bess_annual_savings_usd:
+      low: 285849.0231094885
+      mid: 287117.33703948837
+      high: 287117.33703948837
+    months_to_energization:
+      low: 10.0
+      mid: 11.0
+      high: 12.0
+    as_of_utc: '2026-12-31T00:00:00Z'
+    warnings:
+    - Sec. 48E 0.30 rate assumes prevailing-wage and apprenticeship compliance; without it the rate is 0.06.
+    - BESS construction starting after 2025-12-31 must pass the prohibited-foreign-entity (FEOC) material-assistance test; cell sourcing is unverified.
+  weather_source: NOAA/FAA ASOS hourly METAR via Iowa Environmental Mesonet
+  air_monitors:
+    pm25:
+      lat: 37.348497
+      lon: -121.894898
+      year: 2024
+      value: 7.982353
+      name: San Jose - Jackson
+      complete: true
+      distance_m: 18701.42913116433
+    no2:
+      lat: 37.348497
+      lon: -121.894898
+      year: 2024
+      value: 11.70396
+      name: San Jose - Jackson
+      complete: false
+      distance_m: 18701.42913116433
+  plume_bearings_deg: &id001
+  - 180.0
+  - 157.5
+  nearest_ixp:
+    id: pdb-fac-702
+    fac_id: 702
+    name: Hurricane Electric Fremont 1
+    city: Fremont
+    lat: 37.489879
+    lon: -121.931012
+    ix_count: 3
+    net_count: 40
+  sensitivities:
+  - scenario: Base case
+    irr: 0.15402526476152745
+    npv_usd: 40649482.91730327
+  - scenario: No terminal value (10-year cash flows only)
+    irr: 0.03187180455318961
+    npv_usd: -27040659.067291837
+  - scenario: Rent 15% lower
+    irr: 0.12074305837258703
+    npv_usd: 14467610.681268185
+  - scenario: Conversion CapEx 15% higher
+    irr: 0.13398384538353691
+    npv_usd: 27427026.30987443
+  - scenario: Only 80% of the power bill recovered from tenants
+    irr: 0.12869564733073036
+    npv_usd: 20334377.528488204
+  - scenario: Utility confirms 25% less capacity
+    irr: 0.14503864480420336
+    npv_usd: 26283791.50076095
+  review:
+    date: '2026-12-31'
+    building_type: warehouse
+    note: Looks like a warehouse with a lower front section, truck docks on the east side and a large vehicle yard. Vehicles suggest it is occupied. Power-line towers
+      stand close to its west side, so check for easements.
+  zoning:
+    city: Fremont
+    district: C-R
+    share: 0.999992710667366
+    status: not_allowed
+    permit: None available in this district
+    verification: SECONDARY
+    checked: '2026-12-31'
+    source: Third-party copy of Fremont Municipal Code Table 18.45.060-1 (https://gocodebook.com/library/us/ca/fremont-zoning/chapter-18.45-commercial-districts);
+      Tri-City Voice and Patch, December 2026
+    note: Regional Commercial district for large retail, hotels and auto sales. Data centers are not listed and data processing services are not allowed. A new data
+      center ordinance passed first reading 6-1 on 2026-12-08, with adoption tentatively set for 2027-01-05; it needs a conditional use permit and limits sites to
+      selected districts.
+    warnings:
+    - 'ZONING_CONFLICT: data centers are not allowed in Fremont district C-R.'
+    - 'ZONING_SECONDARY_SOURCE: the Fremont rule comes from a secondary source; get it in writing from the city.'
+    reading: null
+- rank: 4
+  site:
+    source_attribution:
+    - PG&E GRIP Load ICA (https://services2.arcgis.com/mJaJSax0KPHoCNB6/arcgis/rest/services/DRPComplianceRelProd/FeatureServer/3)
+    - PeeringDB public REST API (/api/fac, /api/netfac)
+    - FEMA / ORNL / USGS USA Structures (CC BY 4.0)
+    - FEMA National Flood Hazard Layer
+    - USGS Seismic Design Web Service (ASCE 7-16 mapped MCE_G PGA)
+    - NOAA/FAA ASOS hourly METAR via Iowa Environmental Mesonet
+    - EPA AQS AirData annual concentration by monitor
+    - NCES EDGE public (2024-25) and private (2023-24) K-12 school locations
+    - HIFLD Hospitals (FEMA RAPT mirror)
+    - PG&E Electric Schedule B-20, Cal. P.U.C. Sheet No. 61081-E, Advice 7846-E, effective 2026-03-01 (https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_B-20.pdf)
+    - USGS 3DEP LiDAR point clouds, AWS Open Data (s3://usgs-lidar-public)
+    - US Census Bureau Geocoder
+    generated_at_utc: '2026-12-31T15:23:38Z'
+    structure_id: USAS-55019820
+    lat: 37.415167
+    lon: -122.031864
+    footprint_sqft: 108370.0
+    nearest_ixp_id: pdb-fac-3344
+    ixp_distance_km: 6.78
+    feeder_id: 083001103
+    load_hc_mw: 10.035
+    feeder_distance_m: 36.6
+    ndsm_p95_m: 13.56
+    roof_flatness_std_m: 1.073
+    height_source_tier: AWS_3DEP_EPT
+    fema_flood_zone: X
+    seismic_pga_g: 0.5
+    downwind_school_count_305m: 0
+    downwind_hospital_count_305m: 0
+    radius_school_count_305m: 0
+    radius_hospital_count_305m: 0
+    nearest_ixp_name: CoreSite - Santa Clara (SV7)
+    feeder_name: LOCKHEED NO 2 1103
+    occupancy: Industrial/Light
+    place: Sunnyvale, Santa Clara County
+    section_load_mw: 10.035
+    feeder_load_mw: 10.08
+    bank_load_mw: 10.08
+    bank_id: 0830002
+    queued_load_mw: 0.0
+    lica_analysis_date: May 2026
+    limiting_criteria: Thermal
+    ndsm_p50_m: 10.87
+    height_uncertainty_m: 0.3
+    height_source_detail: CA_SantaClaraCounty_2020
+    warnings:
+    - 'FLOOD_NOTE: footprint touches ''AREA WITH REDUCED FLOOD RISK DUE TO LEVEE''.'
+  thermal:
+    station_id: NUQ
+    hours_used: 77991
+    uhi_delta_c:
+      low: 1.0
+      mid: 2.5
+      high: 4.0
+    annual_avg_pue:
+      low: 1.1738552265788997
+      mid: 1.1807245014081402
+      high: 1.1882031930896835
+    peak_pue:
+      low: 1.2791610218990987
+      mid: 1.3306
+      high: 1.3456000000000001
+    billable_it_mw_avg:
+      low: 8.451566477513305
+      mid: 8.504110064437715
+      high: 8.553044045515486
+    billable_it_mw_peak:
+      low: 7.457639714625445
+      mid: 7.541710506538404
+      high: 7.844985758791804
+  diesel:
+    rule_jurisdiction: BAAQMD Reg 2 Rule 5
+    triggered_305m_buffer: false
+    trigger_reasons: []
+    background_pm25_ug_m3: 4.332295
+    added_delay_months:
+      low: 0.0
+      mid: 0.0
+      high: 0.0
+    tier4_dpf_scr_capex_usd:
+      low: 0.0
+      mid: 0.0
+      high: 0.0
+    seismic_capex_usd:
+      low: 1625557.4318162273
+      mid: 2167409.9090883033
+      high: 2709262.386360379
+  underwriting:
+    source_attribution:
+    - PG&E GRIP Load ICA (https://services2.arcgis.com/mJaJSax0KPHoCNB6/arcgis/rest/services/DRPComplianceRelProd/FeatureServer/3)
+    - PeeringDB public REST API (/api/fac, /api/netfac)
+    - FEMA / ORNL / USGS USA Structures (CC BY 4.0)
+    - FEMA National Flood Hazard Layer
+    - USGS Seismic Design Web Service (ASCE 7-16 mapped MCE_G PGA)
+    - NOAA/FAA ASOS hourly METAR via Iowa Environmental Mesonet
+    - EPA AQS AirData annual concentration by monitor
+    - NCES EDGE public (2024-25) and private (2023-24) K-12 school locations
+    - HIFLD Hospitals (FEMA RAPT mirror)
+    - PG&E Electric Schedule B-20, Cal. P.U.C. Sheet No. 61081-E, Advice 7846-E, effective 2026-03-01 (https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_B-20.pdf)
+    - USGS 3DEP LiDAR point clouds, AWS Open Data (s3://usgs-lidar-public)
+    - US Census Bureau Geocoder
+    generated_at_utc: '2026-12-31T15:23:36Z'
+    site_id: USAS-55019820
+    tariff_id: PGE_B20_PRIMARY
+    power_mw: 10.035
+    billable_it_mw:
+      low: 7.457639714625445
+      mid: 8.504110064437715
+      high: 8.553044045515486
+    total_capex_usd:
+      low: 128804282.86430395
+      mid: 152978709.20127976
+      high: 173174505.83294964
+    bess_itc_usd:
+      low: 842940.0000000001
+      mid: 1023570.0000000001
+      high: 1324620.0000000002
+    speed_to_market_npv_delta_usd:
+      low: -4870554.90167132
+      mid: 16641811.045032308
+      high: 37614440.32131696
+    project_irr:
+      low: -0.0035759104423629395
+      mid: 0.1303708702325801
+      high: 0.2327520038746389
+    project_npv_usd:
+      low: -103693723.06922786
+      mid: 34934130.508150905
+      high: 181750479.55583996
+    annual_utility_bill_usd:
+      low: 7044082.394488753
+      mid: 11234446.006462732
+      high: 13215601.898829568
+    bess_annual_savings_usd:
+      low: 399567.4811120932
+      mid: 401340.3645620932
+      high: 401340.3645620932
+    months_to_energization:
+      low: 10.0
+      mid: 11.0
+      high: 12.0
+    as_of_utc: '2026-12-31T00:00:00Z'
+    warnings:
+    - Sec. 48E 0.30 rate assumes prevailing-wage and apprenticeship compliance; without it the rate is 0.06.
+    - BESS construction starting after 2025-12-31 must pass the prohibited-foreign-entity (FEOC) material-assistance test; cell sourcing is unverified.
+  weather_source: NOAA/FAA ASOS hourly METAR via Iowa Environmental Mesonet
+  air_monitors:
+    pm25:
+      lat: 37.06315
+      lon: -122.083092
+      year: 2025
+      value: 4.332295
+      name: San Lorenzo Valley Middle School
+      complete: true
+      distance_m: 39331.16727910199
+    no2:
+      lat: 37.348497
+      lon: -121.894898
+      year: 2024
+      value: 11.70396
+      name: San Jose - Jackson
+      complete: false
+      distance_m: 14209.031700069638
+  plume_bearings_deg: *id001
+  nearest_ixp:
+    id: pdb-fac-3344
+    fac_id: 3344
+    name: CoreSite - Santa Clara (SV7)
+    city: Santa Clara
+    lat: 37.3761
+    lon: -121.973055
+    ix_count: 2
+    net_count: 20
+  sensitivities:
+  - scenario: Base case
+    irr: 0.1303708702325801
+    npv_usd: 34934130.508150905
+  - scenario: No terminal value (10-year cash flows only)
+    irr: 0.005335554528951292
+    npv_usd: -58369437.85247749
+  - scenario: Rent 15% lower
+    irr: 0.09843827826059504
+    npv_usd: -1663597.2935780287
+  - scenario: Conversion CapEx 15% higher
+    irr: 0.11346199409412194
+    npv_usd: 16451423.716738671
+  - scenario: Only 80% of the power bill recovered from tenants
+    irr: 0.10606878705469258
+    npv_usd: 6570863.228411913
+  - scenario: Utility confirms 25% less capacity
+    irr: 0.11630432628121157
+    npv_usd: 14853379.238475159
+  review:
+    date: '2026-12-31'
+    building_type: not_warehouse_likely
+    note: Looks like a large R&D or manufacturing building on a corporate campus, with heavy rooftop equipment. The feeder is named LOCKHEED NO 2, so it may serve
+      one customer.
+  zoning:
+    city: Sunnyvale
+    district: MP-E2
+    share: 0.9999999999999993
+    status: conditional
+    permit: MPP (Moffett Park permit; meaning not confirmed)
+    verification: SECONDARY
+    checked: '2026-12-31'
+    source: Search extract of Sunnyvale Municipal Code Table 19.29.060, row 'Electronic data storage and data server farms' (https://ecode360.com/42730203); column
+      read by position
+    note: A city commission voted on 2026-11-16 to consider recommending a data center moratorium in January 2027.
+    warnings:
+    - 'ZONING_SECONDARY_SOURCE: the Sunnyvale rule comes from a secondary source; get it in writing from the city.'
+    reading: null
+- rank: 5
+  site:
+    source_attribution:
+    - PG&E GRIP Load ICA (https://services2.arcgis.com/mJaJSax0KPHoCNB6/arcgis/rest/services/DRPComplianceRelProd/FeatureServer/3)
+    - PeeringDB public REST API (/api/fac, /api/netfac)
+    - FEMA / ORNL / USGS USA Structures (CC BY 4.0)
+    - FEMA National Flood Hazard Layer
+    - USGS Seismic Design Web Service (ASCE 7-16 mapped MCE_G PGA)
+    - NOAA/FAA ASOS hourly METAR via Iowa Environmental Mesonet
+    - EPA AQS AirData annual concentration by monitor
+    - NCES EDGE public (2024-25) and private (2023-24) K-12 school locations
+    - HIFLD Hospitals (FEMA RAPT mirror)
+    - PG&E Electric Schedule B-20, Cal. P.U.C. Sheet No. 61081-E, Advice 7846-E, effective 2026-03-01 (https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_B-20.pdf)
+    - USGS 3DEP LiDAR point clouds, AWS Open Data (s3://usgs-lidar-public)
+    - US Census Bureau Geocoder
+    generated_at_utc: '2026-12-31T15:23:38Z'
+    structure_id: USAS-59027903
+    lat: 37.395689
+    lon: -121.88496
+    footprint_sqft: 43349.0
+    nearest_ixp_id: pdb-fac-436
+    ixp_distance_km: 0.88
+    feeder_id: 083892109
+    load_hc_mw: 6.053
+    feeder_distance_m: 179.8
+    ndsm_p95_m: 11.77
+    roof_flatness_std_m: 2.729
+    height_source_tier: AWS_3DEP_EPT
+    fema_flood_zone: D
+    seismic_pga_g: 0.798
+    downwind_school_count_305m: 0
+    downwind_hospital_count_305m: 0
+    radius_school_count_305m: 0
+    radius_hospital_count_305m: 0
+    nearest_ixp_name: Equinix SV3 - Silicon Valley, San Jose
+    feeder_name: MONTAGUE 2109
+    occupancy: Industrial/Light
+    place: San Jose, Santa Clara County
+    section_load_mw: 6.053
+    feeder_load_mw: 9.74
+    bank_load_mw: 9.27
+    bank_id: 0838903
+    queued_load_mw: 0.0
+    lica_analysis_date: Nov 2026
+    limiting_criteria: Thermal
+    ndsm_p50_m: 11.29
+    height_uncertainty_m: 0.3
+    height_source_detail: CA_SantaClaraCounty_2020
+    warnings: []
+  thermal:
+    station_id: SJC
+    hours_used: 87440
+    uhi_delta_c:
+      low: 1.0
+      mid: 2.5
+      high: 4.0
+    annual_avg_pue:
+      low: 1.17958032590831
+      mid: 1.1868046736889748
+      high: 1.1948247092712696
+    peak_pue:
+      low: 1.3489
+      mid: 1.3639000000000001
+      high: 1.3789
+    billable_it_mw_avg:
+      low: 5.07183288067287
+      mid: 5.1051690321450405
+      high: 5.135702649324719
+    billable_it_mw_peak:
+      low: 4.389730944956124
+      mid: 4.438008651660678
+      high: 4.487360071169101
+  diesel:
+    rule_jurisdiction: BAAQMD Reg 2 Rule 5
+    triggered_305m_buffer: false
+    trigger_reasons: []
+    background_pm25_ug_m3: 7.982353
+    added_delay_months:
+      low: 0.0
+      mid: 0.0
+      high: 0.0
+    tier4_dpf_scr_capex_usd:
+      low: 0.0
+      mid: 0.0
+      high: 0.0
+    seismic_capex_usd:
+      low: 650241.9034558447
+      mid: 866989.2046077929
+      high: 1083736.5057597412
+  underwriting:
+    source_attribution:
+    - PG&E GRIP Load ICA (https://services2.arcgis.com/mJaJSax0KPHoCNB6/arcgis/rest/services/DRPComplianceRelProd/FeatureServer/3)
+    - PeeringDB public REST API (/api/fac, /api/netfac)
+    - FEMA / ORNL / USGS USA Structures (CC BY 4.0)
+    - FEMA National Flood Hazard Layer
+    - USGS Seismic Design Web Service (ASCE 7-16 mapped MCE_G PGA)
+    - NOAA/FAA ASOS hourly METAR via Iowa Environmental Mesonet
+    - EPA AQS AirData annual concentration by monitor
+    - NCES EDGE public (2024-25) and private (2023-24) K-12 school locations
+    - HIFLD Hospitals (FEMA RAPT mirror)
+    - PG&E Electric Schedule B-20, Cal. P.U.C. Sheet No. 61081-E, Advice 7846-E, effective 2026-03-01 (https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_B-20.pdf)
+    - USGS 3DEP LiDAR point clouds, AWS Open Data (s3://usgs-lidar-public)
+    - US Census Bureau Geocoder
+    generated_at_utc: '2026-12-31T15:23:15Z'
+    site_id: USAS-59027903
+    tariff_id: PGE_B20_PRIMARY
+    power_mw: 6.053
+    billable_it_mw:
+      low: 4.389730944956124
+      mid: 5.1051690321450405
+      high: 5.135702649324719
+    total_capex_usd:
+      low: 71809532.82598363
+      mid: 84031023.1008258
+      high: 91267750.79529645
+    bess_itc_usd:
+      low: 508452.00000000006
+      mid: 617406.0
+      high: 798996.0000000001
+    speed_to_market_npv_delta_usd:
+      low: -1210916.7204031572
+      mid: 11193036.346756876
+      high: 23283544.30828683
+    project_irr:
+      low: 0.01264977383164867
+      mid: 0.14618437175595145
+      high: 0.24934931241737623
+    project_npv_usd:
+      low: -49103032.91981972
+      mid: 30022876.623511866
+      high: 115680626.57718693
+    annual_utility_bill_usd:
+      low: 4264891.403758886
+      mid: 6792471.966118477
+      high: 7987483.088838602
+    bess_annual_savings_usd:
+      low: 241014.64505944191
+      mid: 242084.0285694419
+      high: 242084.02856944193
+    months_to_energization:
+      low: 10.0
+      mid: 11.0
+      high: 12.0
+    as_of_utc: '2026-12-31T00:00:00Z'
+    warnings:
+    - Sec. 48E 0.30 rate assumes prevailing-wage and apprenticeship compliance; without it the rate is 0.06.
+    - BESS construction starting after 2025-12-31 must pass the prohibited-foreign-entity (FEOC) material-assistance test; cell sourcing is unverified.
+  weather_source: NOAA/FAA ASOS hourly METAR via Iowa Environmental Mesonet
+  air_monitors:
+    pm25:
+      lat: 37.348497
+      lon: -121.894898
+      year: 2024
+      value: 7.982353
+      name: San Jose - Jackson
+      complete: true
+      distance_m: 5311.028628521095
+    no2:
+      lat: 37.348497
+      lon: -121.894898
+      year: 2024
+      value: 11.70396
+      name: San Jose - Jackson
+      complete: false
+      distance_m: 5311.028628521095
+  plume_bearings_deg: *id002
+  nearest_ixp:
+    id: pdb-fac-436
+    fac_id: 436
+    name: Equinix SV3 - Silicon Valley, San Jose
+    city: San Jose
+    lat: 37.388235
+    lon: -121.888457
+    ix_count: 2
+    net_count: 22
+  sensitivities:
+  - scenario: Base case
+    irr: 0.14618437175595145
+    npv_usd: 30022876.623511866
+  - scenario: No terminal value (10-year cash flows only)
+    irr: 0.023059392663791867
+    npv_usd: -26522949.348058496
+  - scenario: Rent 15% lower
+    irr: 0.11336794363468572
+    npv_usd: 8052607.517803431
+  - scenario: Conversion CapEx 15% higher
+    irr: 0.12723356264963526
+    npv_usd: 18927377.902685598
+  - scenario: Only 80% of the power bill recovered from tenants
+    irr: 0.12105152207271241
+    npv_usd: 12880821.055838406
+  - scenario: Utility confirms 25% less capacity
+    irr: 0.13539089528639292
+    npv_usd: 17973897.98218608
+  review:
+    date: '2026-12-31'
+    building_type: warehouse
+    note: Looks like a plain rectangular warehouse with a trailer yard at one end and open land beside it. Homes stand across the rail line to the east.
+  zoning:
+    city: San Jose
+    district: IP
+    share: 0.9999999999999999
+    status: conditional
+    permit: Special Use Permit
+    verification: SECONDARY
+    checked: '2026-12-31'
+    source: Holland & Knight, October 2026 (https://www.hklaw.com/en/insights/publications/2026/10/pause-or-playbook-how-bay-area-cities-are-responding-to-data-center);
+      San Jose Inside, 2026-12-08
+    note: The council adopted strict standards for large projects on 2026-12-08, ending a pause on approvals. Reports give the size threshold as 10 MW or 20 MW; this
+      site is below both. Confirm that the final text did not add a rezoning step.
+    warnings:
+    - 'ZONING_SECONDARY_SOURCE: the San Jose rule comes from a secondary source; get it in writing from the city.'
+    reading: null

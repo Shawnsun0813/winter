@@ -1,0 +1,10 @@
+# Desktop aerial review of shortlisted buildings. NOTES ONLY: never changes the funnel, the ranking or any number.
+# building_type: warehouse | not_warehouse_likely | unclear
+source: "USGS NAIP Plus aerial imagery (public domain), visual read by Claude, to be confirmed by a person"
+reviews:
+  USAS-52380475: {date: "2026-12-31", building_type: not_warehouse_likely, note: "Looks like an office or R&D building in an office park: car parking on all sides, no visible truck docks."}
+  USAS-50528785: {date: "2026-12-31", building_type: warehouse, note: "Looks like an industrial building made of two joined sections, in a warehouse district."}
+  USAS-51397194: {date: "2026-12-31", building_type: warehouse, note: "Looks like a warehouse with a lower front section, truck docks on the east side and a large vehicle yard. Vehicles suggest it is occupied. Power-line towers stand close to its west side, so check for easements."}
+  USAS-55019820: {date: "2026-12-31", building_type: not_warehouse_likely, note: "Looks like a large R&D or manufacturing building on a corporate campus, with heavy rooftop equipment. The feeder is named LOCKHEED NO 2, so it may serve one customer."}
+  USAS-50737535: {date: "2026-12-31", building_type: warehouse, note: "Looks like an industrial building in a warehouse district; most of the roof is low."}
+  USAS-59027903: {date: "2026-12-31", building_type: warehouse, note: "Looks like a plain rectangular warehouse with a trailer yard at one end and open land beside it. Homes stand across the rail line to the east."}

@@ -1,0 +1,27 @@
+# Deterministic L1/L2/L3 rules. Patterns are case-insensitive regular expressions.
+# Order of evaluation: L3, then L2, then L1. Nothing matched -> default_tier.
+l3_patterns:
+  - '\b(re)?demis(e|ing|ed)\b'
+  - '\b(portion|remainder) of (the )?(former|vacant)'
+  - '\b(box|space|suite|tenant) split\b|\bsubdivid'
+  - 'change of (use|occupancy)'
+  - 'grease (interceptor|trap)'
+  - '\b(type i|kitchen|exhaust) hood\b|hood exhaust'
+  - 'commercial kitchen|\brestaurant\b'
+  - 'trench'
+  - 'switchgear|transformer|service upgrade|electrical service (change|upgrade)'
+  - '\b(new building|ground[- ]up|new pad|new shell)\b|\bdevelop(ing)? new\b|with two new pads'
+l3_negations:
+  - 'no change (in|of|to)[^.]{0,40}(use|occupancy)'
+l2_patterns:
+  - '\bhvac\b|mechanical|\brtu\b|rooftop unit|ductwork'
+  - 'electric|lighting|wiring'
+  - 'plumb|restroom|water heater'
+  - 'sprinkler|fire alarm'
+  - 'tenant (improvement|finish|fit)|fit[- ]?out|interior (remodel|alteration|finish)|remodel'
+  - 'retenant|backfill'
+l1_patterns:
+  - '\bsign(s|age)?\b|awning|channel letter'
+  - '\bpaint|flooring|carpet|cosmetic|finish(es)?\b'
+l1_max_cost_usd: 75000
+default_tier: L2_MEP_MOD

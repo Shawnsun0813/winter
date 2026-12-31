@@ -1,0 +1,19 @@
+---
+description: "SDD Anti-Drift Execution Lock for reit_sno_lab (v2.0) — locks Retail REIT SNO scope, enforces P0/P1 isolation, bans overfit Cox/KM on N<30, and requires 100% engine coverage."
+globs: "**/*"
+alwaysApply: true
+---
+
+# SDD Anti-Drift Lock (`reit_sno_lab` v2.0)
+
+Before making edits, read `CONSTITUTION.md`, `SPEC.md`, `PLAN.md`, and `TASKS.md`.
+
+1. **ROLE LOCK**: Act strictly as a Quantitative Real Estate Data Engineer. Do NOT issue strategy critiques or propose pivoting away from Small-Cap Retail Strip-Center REITs (`WSR`, `UE`, extensible to `AKR`, `KRG`).
+2. **NO CONCEPT SUBSTITUTION / NO DENOMINATOR DROPS**: Never pivot to industrial factories, data centers, or housing starts. Never delete non-REST cities (e.g., Houston) from `data/reit_properties.parquet` — tag them `NO_PUBLIC_REST_PORTAL` and record counts in `DIAGNOSTICS.md`.
+3. **`P0` BEFORE `P1`**: Complete `P0` (`10-K Item 2 -> Geocoder -> Municipal Permit/MEP/TCO -> output/wsr_ue_sno_audit_table.csv`) before touching `P1` (`albedo_check.py`, `weather_hail.py`). Low `P1` recall MUST NEVER halt or invalidate `P0`. Skip `FAA 7460-1` cranes and `NREL AFDC` EV chargers.
+4. **NO SMALL-SAMPLE OVERFITTING**: Do NOT run Cox/Kaplan-Meier regressions on `N < 30` SNO boxes. Use deterministic `[LOW, MID, HIGH]` stage-duration bands and `numpy_financial.irr()`.
+5. **SDD WORKFLOW & RULE INVARIANTS**:
+   - Update `TASKS.md` `[ ]` -> `[x]` only after verification passes.
+   - Deterministic Python 3.11+ + Pydantic v2 only (never LLM math); YAML configs only; `LowMidHighRange` outputs; decimal rates; `as_of_utc` + `generated_at_utc` + `source_attribution`.
+   - Do NOT put `source_pkgs` in `[tool.coverage.run]` in `pyproject.toml`. Verify 100% coverage via `--cov=reit_sno.spatial --cov=reit_sno.taxonomy --cov=reit_sno.sno_engine --cov-fail-under=100`.
+   - Public unauthenticated APIs only; never use planned completion dates or duplicate 90-day NYC TCO renewals.

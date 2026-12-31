@@ -1,0 +1,69 @@
+# P1 zoning check. FLAGS ONLY: it never changes the funnel, the ranking or any number.
+# status: permitted | conditional | not_allowed | unknown
+# verification: PRIMARY = read in the city's own code. SECONDARY = news, law-firm or third-party copy; confirm with the city.
+llm:
+  model: claude-opus-5-6
+  effort: medium
+  max_tokens: 16000
+  max_pages: 40
+  max_input_tokens: 200000                # refuse to send more than this
+  usd_per_million_tokens: {input: 4.0, output: 20.0}   # for the cost printout only
+use_terms: ["data center", "data centre", "server farm", "data processing", "data storage"]
+equipment_terms: ["generator", "energy storage", "battery storage", "enclosed building"]
+cities:
+  Milpitas:
+    layer: "https://services8.arcgis.com/OPmRdssd8jj0bT5H/arcgis/rest/services/Zoning By Parcel/FeatureServer/0"
+    field: ZoningDescription
+    document: {url: "https://www.milpitas.gov/DocumentCenter/View/8585/Updated-Zoning-Ordinance-Final", title: "Milpitas Comprehensive Zoning Ordinance", effective: "2025-10-02"}
+    rules:
+      BPRD:
+        status: permitted
+        permit: "Permitted use (P), no use permit"
+        verification: PRIMARY
+        checked: "2026-12-31"
+        source: "Milpitas Comprehensive Zoning Ordinance, Table B.10.020-A, PDF page 76 (adopted 2025-09-02, effective 2025-10-02)"
+        note: "Three limits matter. (1) All uses must take place inside an enclosed building (B.10.040.B, PDF page 80). (2) Outdoor ground equipment such as tanks, transformers and cooling units is allowed if it is screened, outside the front setback and no taller than the building (C.2.140.D, PDF page 196). (3) Generators are not allowed next to a residential zone or use (same page). Battery storage is not mentioned, so ask the city. The map also lists an overlay named 'Tier 2 Quarter Mile'; ask what it requires."
+  San Leandro:
+    layer: "https://services.arcgis.com/nFaSPZoTjS78xXjw/arcgis/rest/services/Zoning/FeatureServer/0"
+    field: ZONING
+    rules:
+      IG:
+        status: conditional
+        permit: "Conditional Use Permit (reported)"
+        verification: SECONDARY
+        checked: "2026-12-31"
+        source: "San Leandro public meeting records, July-September 2026; the use table itself (https://ecode360.com/44059811) was not readable by this tool"
+        note: "Residents asked the council on 2026-09-08 to ban or pause data centers. No moratorium was found."
+  Fremont:
+    layer: "https://services2.arcgis.com/AVso4yDITKsybTJg/arcgis/rest/services/Zoning_Class/FeatureServer/0"
+    field: ZP_DIST
+    rules:
+      C-R:
+        status: not_allowed
+        permit: "None available in this district"
+        verification: SECONDARY
+        checked: "2026-12-31"
+        source: "Third-party copy of Fremont Municipal Code Table 18.45.060-1 (https://gocodebook.com/library/us/ca/fremont-zoning/chapter-18.45-commercial-districts); Tri-City Voice and Patch, December 2026"
+        note: "Regional Commercial district for large retail, hotels and auto sales. Data centers are not listed and data processing services are not allowed. A new data center ordinance passed first reading 6-1 on 2026-12-08, with adoption tentatively set for 2027-01-05; it needs a conditional use permit and limits sites to selected districts."
+  Sunnyvale:
+    layer: "https://services.arcgis.com/IBwZaktrBtZuqQmg/arcgis/rest/services/Zoning/FeatureServer/4"
+    field: Zoning
+    rules:
+      MP-E2:
+        status: conditional
+        permit: "MPP (Moffett Park permit; meaning not confirmed)"
+        verification: SECONDARY
+        checked: "2026-12-31"
+        source: "Search extract of Sunnyvale Municipal Code Table 19.29.060, row 'Electronic data storage and data server farms' (https://ecode360.com/42730203); column read by position"
+        note: "A city commission voted on 2026-11-16 to consider recommending a data center moratorium in January 2027."
+  San Jose:
+    layer: "https://geo.sanjoseca.gov/server/rest/services/OPN/OPN_OpenDataService/MapServer/401"
+    field: ZONINGABBREV
+    rules:
+      IP:
+        status: conditional
+        permit: "Special Use Permit"
+        verification: SECONDARY
+        checked: "2026-12-31"
+        source: "Holland & Knight, October 2026 (https://www.hklaw.com/en/insights/publications/2026/10/pause-or-playbook-how-bay-area-cities-are-responding-to-data-center); San Jose Inside, 2026-12-08"
+        note: "The council adopted strict standards for large projects on 2026-12-08, ending a pause on approvals. Reports give the size threshold as 10 MW or 20 MW; this site is below both. Confirm that the final text did not add a rezoning step."

@@ -1,0 +1,41 @@
+# P1 optional enrichment. Nothing here changes a P0 number.
+lookback_start: "2023-01-01"      # same start as the permit search
+
+albedo:
+  min_box_sqft: 25000             # spec: below this a roof has too few 10 m pixels
+  # Copernicus' own files need a login, so the public Earth Search mirror is used (CONSTITUTION 3.1).
+  stac_search_url: https://earth-search.aws.element84.com/v1/search
+  collection: sentinel-2-l2a
+  assets: {blue: blue, green: green, red: red, nir: nir, scl: scl}
+  max_scene_cloud_pct: 60
+  coefficients: {blue: 0.356, green: 0.141, red: 0.130, nir: 0.373}   # spec, after Liang (2001)
+  dark_max: 0.25
+  white_min: 0.55
+  sustained_passes: 3
+  min_temp_c: 3.0                 # colder days can carry snow or frost, which also looks white
+  erosion_m: 10                   # drop the roof edge, where pixels mix with the ground
+  clear_scl: [4, 5, 6, 7]         # Sentinel-2 scene classes: vegetation, bare/built, water, unclassified
+  min_clear_share: 0.8
+
+# Which mapped building carries which box. Building numbers come from the city permits of each box.
+roofs:
+  - property_id: UE-bruckner-commons
+    label_pattern: "former Kmart box"
+    footprint_url: https://data.cityofnewyork.us/resource/5zhs-2jue.json
+    building_id: "2094839"        # BIN on DOB NOW jobs X00859956, X01296331, X01409690, X01419768
+
+weather:
+  window_days: 365
+  heavy_rain_mm: 15.0
+  freeze_tmax_c: 0.0
+  station_search_deg: 0.35
+  min_coverage: 0.9               # share of days a station must report
+  # The fixed station list, because NOAA's search service sometimes leaves stations out of its reply.
+  station_list_url: https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt
+  daily_url: https://www.ncei.noaa.gov/access/services/data/v1
+
+hail:
+  min_size_in: 1.75
+  radius_km: 3.0
+  annual_url: "https://www.spc.noaa.gov/wcm/data/{year}_hail.csv"
+  daily_url: "https://www.spc.noaa.gov/climo/reports/{day:%y%m%d}_rpts_hail.csv"

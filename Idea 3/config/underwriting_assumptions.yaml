@@ -1,0 +1,68 @@
+# All money USD; all rates decimals. low/mid/high are NUMERIC order (low <= mid <= high), not "bad/good".
+funnel:
+  min_load_hc_mw: 3.0
+  max_site_mw: 15.0
+  max_ixp_km: 35.0
+  min_sqft: 40000.0
+  max_sqft: 120000.0
+  max_feeder_distance_m: 300.0
+  min_ndsm_m: 9.5
+  height_gate_statistic: p95_m       # PLAN 4.3. p50_m (roof median) is stricter: parapets and rooftop units cannot pass it
+  excluded_flood_zones: [A, AE, AH, AO, AR, A99, V, VE]
+  downwind_half_angle_deg: 35.0
+  receptor_radius_m: 305.0
+  top_n: 5
+  max_lidar_candidates: 250          # LiDAR is read only for the best-ranked survivors (PLAN 4.3: ~50-250)
+  max_sites_per_feeder: 1           # two sites cannot both claim the same MW
+  max_sites_per_bank: 1
+  footprint_tolerance: 0.05          # flag only: LiDAR checks of the Top 5 outlines agreed to about 5%
+  density_flag_w_per_sqft: 200.0    # flag and stress-test only; does not cap the megawatts
+thermal:
+  uhi_delta_c: {low: 1.0, mid: 2.5, high: 4.0}    # YAML prior; P1 Landsat replaces it
+  peak_percentile: 99.6             # ASHRAE-style 0.4% annual design hour
+  curve:
+    free_cooling_max_c: 15.0
+    free_cooling_floor_c: -5.0
+    mechanical_min_c: 32.0
+    mechanical_full_c: 45.0
+    pue_free: [1.12, 1.16]
+    pue_transition: [1.16, 1.30]
+    pue_mechanical: [1.32, 1.45]
+    wet_bulb_dry_c: 10.0
+    wet_bulb_humid_c: 24.0
+    dry_air_relief: 0.40            # share of the transition penalty evaporative cooling removes in dry air
+diesel_seismic:
+  receptor_radius_m: 305.0
+  pm25_threshold_ug_m3: 12.0
+  pm25_radius_m: 500.0
+  added_delay_months: {low: 12.0, mid: 15.0, high: 18.0}
+  tier4_capex_usd: {low: 950000.0, mid: 1200000.0, high: 1500000.0}
+  high_pga_threshold_g: 0.40
+  seismic_usd_per_sqft: {low: 15.0, mid: 20.0, high: 25.0}
+finance:
+  operating_months: 120
+  build_months: {low: 10.0, mid: 11.0, high: 12.0}
+  control_delay_months: 36
+  control_upgrade_usd: {low: 1500000.0, mid: 2750000.0, high: 4000000.0}
+  rent_usd_per_kw_month: {low: 170.0, mid: 200.0, high: 235.0}       # per billable IT kW, power billed separately
+  occupancy: {low: 0.85, mid: 0.92, high: 0.96}
+  lease_up_months: {low: 3.0, mid: 6.0, high: 12.0}
+  rent_escalator: {low: 0.02, mid: 0.03, high: 0.035}
+  it_load_factor: 0.80
+  power_cost_recovery_share: {low: 0.90, mid: 0.95, high: 1.00}      # tariff bill passed through to tenants
+  utility_escalator: {low: 0.03, mid: 0.04, high: 0.05}
+  opex_usd_per_kw_month: {low: 20.0, mid: 24.0, high: 29.0}
+  opex_escalator: 0.03
+  property_tax_insurance_rate: 0.014
+  conversion_capex_usd_per_mw_it: {low: 11500000.0, mid: 13000000.0, high: 15000000.0}
+  acquisition_usd_per_sqft: {low: 240.0, mid: 340.0, high: 500.0}
+  include_terminal_value: true
+  exit_cap_rate: {low: 0.065, mid: 0.07, high: 0.08}
+  selling_cost_share: 0.015
+  discount_rate: {low: 0.09, mid: 0.10, high: 0.12}
+  energy_community: false
+sources:
+  rent: "CBRE H1 2026: Silicon Valley asking 200-275 USD/kW-mo at 250-500 kW; discounted here for 3-15 MW wholesale blocks"
+  conversion_capex: "Turner & Townsend 2025-26 index: Silicon Valley 13.3 USD/W new-build; 2026-27 index: AI facilities 14-16 USD/W; less shell already in place"
+  acquisition: "Kidder Mathews 2025-2026 East Bay industrial comps: 238.59 / 495.32 / 592.60 USD/sq ft"
+  other: "Occupancy, recovery share, opex, exit cap and discount rates are analyst assumptions pending IC review"

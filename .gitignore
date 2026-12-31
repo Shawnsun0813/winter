@@ -1,12 +1,20 @@
+# Local git records (kept under this name so each idea keeps its own Claude memory)
+.winter-git/
+
+# Not part of this repo
+idea-harness/
+.claude/
+
 # Python environment and build leftovers
 .venv/
 __pycache__/
 *.pyc
 *.egg-info/
 .pytest_cache/
-.coverage*
+.coverage
+.coverage.*
 
-# Downloaded source data, rebuilt by the pipeline
+# Downloaded source data, rebuilt by each pipeline
 data_cache/
 
 # Keys

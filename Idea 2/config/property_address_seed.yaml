@@ -1,0 +1,980 @@
+# Street addresses for 10-K Item 2 properties. Item 2 itself lists no street address for WSR or UE.
+# Only CONSTITUTION 3.1 sources are used. A row without 'street' has no approved source yet.
+# 'city' is the city that issues permits; 'mail_city' is the postal city when it differs.
+WSR:
+- name: Ahwatukee Plaza
+  street: 5031 E Elliot Rd
+  city: Phoenix
+  state: AZ
+  zip: '85044'
+  county: Maricopa
+  apn_or_bbl: 301-54-004T;301-54-789;301-54-916
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  lat: 33.348058
+  lon: -111.977048
+  coordinate_source: parcel centroid
+- name: Anderson Arbor
+  street: 13435 N US Highway 183
+  city: Austin
+  state: TX
+  zip: '78750'
+  county: Williamson
+  source: Austin permits 3syk-w9eu, description names the center
+  lat: 30.447533
+  lon: -97.788985
+  coordinate_source: Austin permit at 13429 N US 183, neighbouring building
+  permit_address_prefixes:
+  - 13435 N US 183
+  - 13343 N US 183
+  - 13359 N US 183
+- name: Anthem Marketplace
+  street: 3655 W Anthem Way
+  city: Phoenix
+  state: AZ
+  zip: '85086'
+  county: Maricopa
+  apn_or_bbl: 203-03-289C;203-03-311;203-03-312;203-03-313;203-03-319;203-03-320
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  lat: 33.864894
+  lon: -112.138592
+  coordinate_source: parcel centroid
+- name: Anthem Marketplace Phase II
+  street: 41722 N Gavilan Peak Pkwy
+  city: Phoenix
+  state: AZ
+  zip: '85086'
+  county: Maricopa
+  apn_or_bbl: 203-03-324;203-03-325
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  note: parcel matched to Phase II by inference
+  lat: 33.86385
+  lon: -112.137858
+  coordinate_source: parcel centroid
+- name: Arcadia Towne Center
+  street: 4750 E Indian School Rd
+  city: Phoenix
+  state: AZ
+  zip: '85018'
+  county: Maricopa
+  apn_or_bbl: 171-47-035;171-47-037
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  lat: 33.495743
+  lon: -111.979215
+  coordinate_source: parcel centroid
+- name: Ashford Village
+  street: 1801 S Dairy Ashford Rd
+  city: Houston
+  state: TX
+  zip: '77077'
+  county: Harris
+  apn_or_bbl: '0402250000001'
+  source: Harris County HCAD parcel layer (ArcGIS), owner record
+  lat: 29.747595
+  lon: -95.605343
+  coordinate_source: parcel centroid
+- name: BLVD Place
+  street: 1700 Post Oak Blvd
+  city: Houston
+  state: TX
+  zip: '77056'
+  county: Harris
+  apn_or_bbl: '1327440010001'
+  source: Harris County HCAD parcel layer (ArcGIS), owner record
+  lat: 29.749265
+  lon: -95.462324
+  coordinate_source: parcel centroid
+- name: The Citadel
+  street: 8700 E Pinnacle Peak Rd
+  city: Scottsdale
+  state: AZ
+  zip: '85255'
+  county: Maricopa
+  apn_or_bbl: 212-03-437
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  lat: 33.699245
+  lon: -111.891492
+  coordinate_source: parcel centroid
+- name: City View Village
+  street: 11224 Huebner Rd
+  city: San Antonio
+  state: TX
+  zip: '78230'
+  county: Bexar
+  apn_or_bbl: 1129501;1129502
+  source: Bexar County parcel layer (ArcGIS), owner record
+  lat: 29.546181
+  lon: -98.576242
+  coordinate_source: parcel centroid
+- name: Dana Park Pad
+  street: 1940 S Val Vista Dr
+  city: Mesa
+  state: AZ
+  zip: '85204'
+  county: Maricopa
+  apn_or_bbl: 140-65-217A
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  note: pad matched to the corner parcel by inference
+  lat: 33.379782
+  lon: -111.754563
+  coordinate_source: parcel centroid
+- name: Davenport Village
+  street: 3801 N Capital of Texas Hwy
+  city: Austin
+  state: TX
+  zip: '78746'
+  county: Travis
+  source: Austin permits 3syk-w9eu, description names the center
+  permit_address_prefixes:
+  - 3801 N CAPITAL OF TEXAS
+- name: Eldorado Plaza
+  city: McKinney
+  state: TX
+  county: Collin
+- name: Fountain Square
+  street: 510 E Bell Rd
+  city: Phoenix
+  state: AZ
+  zip: '85022'
+  county: Maricopa
+  apn_or_bbl: 208-11-003H;208-11-003K;208-11-003L;208-11-003M;208-11-003R
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  lat: 33.64132
+  lon: -112.067728
+  coordinate_source: parcel centroid
+- name: Fulton Ranch Towne Center
+  street: 4200 S Arizona Ave
+  city: Chandler
+  state: AZ
+  zip: '85248'
+  county: Maricopa
+  apn_or_bbl: 303-47-361;303-47-363;303-54-937
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  lat: 33.2459
+  lon: -111.843669
+  coordinate_source: parcel centroid
+- name: Garden Oaks Shopping Center
+  street: 3800 N Shepherd Dr
+  city: Houston
+  state: TX
+  zip: '77018'
+  county: Harris
+  apn_or_bbl: 0660460590001;1371050010001
+  source: Harris County HCAD parcel layer (ArcGIS), owner record
+  lat: 29.822141
+  lon: -95.409689
+  coordinate_source: parcel centroid
+- name: Gilbert Tuscany Village
+  street: 861 N Higley Rd
+  city: Gilbert
+  state: AZ
+  zip: '85234'
+  county: Maricopa
+  apn_or_bbl: 304-07-963
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  lat: 33.366011
+  lon: -111.720633
+  coordinate_source: parcel centroid
+- name: Heritage
+  city: Fort Worth
+  state: TX
+  county: Tarrant
+- name: HQ Village
+  city: Plano
+  state: TX
+  county: Collin
+- name: Keller Place
+  street: 2041 Rufe Snow Dr
+  city: Keller
+  state: TX
+  county: Tarrant
+  source: SEC 0000914121-04-000484 EX-99.1
+- name: La Mirada
+  street: 8900 E Pinnacle Peak Rd
+  city: Scottsdale
+  state: AZ
+  zip: '85255'
+  county: Maricopa
+  apn_or_bbl: 217-05-245;217-05-247;217-05-248;217-05-249;217-05-250;217-05-251C;217-05-252
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  lat: 33.700136
+  lon: -111.888932
+  coordinate_source: parcel centroid
+- name: Lake Woodlands Crossing
+  city: The Woodlands
+  state: TX
+  county: Montgomery
+- name: Lakeside Market
+  street: 5809 Preston Rd
+  city: Plano
+  state: TX
+  county: Collin
+  source: SEC 0001175535-21-000129 10-Q
+- name: Las Colinas
+  street: 861 W John Carpenter Fwy
+  city: Irving
+  state: TX
+  zip: '75039'
+  county: Dallas
+  source: SEC 0001437749-24-021442 EX-10.1
+- name: Lion Square
+  street: 10780 Bellaire Blvd
+  city: Houston
+  state: TX
+  zip: '77072'
+  county: Harris
+  apn_or_bbl: 0111370000119
+  source: Harris County HCAD parcel layer (ArcGIS), owner record
+  lat: 29.704675
+  lon: -95.569344
+  coordinate_source: parcel centroid
+- name: The MarketPlace at Central
+  street: 8929 N Central Ave
+  city: Phoenix
+  state: AZ
+  zip: '85020'
+  county: Maricopa
+  apn_or_bbl: 160-50-199;160-50-201A
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  note: owner is Whitestone Dunlap Crossing / Sunnyslope Village; name matched by inference
+  lat: 33.566815
+  lon: -112.07224
+  coordinate_source: parcel centroid
+- name: Market Street at DC Ranch
+  street: 20789 N Pima Rd
+  city: Scottsdale
+  state: AZ
+  zip: '85255'
+  county: Maricopa
+  apn_or_bbl: 217-68-687;217-68-687A;217-62-991
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  lat: 33.674209
+  lon: -111.888433
+  coordinate_source: parcel centroid
+- name: Paradise Plaza
+  street: 4848 E Cactus Rd
+  city: Phoenix
+  state: AZ
+  zip: '85254'
+  county: Maricopa
+  apn_or_bbl: 167-26-001K
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  note: postal city is Scottsdale, permits are issued by Phoenix
+  lat: 33.599297
+  lon: -111.976787
+  coordinate_source: parcel centroid
+- name: Parkside Village North
+  street: 5701 W Slaughter Ln
+  city: Austin
+  state: TX
+  zip: '78749'
+  county: Travis
+  apn_or_bbl: '715485'
+  source: Travis County TCAD parcel layer (ArcGIS), owner record
+  note: north or south side matched by inference
+  lat: 30.199514
+  lon: -97.869441
+  coordinate_source: parcel centroid
+  permit_address_prefixes:
+  - 5701 W SLAUGHTER
+- name: Parkside Village South
+  street: 5700 W Slaughter Ln
+  city: Austin
+  state: TX
+  zip: '78749'
+  county: Travis
+  apn_or_bbl: 715481;715482
+  source: Travis County TCAD parcel layer (ArcGIS), owner record
+  note: north or south side matched by inference
+  lat: 30.201987
+  lon: -97.86894
+  coordinate_source: parcel centroid
+  permit_address_prefixes:
+  - 5700 W SLAUGHTER
+- name: Pinnacle of Scottsdale
+  street: 23587 N Scottsdale Rd
+  city: Scottsdale
+  state: AZ
+  zip: '85255'
+  county: Maricopa
+  apn_or_bbl: 212-05-187A;212-05-001M;212-05-572
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  lat: 33.699988
+  lon: -111.923774
+  coordinate_source: parcel centroid
+- name: Pinnacle Phase II
+  street: 23687 N Scottsdale Rd
+  city: Scottsdale
+  state: AZ
+  zip: '85255'
+  county: Maricopa
+  apn_or_bbl: 212-05-573;212-05-574;212-05-182C
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  lat: 33.701358
+  lon: -111.923774
+  coordinate_source: parcel centroid
+- name: The Promenade at Fulton Ranch
+  street: 4995 S Alma School Rd
+  city: Chandler
+  state: AZ
+  zip: '85248'
+  county: Maricopa
+  apn_or_bbl: 303-48-989;303-48-990;303-48-991;303-48-992
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  lat: 33.234571
+  lon: -111.857513
+  coordinate_source: parcel centroid
+- name: Quinlan Crossing
+  street: 5145 Ranch Road 620 N
+  city: Austin
+  state: TX
+  zip: '78732'
+  county: Travis
+  source: SEC 0001175535-19-000021 EX-10.1 Schedule 5.18
+  permit_address_prefixes:
+  - 5145 N FM 620
+- name: Scottsdale Commons
+  street: 7119 E Shea Blvd
+  city: Scottsdale
+  state: AZ
+  zip: '85254'
+  county: Maricopa
+  apn_or_bbl: 175-49-003E
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  lat: 33.581221
+  lon: -111.927156
+  coordinate_source: parcel centroid
+- name: Seville
+  street: 7001 N Scottsdale Rd
+  city: Scottsdale
+  state: AZ
+  zip: '85258'
+  county: Maricopa
+  apn_or_bbl: 174-23-005Z
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  lat: 33.539516
+  lon: -111.923592
+  coordinate_source: parcel centroid
+- name: Shaver
+  street: 3809 Shaver St
+  city: Pasadena
+  state: TX
+  zip: '77504'
+  county: Harris
+  apn_or_bbl: 0432170000078
+  source: Harris County HCAD parcel layer (ArcGIS), owner record
+  lat: 29.651865
+  lon: -95.207577
+  coordinate_source: parcel centroid
+- name: Shops at Pecos Ranch
+  street: 1890 W Germann Rd
+  city: Chandler
+  state: AZ
+  zip: '85286'
+  county: Maricopa
+  apn_or_bbl: 303-26-988
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  lat: 33.277181
+  lon: -111.874439
+  coordinate_source: parcel centroid
+- name: Shops at Starwood
+  street: 6959 Lebanon Rd
+  city: Frisco
+  state: TX
+  county: Collin
+  source: SEC 0001539497-14-001112 CMBS Annex A
+- name: The Shops at Williams Trace
+  street: 2442 Highway 6
+  city: Sugar Land
+  state: TX
+  zip: '77478'
+  county: Fort Bend
+  source: SEC 0001175535-19-000021 EX-10.1 Schedule 5.18
+- name: Starwood Phase II
+  street: 6959 Lebanon Rd
+  city: Frisco
+  state: TX
+  county: Collin
+  source: SEC 0001539497-14-001112 CMBS Annex A
+  note: phase shares the main center address
+- name: The Strand at Huebner Oaks
+  street: 11225 Huebner Rd
+  city: San Antonio
+  state: TX
+  zip: '78230'
+  county: Bexar
+  apn_or_bbl: '630308'
+  source: Bexar County parcel layer (ArcGIS), owner record
+  lat: 29.547123
+  lon: -98.577702
+  coordinate_source: parcel centroid
+- name: San Clemente
+  street: 3600 N Capital of Texas Hwy
+  city: Austin
+  state: TX
+  zip: '78746'
+  county: Travis
+  apn_or_bbl: '495670'
+  source: Travis County TCAD parcel layer (ArcGIS), owner record
+  note: matched by owner and location
+  lat: 30.334224
+  lon: -97.808146
+  coordinate_source: parcel centroid
+  permit_address_prefixes:
+  - 3600 N CAPITAL OF TEXAS
+- name: South Hulen Shopping Center
+  street: 4801 Overton Ridge Blvd
+  city: Fort Worth
+  state: TX
+  county: Tarrant
+  source: SEC 0001539497-18-000277 CMBS Annex A
+  lat: 32.67537
+  lon: -97.39952
+  coordinate_source: Fort Worth permit layer, 43 permits at 4801 Overton Ridge Blvd
+- name: Sunset at Pinnacle Peak
+  street: 7609 E Pinnacle Peak Rd
+  city: Scottsdale
+  state: AZ
+  zip: '85255'
+  county: Maricopa
+  apn_or_bbl: 212-02-002J
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  note: owner is Whitestone Shops at Pinnacle
+  lat: 33.697286
+  lon: -111.91552
+  coordinate_source: parcel centroid
+- name: Terravita Marketplace
+  street: 34422 N Scottsdale Rd
+  city: Scottsdale
+  state: AZ
+  zip: '85266'
+  county: Maricopa
+  apn_or_bbl: 216-49-003R;216-49-003P;216-49-003Q
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  lat: 33.798105
+  lon: -111.929642
+  coordinate_source: parcel centroid
+- name: Town Park
+  street: 6000 S Gessner Rd
+  city: Houston
+  state: TX
+  zip: '77036'
+  county: Harris
+  source: SEC 0001175535-19-000021 EX-10.1 Schedule 5.18
+- name: Village Shops at Dana Park
+  street: 3420 E Baseline Rd
+  city: Mesa
+  state: AZ
+  zip: '85204'
+  county: Maricopa
+  apn_or_bbl: 140-65-219A
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  lat: 33.379619
+  lon: -111.757044
+  coordinate_source: parcel centroid
+- name: Village Square at Dana Park
+  street: 1822 S Val Vista Dr
+  city: Mesa
+  state: AZ
+  zip: '85204'
+  county: Maricopa
+  apn_or_bbl: 140-65-222A;140-65-216;140-65-215A;140-65-223A
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  lat: 33.382507
+  lon: -111.756347
+  coordinate_source: parcel centroid
+- name: Williams Trace Plaza
+  street: 3300 Highway 6
+  city: Sugar Land
+  state: TX
+  zip: '77478'
+  county: Fort Bend
+  source: SEC 0001175535-19-000021 EX-10.1 Schedule 5.18
+- name: Windsor Park
+  street: 8540 Fourwinds Dr
+  city: Windcrest
+  state: TX
+  zip: '78239'
+  county: Bexar
+  apn_or_bbl: '342437'
+  source: Bexar County parcel layer (ArcGIS), owner record
+  lat: 29.51616
+  lon: -98.394725
+  coordinate_source: parcel centroid
+- name: World Cup Plaza
+  street: 5566 W Main St
+  city: Frisco
+  state: TX
+  county: Collin
+  source: SEC full-text hit 2013-10-22, tenant lease list
+- name: Anderson Arbor PAD
+  street: 13435 N US Highway 183
+  city: Austin
+  state: TX
+  zip: '78750'
+  county: Williamson
+  source: same site as Anderson Arbor
+  note: land parcel, center address used
+  lat: 30.447533
+  lon: -97.788985
+  coordinate_source: Austin permit at 13429 N US 183, neighbouring building
+- name: BLVD Phase II-B
+  street: 1718 Sky Lark Ln
+  city: Houston
+  state: TX
+  zip: '77056'
+  county: Harris
+  apn_or_bbl: '1336360010001'
+  source: Harris County HCAD parcel layer (ArcGIS), owner record
+  note: land parcel matched by inference
+  lat: 29.749382
+  lon: -95.4641
+  coordinate_source: parcel centroid
+- name: Dana Park Development
+  street: 1822 S Val Vista Dr
+  city: Mesa
+  state: AZ
+  zip: '85204'
+  county: Maricopa
+  apn_or_bbl: 140-65-223B
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  note: land parcel, center address used
+  lat: 33.384682
+  lon: -111.75788
+  coordinate_source: parcel centroid
+- name: Eldorado Plaza Development
+  city: McKinney
+  state: TX
+  county: Collin
+- name: Market Street at DC Ranch (land)
+  street: 20789 N Pima Rd
+  city: Scottsdale
+  state: AZ
+  zip: '85255'
+  county: Maricopa
+  source: Maricopa County parcel layer (ArcGIS), owner entity named after the center
+  note: land parcel, center address used
+UE:
+- name: Walnut Creek (Mt. Diablo)
+  street: 1556 Mt Diablo Blvd
+  city: Walnut Creek
+  state: CA
+  county: Contra Costa
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Walnut Creek (Olympic)
+  street: 1149 S Main St
+  city: Walnut Creek
+  state: CA
+  county: Contra Costa
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Newington Commons
+  city: Newington
+  state: CT
+  county: Hartford
+- name: Goucher Commons
+  street: 801 Goucher Blvd
+  city: Towson
+  state: MD
+  county: Baltimore
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Rockville Town Center
+  street: 199 E Montgomery Ave
+  city: Rockville
+  state: MD
+  county: Montgomery
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: The Village at Waugh Chapel
+  city: Gambrills
+  state: MD
+  county: Anne Arundel
+- name: Wheaton
+  city: Wheaton
+  state: MD
+  county: Montgomery
+- name: Woodmore Towne Centre
+  street: 2250 Petrie Ln
+  city: Glenarden
+  state: MD
+  county: Prince George's
+  source: SEC 0001539497-22-000842 CMBS term sheet
+- name: Brighton Mills
+  city: Allston
+  state: MA
+  county: Suffolk
+- name: Cambridge
+  city: Cambridge
+  state: MA
+  county: Middlesex
+- name: Gateway Center
+  city: Everett
+  state: MA
+  county: Middlesex
+- name: Shoppers World
+  city: Framingham
+  state: MA
+  county: Middlesex
+- name: The Shops at Riverwood
+  city: Boston
+  state: MA
+  county: Suffolk
+- name: Wonderland Marketplace
+  city: Revere
+  state: MA
+  county: Suffolk
+- name: Manchester Plaza
+  street: 14244 Manchester Rd
+  city: Manchester
+  state: MO
+  county: St. Louis
+  source: SEC 0001611547-17-000059 EX-10.2
+- name: Salem
+  city: Salem
+  state: NH
+  county: Rockingham
+- name: Bergen Town Center - East
+  city: Paramus
+  state: NJ
+  county: Bergen
+- name: Bergen Town Center - West
+  street: 1 Bergen Town Center
+  city: Paramus
+  state: NJ
+  county: Bergen
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Briarcliff Commons
+  street: 1711 State Route 10
+  city: Morris Plains
+  state: NJ
+  county: Morris
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Brick Commons
+  street: 644 State Route 70
+  city: Brick
+  state: NJ
+  county: Ocean
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Brunswick Commons
+  street: 333 State Route 18
+  city: East Brunswick
+  state: NJ
+  county: Middlesex
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Carlstadt Commons
+  city: Carlstadt
+  state: NJ
+  county: Bergen
+- name: Garfield Commons
+  street: 174 Passaic St
+  city: Garfield
+  state: NJ
+  county: Bergen
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Greenbrook Commons
+  street: 1601 US Highway 22
+  city: Watchung
+  state: NJ
+  county: Somerset
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+  note: matched by tenant and size
+- name: Hackensack Commons
+  street: 450 Hackensack Ave
+  city: Hackensack
+  state: NJ
+  county: Bergen
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Hanover Commons
+  street: 200 State Route 10
+  city: East Hanover
+  state: NJ
+  county: Morris
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Heritage Square
+  city: Watchung
+  state: NJ
+  county: Somerset
+- name: Hudson Commons
+  street: 733 State Route 440
+  city: Jersey City
+  state: NJ
+  county: Hudson
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Hudson Mall
+  street: 701 State Route 440
+  city: Jersey City
+  state: NJ
+  county: Hudson
+  source: SEC 0001144204-08-024496 EX-10.2
+- name: Kearny Commons
+  street: 175 Passaic Ave
+  city: Kearny
+  state: NJ
+  county: Hudson
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Ledgewood Commons
+  city: Ledgewood
+  state: NJ
+  county: Morris
+- name: Lodi Commons
+  street: 4 Memorial Dr
+  city: Lodi
+  state: NJ
+  county: Bergen
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+  note: center was larger in 2015
+- name: Manalapan Commons
+  street: 15 US Highway 9
+  city: Manalapan
+  state: NJ
+  county: Monmouth
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Marlton Commons
+  street: 307 State Route 70
+  city: Marlton
+  state: NJ
+  county: Burlington
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Millburn Gateway Center
+  street: 187 Millburn Ave
+  city: Millburn
+  state: NJ
+  county: Essex
+  source: SEC 0001611547-17-000059 EX-10.2
+- name: Montclair
+  street: 701 Bloomfield Ave
+  city: Montclair
+  state: NJ
+  county: Essex
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Paramus
+  city: Paramus
+  state: NJ
+  county: Bergen
+- name: Plaza at Cherry Hill
+  street: 2100 State Route 38
+  city: Cherry Hill
+  state: NJ
+  county: Camden
+  source: SEC 0001611547-17-000059 EX-10.2
+- name: Plaza at Woodbridge
+  street: 675 US Highway 1
+  city: Iselin
+  state: NJ
+  county: Middlesex
+  source: SEC 0001611547-17-000059 EX-10.2
+- name: Rockaway River Commons
+  street: 437 US Highway 46
+  city: Dover
+  state: NJ
+  county: Morris
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+  note: matched by tenant and size
+- name: Rutherford Commons
+  street: 150 State Route 17
+  city: East Rutherford
+  state: NJ
+  county: Bergen
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Stelton Commons
+  city: South Plainfield
+  state: NJ
+  county: Middlesex
+- name: Tonnelle Commons
+  street: 2100 88th St
+  city: North Bergen
+  state: NJ
+  county: Hudson
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Totowa Commons
+  street: 545 US Highway 46
+  city: Totowa
+  state: NJ
+  county: Passaic
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Town Brook Commons
+  street: 754 State Route 35
+  city: Middletown
+  state: NJ
+  county: Monmouth
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: West Branch Commons
+  street: 1701 Morris Ave
+  city: Union
+  state: NJ
+  county: Union
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+  note: matched by tenant and size
+- name: West End Commons
+  street: 1200 US Highway 22
+  city: North Plainfield
+  state: NJ
+  county: Somerset
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+  note: matched by tenant and size
+- name: Woodbridge Commons
+  street: 306 US Highway 9 N
+  city: Woodbridge
+  state: NJ
+  county: Middlesex
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Amherst Commons
+  street: 3050 Sheridan Dr
+  city: Amherst
+  state: NY
+  county: Erie
+  source: SEC 0001539497-20-000567 CMBS term sheet
+- name: Bruckner Commons
+  street: 1998 Bruckner Blvd
+  city: New York
+  state: NY
+  county: Bronx
+  apn_or_bbl: 2036730001;2036730002;2036730060
+  source: NYC PLUTO 64uk-42ks owner record
+  note: lot 2036730002 appears on current permits at 1998 Bruckner Blvd but not yet in PLUTO
+  lat: 40.824663
+  lon: -73.857724
+  coordinate_source: parcel centroid
+  mail_city: Bronx
+- name: Burnside Commons
+  street: 603 Burnside Ave
+  city: Inwood
+  state: NY
+  county: Nassau
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Cross Bay Commons
+  street: 156-40 Cross Bay Blvd
+  city: New York
+  state: NY
+  county: Queens
+  apn_or_bbl: '4139570012'
+  source: NYC PLUTO 64uk-42ks owner record
+  lat: 40.663124
+  lon: -73.841436
+  coordinate_source: parcel centroid
+  mail_city: Howard Beach
+- name: Dewitt
+  city: Dewitt
+  state: NY
+  county: Onondaga
+- name: Forest Commons
+  street: 2040 Forest Ave
+  city: New York
+  state: NY
+  county: Richmond
+  apn_or_bbl: '5016960008'
+  source: NYC PLUTO 64uk-42ks owner record
+  lat: 40.62522
+  lon: -74.157162
+  coordinate_source: parcel centroid
+  mail_city: Staten Island
+- name: Gun Hill Commons
+  street: 1770 E Gun Hill Rd
+  city: New York
+  state: NY
+  county: Bronx
+  apn_or_bbl: '2044940001'
+  source: NYC PLUTO 64uk-42ks owner record
+  lat: 40.863464
+  lon: -73.834888
+  coordinate_source: parcel centroid
+  mail_city: Bronx
+- name: Henrietta Commons
+  city: Henrietta
+  state: NY
+  county: Monroe
+- name: Huntington Commons
+  street: 839 New York Ave
+  city: Huntington
+  state: NY
+  county: Suffolk
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Kingswood Crossing
+  street: 1712 E 14th St
+  city: New York
+  state: NY
+  county: Kings
+  apn_or_bbl: '3067960009'
+  source: NYC PLUTO 64uk-42ks owner record
+  lat: 40.607674
+  lon: -73.959498
+  coordinate_source: parcel centroid
+  mail_city: Brooklyn
+- name: Meadowbrook Commons
+  street: 240 W Sunrise Hwy
+  city: Freeport
+  state: NY
+  county: Nassau
+  source: UE FY2014 10-K Item 2
+- name: Mount Kisco Commons
+  street: 195 N Bedford Rd
+  city: Mount Kisco
+  state: NY
+  county: Westchester
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: New Hyde Park
+  city: New Hyde Park
+  state: NY
+  county: Nassau
+- name: Shops at Bruckner
+  street: 1906 Story Ave
+  city: New York
+  state: NY
+  county: Bronx
+  apn_or_bbl: '2036450001'
+  source: NYC PLUTO 64uk-42ks owner record
+  lat: 40.823053
+  lon: -73.859056
+  coordinate_source: parcel centroid
+  mail_city: Bronx
+- name: Yonkers Gateway
+  street: 2500 Central Park Ave
+  city: Yonkers
+  state: NY
+  zip: '10710'
+  county: Westchester
+  source: SEC 0001539497-14-000515 CMBS term sheet
+- name: Broomall Commons
+  street: 2940 Springfield Rd
+  city: Broomall
+  state: PA
+  county: Delaware
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+- name: Lincoln Plaza
+  city: Lancaster
+  state: PA
+  county: Lancaster
+- name: Marten Commons
+  street: 2353 Street Rd
+  city: Bensalem
+  state: PA
+  county: Bucks
+  source: SEC 0001104659-15-065179 EX-99.2 property book
+  note: matched by tenant and size
+- name: Wilkes-Barre Commons
+  street: 461 Mundy St
+  city: Wilkes-Barre
+  state: PA
+  county: Luzerne
+  source: UE FY2014 10-K Item 2
+- name: Wyomissing
+  city: Wyomissing
+  state: PA
+  county: Berks
+- name: Charleston
+  city: Charleston
+  state: SC
+  county: Charleston
+- name: Norfolk
+  city: Norfolk
+  state: VA
+  county: Norfolk City
+- name: Shops at Caguas
+  city: Caguas
+  state: PR
+  county: Caguas
+- name: The Outlets at Montehiedra
+  city: San Juan
+  state: PR
+  county: San Juan
+- name: Sunrise Mall
+  city: Massapequa
+  state: NY
+  county: Nassau

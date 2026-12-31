@@ -1,0 +1,43 @@
+# Written by `reit-sno phase0-discover`. Do not edit by hand.
+checked_at_utc: '2026-12-31T13:38:31+00:00'
+portals:
+  austin:
+    live: true
+    sample_rows: 3
+    mapped_columns_absent_in_sample:
+    - completed_date
+    - total_job_valuation
+    banned_columns_present:
+    - expiresdate
+  nyc:
+    live: true
+    sample_rows: 3
+    mapped_columns_absent_in_sample: []
+    banned_columns_present:
+    - expired_date
+  phoenix:
+    live: true
+    sample_rows: 3
+    mapped_columns_absent_in_sample: []
+    banned_columns_present:
+    - PER_EXPIRE_DATE
+  scottsdale:
+    live: true
+    sample_rows: 3
+    mapped_columns_absent_in_sample: []
+    banned_columns_present: []
+  gilbert:
+    live: true
+    sample_rows: 3
+    mapped_columns_absent_in_sample: []
+    banned_columns_present: []
+  fort_worth:
+    live: true
+    sample_rows: 3
+    mapped_columns_absent_in_sample: []
+    banned_columns_present: []
+  prince_georges:
+    live: true
+    sample_rows: 3
+    mapped_columns_absent_in_sample: []
+    banned_columns_present: []

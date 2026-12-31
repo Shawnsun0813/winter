@@ -1,0 +1,40 @@
+# PG&E Electric Schedule B-20, bundled service, PRIMARY voltage (12/21 kV feeders). Rates in USD, shares as decimals.
+tariff_id: PGE_B20_PRIMARY
+utility: "PG&E"
+voltage_class: primary
+min_mw: 3.0
+max_mw: 15.0
+effective_date: "2026-03-01"
+verification_status: VERIFIED_PRIMARY_SOURCE
+source: "PG&E Electric Schedule B-20, Cal. P.U.C. Sheet No. 61081-E, Advice 7846-E, effective 2026-03-01 (https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_B-20.pdf)"
+customer_charge_usd_per_month: 3355.82   # $110.32836/meter/day x 365 / 12
+bess_discharge_window_hours: 5.0         # 4-9 pm peak, every day
+contract_years: 0
+seasons:
+  - name: summer
+    months: [6, 7, 8, 9]
+    demand_charges:
+      - {name: max_peak_demand, usd_per_kw_month: 43.88, bess_shaveable: true}
+      - {name: max_part_peak_demand, usd_per_kw_month: 9.45, bess_shaveable: false}
+      - {name: max_demand_anytime, usd_per_kw_month: 34.28, bess_shaveable: false}
+    energy_charges:                       # hour_share must sum to 1.0
+      - {period: peak, usd_per_kwh: 0.17322, hour_share: 0.208333333}
+      - {period: part_peak, usd_per_kwh: 0.13597, hour_share: 0.166666667}
+      - {period: off_peak, usd_per_kwh: 0.10998, hour_share: 0.625}
+  - name: winter
+    months: [1, 2, 10, 11, 12]
+    demand_charges:
+      - {name: max_peak_demand, usd_per_kw_month: 2.34, bess_shaveable: true}
+      - {name: max_demand_anytime, usd_per_kw_month: 34.28, bess_shaveable: false}
+    energy_charges:
+      - {period: peak, usd_per_kwh: 0.14951, hour_share: 0.208333333}
+      - {period: off_peak, usd_per_kwh: 0.11005, hour_share: 0.791666667}
+  - name: spring_super_off_peak           # super off-peak 9 am-2 pm, March-May
+    months: [3, 4, 5]
+    demand_charges:
+      - {name: max_peak_demand, usd_per_kw_month: 2.34, bess_shaveable: true}
+      - {name: max_demand_anytime, usd_per_kw_month: 34.28, bess_shaveable: false}
+    energy_charges:
+      - {period: peak, usd_per_kwh: 0.14951, hour_share: 0.208333333}
+      - {period: super_off_peak, usd_per_kwh: 0.05406, hour_share: 0.208333333}
+      - {period: off_peak, usd_per_kwh: 0.11005, hour_share: 0.583333334}

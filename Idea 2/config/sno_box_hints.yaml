@@ -1,0 +1,20 @@
+# Assigns permits to one box AFTER the location match has tied them to the center.
+# Never used to find permits. A box with no hint, or no hit, falls back to the disclosed-spend proxy.
+# box_sqft comes from NYC DOB NOW job filings (w9ak-ipjd, total_construction_floor_area).
+UE:
+  "Bruckner Commons (Phase A)":
+    pattern: "\\bBJ'?S?\\b"
+    box_sqft: 110502
+    box_sqft_source: "DOB NOW job X01296331-I1"
+  "Bruckner Commons (Phase C)":
+    # UE names no tenant. These two job filings sit at 1998 Bruckner Blvd, second floor of the same building.
+    pattern: "ROSS DRESS|\\bDD'?S? DISCOUNTS"
+    box_sqft: 52504
+    box_sqft_source: "DOB NOW jobs X01409690-I1 (27,627) and X01419768-I1 (24,877)"
+    inferred: "tenants Ross Dress for Less and DD's Discounts are inferred from city filings; UE has not named them"
+  "Bruckner Commons (Phase B)":
+    pattern: "CHICK[- ]?FIL|CHIPOTLE"
+  "Woodmore Towne Centre (Phase A)":
+    pattern: "BANK OF AMERICA|\\bBOA\\b"
+  "Woodmore Towne Centre (Phase B)":
+    pattern: "PATRIOT|HONEYGROW"

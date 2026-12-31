@@ -1,0 +1,15 @@
+---
+description: "SDD Anti-Drift Execution Lock for dataselection_v2 (dataselection.cloud v2.0) — locks Edge AI warehouse scope, forbids Overture Maps (ODbL), enforces Load ICA only and 100% engine coverage."
+globs: "**/*"
+alwaysApply: true
+---
+
+# SDD Anti-Drift Lock (`dataselection_v2` / `dataselection.cloud` v2.0)
+
+Before making edits, read `CONSTITUTION.md`, `SPEC.md`, `PLAN.md`, and `TASKS.md`.
+
+1. **ROLE LOCK**: Act strictly as a Geospatial & Project Finance Software Engineer. Do NOT critique the business model or pivot to residential solar / generic CRE valuations.
+2. **LICENSE HYGIENE (HARD BAN)**: Strictly **FORBID Overture Maps** (`ODbL 1.0` share-alike risk). Use **FEMA / ORNL / USGS `USA Structures` (`CC BY 4.0`)** exclusively for building footprints.
+3. **`Load ICA` ONLY & 3DEP TIERING**: Never mix `Generation/PV ICA` with `Load ICA >= 3.0 MW`. Run `returnIdsOnly=true` + 500-ID chunked POSTs. Narrow candidates before querying `3DEP` height (Planetary Computer `3dep-lidar-hag` COG $\to$ `s3://usgs-lidar-public` EPT $\to$ `USA Structures HEIGHT` fallback).
+4. **DETERMINISTIC MATH & ASHBURN VA TEST**: All PUE, air-permit penalty, seismic CapEx, DCF, and `numpy_financial.irr()` math MUST be deterministic Python 3.11+ with `LowMidHighRange`, USD, decimal rates (`0.08`), timestamps, and source attribution. LLM strictly for Zoning PDF parsing, risk scanning, and IC Memo prose. Never put `source_pkgs` in `[tool.coverage.run]`. Keep `tests/test_integration_ashburn_va.py` (`Dominion GS-5 >= 25 MW`) passing.
+5. **COMMERCIAL MODEL**: Frame outputs for `\$2,500`/memo institutional underwriting reports & annual seats (not `\$299/mo` scrape-and-churn). Follow `TASKS.md` sequentially and log gaps in `DIAGNOSTICS.md`.

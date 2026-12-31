@@ -1,0 +1,32 @@
+# SCE TOU-8 Option D. NOT USED BY THE P0 PG&E SLICE. Current sheet sits behind a SharePoint viewer and could not be
+# machine-read on 2026-12-31, so these are the newest open record found: 2022-06-01, below-2-kV. REFRESH BEFORE USE.
+tariff_id: SCE_TOU8_OPTION_D
+utility: "SCE"
+voltage_class: secondary_proxy
+min_mw: 3.0
+max_mw: 15.0
+effective_date: "2022-06-01"
+verification_status: STALE_SECONDARY_SOURCE
+source: "OpenEI URDB 62dedacbf88ebf47e81c3d8a (SCE TOU-8 Option D, under 2 kV, effective 2022-06-01) - stale; replace with the current Cal. PUC sheet (https://www.sce.com/tariffbooks)"
+customer_charge_usd_per_month: 747.76
+bess_discharge_window_hours: 5.0
+contract_years: 0
+seasons:
+  - name: summer
+    months: [6, 7, 8, 9]
+    demand_charges:
+      - {name: time_related_on_peak, usd_per_kw_month: 42.54, bess_shaveable: true}
+      - {name: facilities_related, usd_per_kw_month: 19.54, bess_shaveable: false}
+    energy_charges:                       # 4-9 pm; weekday on-peak, weekend mid-peak
+      - {period: on_peak, usd_per_kwh: 0.13716, hour_share: 0.148809524}
+      - {period: mid_peak, usd_per_kwh: 0.12745, hour_share: 0.05952381}
+      - {period: off_peak, usd_per_kwh: 0.09591, hour_share: 0.791666666}
+  - name: winter
+    months: [1, 2, 3, 4, 5, 10, 11, 12]
+    demand_charges:
+      - {name: time_related_mid_peak, usd_per_kw_month: 10.55, bess_shaveable: true}
+      - {name: facilities_related, usd_per_kw_month: 19.54, bess_shaveable: false}
+    energy_charges:                       # 4-9 pm mid-peak; 8 am-4 pm super off-peak
+      - {period: mid_peak, usd_per_kwh: 0.11321, hour_share: 0.208333333}
+      - {period: super_off_peak, usd_per_kwh: 0.07974, hour_share: 0.333333333}
+      - {period: off_peak, usd_per_kwh: 0.10158, hour_share: 0.458333334}

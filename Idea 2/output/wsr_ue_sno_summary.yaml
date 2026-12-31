@@ -1,0 +1,134 @@
+as_of_utc: '2026-12-31T15:17:42+00:00'
+generated_at_utc: '2026-12-31T15:17:42+00:00'
+source_attribution:
+- https://www.sec.gov/Archives/edgar/data/1175535/000143774926007232/wstr20251231_10k.htm
+- https://www.sec.gov/Archives/edgar/data/1611547/000161154726000022/ue-20251231.htm
+- SEC 8-K 0001611547-26-000069 exhibit992-supplementaldis.htm, filed 2026-10-28
+filings:
+  WSR:
+    accession: 0001437749-26-007232
+    filed: '2026-03-06'
+    period: '2025-12-31'
+  UE:
+    accession: 0001611547-26-000022
+    filed: '2026-02-11'
+    period: '2025-12-31'
+wsr_status: Acquired by Ares affiliates 2026-07-14 at USD 19.00 cash per share; Form 15 filed 2026-07-24. FY2025 10-K is the
+  last annual report.
+recall:
+  WSR:
+    properties_in_10k: 56
+    geocode_methods:
+      SEED_COORDINATE: 39
+      CENSUS_BATCH: 11
+      UNRESOLVED: 6
+    permit_api_status:
+      OPEN_REST_ARCGIS: 20
+      OPEN_REST_SOCRATA: 7
+      NO_PUBLIC_REST_PORTAL: 29
+    centers_queried: 25
+    centers_with_retail_permit: 22
+    recall_of_queried: 0.88
+    recall_of_all_properties: 0.3929
+    centers_confirmed_on_site: 17
+    confirmed_recall_of_queried: 0.68
+    confirmed_recall_of_all_properties: 0.3036
+    unique_permits: 381
+    by_portal:
+      austin:
+        centers: 7
+        centers_with_hit: 7
+        centers_confirmed_on_site: 6
+        permits: 178
+        match_basis:
+          ADDRESS_NO_COORDINATES: 21
+          RADIUS: 157
+      fort_worth:
+        centers: 1
+        centers_with_hit: 1
+        centers_confirmed_on_site: 1
+        permits: 29
+        match_basis:
+          RADIUS: 29
+      gilbert:
+        centers: 1
+        centers_with_hit: 1
+        centers_confirmed_on_site: 1
+        permits: 12
+        match_basis:
+          RADIUS_AND_PARCEL: 11
+          RADIUS: 1
+      phoenix:
+        centers: 7
+        centers_with_hit: 4
+        centers_confirmed_on_site: 1
+        permits: 44
+        match_basis:
+          RADIUS: 44
+      scottsdale:
+        centers: 9
+        centers_with_hit: 9
+        centers_confirmed_on_site: 8
+        permits: 131
+        match_basis:
+          PARCEL: 74
+          RADIUS: 22
+          RADIUS_AND_PARCEL: 35
+  UE:
+    properties_in_10k: 73
+    geocode_methods:
+      CENSUS_BATCH: 35
+      UNRESOLVED: 32
+      SEED_COORDINATE: 6
+    permit_api_status:
+      NO_PUBLIC_REST_PORTAL: 66
+      OPEN_REST_SOCRATA: 7
+    centers_queried: 7
+    centers_with_retail_permit: 7
+    recall_of_queried: 1.0
+    recall_of_all_properties: 0.0959
+    centers_confirmed_on_site: 7
+    confirmed_recall_of_queried: 1.0
+    confirmed_recall_of_all_properties: 0.0959
+    unique_permits: 525
+    by_portal:
+      nyc:
+        centers: 6
+        centers_with_hit: 6
+        centers_confirmed_on_site: 6
+        permits: 577
+        match_basis:
+          PARCEL: 48
+          RADIUS: 380
+          RADIUS_AND_PARCEL: 145
+          CERTIFICATE: 4
+      prince_georges:
+        centers: 1
+        centers_with_hit: 1
+        centers_confirmed_on_site: 1
+        permits: 18
+        match_basis:
+          STREET: 18
+permit_rows_dropped:
+  in the box corner, outside 180 m: 151
+  not a commercial construction permit: 55
+permit_query_failures: []
+sno:
+  UE_boxes_audited: 15
+  WSR_boxes_audited: 0
+  WSR_reason: WSR discloses no list of signed-not-open leases
+  WSR_open_permit_leads: 20
+  stage_from_city_permit: 3
+  stage_from_spend_proxy: 12
+  projects_excluded:
+  - 'Kingswood Crossing (Phase A): Adding 17,000± sf Emblem Health (open)'
+  - 'Bergen Town Center (Phase G): Adding Capon''s Burgers (open) and Tatte Bakery & Cafe (open)'
+  - 'Plaza at Woodbridge (Phase B): Expanding existing ExtraSpace self-storage by 13,000± sf in vacant space'
+  not_commenced_leases_without_project_cost:
+    Town Brook Commons:
+    - Iron Revolution Gym
+  disclosed_pipeline_gross_rent_usd: 21000000.0
+  disclosed_pipeline_rent_in_projects_usd: 15600000.0
+  implied_rent_of_audited_boxes_usd: 16896000.0
+assumptions: Stage durations, free rent and carry cost are assumptions in config/sno_finance.yaml
+credit: Drafted by Claude (Anthropic), based on the direction of Shixuan Sun.

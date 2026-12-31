@@ -1,0 +1,69 @@
+# LOAD hosting capacity only. `forbidden_field_pattern` blocks any generation / PV column from ever being requested.
+forbidden_field_pattern: "(^|_)(gen|generation|pv|solar|photovoltaic)|gencapacity|genericpv|genericcapacity|uniform_generation"
+query: {chunk_size: 500, max_concurrency: 6, timeout_s: 60}
+utilities:
+  pge_grip:
+    display_name: "PG&E GRIP"
+    feature_server: "https://services2.arcgis.com/mJaJSax0KPHoCNB6/arcgis/rest/services/DRPComplianceRelProd/FeatureServer"
+    load_layer_id: 3                          # LineDetail (line sections, has geometry)
+    load_field: LoadCapacity_kW
+    load_field_to_mw: 0.001
+    feeder_id_field: FeederId
+    feeder_name_field: FeederName
+    voltage_field: voltage_kv
+    extra_fields: [phase_cnt, CSV_LineSection, limiting_criteria, limiting_month_hour, lica_analysis_date, Division]
+    base_where: "phase_cnt = 3 AND Publish = 1"
+    feeder_table: {id: 35, feeder_id_field: FeederID, load_field: load_hosting_capacity, extra_fields: [peak_load_mw, queued_load_mw, Substation]}
+    bank_table: {id: 34, feeder_id_field: feeder_id, load_field: load_hosting_capacity, extra_fields: [bank_id, bank_capacity]}
+    tariff: tariffs_pge_b20.yaml
+    air_district: "BAAQMD Reg 2 Rule 5"
+    region:
+      name: "Silicon Valley spillover / East Bay"
+      bbox: [-122.32, 37.38, -121.86, 37.86]  # lon_min, lat_min, lon_max, lat_max
+      utm_epsg: 32610
+      asos_stations: {HWD: [37.6592, -122.1217], OAK: [37.7213, -122.2208], SJC: [37.3594, -121.9244], NUQ: [37.4058, -122.0481]}
+      ept_projects: [CA_AlamedaCo_2_2021, CA_AlamedaCo_1_2021, CA_AlamedaCo_3_2021, CA_SantaClaraCounty_2020, CA_ContraCosta_1_2022]
+  sce_drpep:
+    display_name: "SCE DRPEP"
+    feature_server: "https://drpep.sce.com/arcgis_server/rest/services/Hosted/ICA_Layer/FeatureServer"
+    load_layer_id: 0                          # ICA - Circuit Segments
+    load_field: ica_overall_load
+    load_field_is_text: true                  # stored as string; threshold applied client-side
+    load_field_to_mw: 1.0
+    feeder_id_field: circuit_name
+    feeder_name_field: circuit_name
+    voltage_field: circuit_voltage
+    extra_fields: [section_id, substation_name]
+    base_where: "1=1"
+    tariff: tariffs_sce_tou8.yaml
+    air_district: "SCAQMD Rule 1401 / 1401.1"
+  coned:
+    display_name: "ConEd"
+    feature_server: "https://services.arcgis.com/ciPnsNFi1JLWVjva/arcgis/rest/services/CECONY_EVM_Feeders_Prod/FeatureServer"
+    load_layer_id: 0                          # Summer Load Capacity for 3PH Feeders
+    load_field: EV_HEADROOM                   # alias: "Summer Load Capacity"
+    load_field_to_mw: 1.0
+    feeder_id_field: FEEDER_ID
+    feeder_name_field: FEEDER_ID
+    voltage_field: VOLTAGE_KV
+    extra_fields: [SUBSTATION, SUBST_PEAK]
+    base_where: "1=1"
+    tariff: tariffs_coned_sc9.yaml
+    air_district: "NYSDEC Part 212"
+sources:
+  peeringdb: {url: "https://www.peeringdb.com/api", core_min_ix_count: 2, core_min_net_count: 20, search_bbox: [-122.7, 36.9, -121.4, 38.2]}
+  usa_structures:
+    url: "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0"
+    warehouse_occupancies: ["Industrial/Light", "Industrial/Heavy", "Industrial/Food/Drugs/Chemicals", "Industrial/Metals/Minerals Processing", "Industrial/Construction", "Commercial/Wholesale Trade"]
+  planetary_computer: {stac: "https://planetarycomputer.microsoft.com/api/stac/v1", surface_collection: 3dep-lidar-dsm, ground_collection: 3dep-seamless, ground_gsd_m: 10}
+  aws_ept: {url: "https://usgs-lidar-public.s3.amazonaws.com", target_spacing_m: 1.0, ground_ring_m: 25.0}
+  height_rules: {roof_erosion_m: 3.0, min_roof_points: 100}
+  nfhl: {url: "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28", chunk_size: 100, max_concurrency: 2}
+  usgs_seismic: {url: "https://earthquake.usgs.gov/ws/designmaps/asce7-16.json"}
+  asos: {url: "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py", years: 10}
+  open_meteo: {url: "https://archive-api.open-meteo.com/v1/archive"}
+  aqs: {url: "https://aqs.epa.gov/aqsweb/airdata", years: [2025, 2024], max_monitor_km: 40}  # newest year with a monitor in range wins
+  nces_public: {url: "https://nces.ed.gov/opengis/rest/services/K12_School_Locations/EDGE_GEOCODE_PUBLICSCH_2425/MapServer/0"}
+  nces_private: {url: "https://nces.ed.gov/opengis/rest/services/K12_School_Locations/EDGE_GEOCODE_PRIVATESCH_2324/MapServer/0"}
+  hifld_hospitals: {url: "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/Hospitals_RAPT/FeatureServer/6"}
+  census_geocoder: {url: "https://geocoding.geo.census.gov/geocoder/geographies/coordinates"}

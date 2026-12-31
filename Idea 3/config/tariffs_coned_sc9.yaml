@@ -1,0 +1,27 @@
+# Con Edison SC-9 Rate II (mandatory time-of-day, large), HIGH-TENSION delivery. NOT USED BY THE P0 PG&E SLICE.
+# Delivery charges are primary-source. Commodity supply is market-priced, not in the tariff: supply adder is an ASSUMPTION.
+tariff_id: CONED_SC9_RATE2_HT
+utility: "ConEd"
+voltage_class: high_tension
+min_mw: 3.0
+max_mw: 15.0
+effective_date: "2027-01-01"
+verification_status: DELIVERY_VERIFIED_SUPPLY_ASSUMED
+source: "Con Edison PSC No. 10 Electricity, Leaf 449 Rev. 21, SC-9 Rate II, effective 2027-01-01, Case 25-E-0072 (delivery); supply 0.095 USD/kWh is an underwriting assumption"
+customer_charge_usd_per_month: 540.00
+bess_discharge_window_hours: 10.0        # 8 am-6 pm summer weekday window
+contract_years: 0
+seasons:
+  - name: summer
+    months: [6, 7, 8, 9]
+    demand_charges:
+      - {name: weekday_8am_6pm, usd_per_kw_month: 11.69, bess_shaveable: true}
+      - {name: weekday_8am_10pm, usd_per_kw_month: 23.54, bess_shaveable: false}
+    energy_charges:
+      - {period: all_hours, usd_per_kwh: 0.1029, hour_share: 1.0}   # 0.0079 delivery + 0.095 supply
+  - name: other_months
+    months: [1, 2, 3, 4, 5, 10, 11, 12]
+    demand_charges:
+      - {name: weekday_8am_10pm, usd_per_kw_month: 21.02, bess_shaveable: false}
+    energy_charges:
+      - {period: all_hours, usd_per_kwh: 0.1029, hour_share: 1.0}

@@ -1,0 +1,25 @@
+as_of_utc: '2026-12-31T15:24:04+00:00'
+generated_at_utc: '2026-12-31T15:24:04+00:00'
+source_attribution:
+- https://www.ncei.noaa.gov/access/services/data/v1
+- https://www.spc.noaa.gov/wcm/data/{year}_hail.csv
+- https://earth-search.aws.element84.com/v1/search
+boxes: 15
+p0_cells_unchanged: true
+roof:
+  status_counts:
+    STEP_FOUND: 2
+    NOT_ELIGIBLE_NEW_PAD: 8
+    NOT_ELIGIBLE_SIZE_UNKNOWN: 4
+    NOT_ELIGIBLE_TOO_SMALL: 1
+  steps_found: 2
+  satellite_passes_listed:
+    '2094839': 303
+weather:
+  boxes_covered: 8
+hail:
+  boxes_covered: 8
+  boxes_hit: 0
+  reports_loaded: 38714
+  period: 2023-01-01 to 2026-12-31
+failures: []

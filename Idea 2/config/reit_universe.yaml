@@ -1,0 +1,15 @@
+sec_user_agent: "ReitSnoResearch/2.0 (contact@dataselection.cloud)"   # from PLAN.md 4.1
+reits:
+  WSR:
+    name: Whitestone REIT
+    cik: "0001175535"
+    active: true
+    status_note: "Acquired by Ares affiliates 2026-07-14 at USD 19.00 cash per share; Form 15 filed 2026-07-24. FY2025 10-K is the last annual report."
+    supplemental: null      # its supplementals disclose no signed-not-open list
+  UE:
+    name: Urban Edge Properties
+    cik: "0001611547"
+    active: true
+    supplemental: {form: 8-K, item: "2.02", exhibit_pattern: 'exhibit992.*\.htm$'}
+  AKR: {name: Acadia Realty Trust, cik: "0000899629", active: false}
+  KRG: {name: Kite Realty Group, cik: "0001286043", active: false}

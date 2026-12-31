@@ -1,0 +1,39 @@
+# ASSUMPTIONS, not measurements. The spec asks for transparent [low, mid, high] bands instead of a
+# regression on fewer than 30 boxes. No city or company publishes these durations.
+# Days left until TCO/CO, by fit-out tier and current permit stage.
+stage_remaining_days:
+  L1_COSMETIC_SIGN:
+    NOT_FILED: [45, 75, 120]
+    PERMIT_ISSUED: [14, 30, 60]
+    MEP_ROUGH: [10, 21, 45]
+    MEP_FINAL: [3, 7, 21]
+    TCO_OR_CO: [0, 0, 0]
+    EXPIRED_OR_CANCELLED: [60, 105, 180]
+  L2_MEP_MOD:
+    NOT_FILED: [150, 210, 300]
+    PERMIT_ISSUED: [90, 135, 210]
+    MEP_ROUGH: [45, 75, 120]
+    MEP_FINAL: [10, 21, 45]
+    TCO_OR_CO: [0, 0, 0]
+    EXPIRED_OR_CANCELLED: [180, 255, 365]
+  L3_BOX_SPLIT_GREASE_HEAVY_MEP:
+    NOT_FILED: [270, 390, 540]
+    PERMIT_ISSUED: [180, 270, 390]
+    MEP_ROUGH: [90, 150, 240]
+    MEP_FINAL: [21, 45, 90]
+    TCO_OR_CO: [0, 0, 0]
+    EXPIRED_OR_CANCELLED: [300, 435, 600]
+
+free_rent_days: 90            # assumption: contractual free rent after opening
+irr_horizon_months: 120       # spec: 10-year vector, no residual value
+vacant_carry_usd_per_sqft_yr: 6.0   # assumption: CAM and tax leakage while the box is empty
+default_box_sqft_for_carry: 10000   # used only when the company does not disclose the size
+
+# Used only when no permit can be matched to a box. Share of disclosed project cost already spent.
+# Assumption: >= mep_rough share means trades are on site; >= permit_issued share means work started.
+spend_proxy:
+  mep_rough: 0.80
+  permit_issued: 0.15
+
+# Assumption: trade permits younger than this do not count as rough-in.
+trade_permit_settle_days: 60

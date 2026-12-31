@@ -1,0 +1,15 @@
+# Standalone BESS under IRC Sec. 48E. Rates are decimals.
+itc_rate_base: 0.30                 # requires prevailing wage & apprenticeship at >= 1 MW AC; otherwise 0.06
+itc_rate_energy_community: 0.40     # base + 0.10 energy-community adder
+itc_monetization_month: 12          # never earlier than placed-in-service (COD)
+itc_transfer_price: {low: 0.90, mid: 0.93, high: 0.96}   # USD received per USD of credit sold (assumption)
+bess_mw_per_site_mw: 0.20           # 10 MW site -> 2 MW / 8 MWh reference block
+duration_hours: 4.0
+usable_depth: 0.90
+round_trip_efficiency: 0.86
+capex_usd_per_kwh: {low: 350.0, mid: 425.0, high: 550.0} # US C&I behind-the-meter, tariff/FEOC-exposed (assumption)
+owner_share_of_savings: {low: 0.50, mid: 0.75, high: 1.00}
+source: "IRC Sec. 48E; US C&I BESS price range from public 2026 market commentary (380-580 USD/kWh), assumption-grade"
+compliance_flags:
+  - "Sec. 48E 0.30 rate assumes prevailing-wage and apprenticeship compliance; without it the rate is 0.06."
+  - "BESS construction starting after 2025-12-31 must pass the prohibited-foreign-entity (FEOC) material-assistance test; cell sourcing is unverified."

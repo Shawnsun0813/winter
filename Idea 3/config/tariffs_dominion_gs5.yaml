@@ -1,0 +1,37 @@
+# Dominion Energy Virginia Schedule GS-5 (High Load / Load Factor Service), PRIMARY voltage (< 69 kV).
+# HARD ROUTE: >= 25 MW campus only (Ashburn VA integration test). Never applied to 3-15 MW warehouses.
+tariff_id: DOMINION_GS5_PRIMARY
+utility: "Dominion Energy Virginia"
+voltage_class: primary
+min_mw: 25.0
+max_mw: 500.0
+effective_date: "2027-01-01"
+verification_status: VERIFIED_PRIMARY_SOURCE_BASE_RATES
+source: "Virginia SCC Case PUR-2025-00058, Schedule GS-5 filed 2026-10-05, accepted 2026-10-14, Doc. 261030057 (https://www.scc.virginia.gov/docketsearch/DOCS/8f5h01%21.PDF); Fuel Rider A 0.037648 USD/kWh. Riders other than Rider A are NOT included."
+customer_charge_usd_per_month: 457.16
+bess_discharge_window_hours: 12.0        # 10 am-10 pm summer weekday on-peak
+contract_years: 14
+collateral_usd_per_mw: 1500000.0
+seasons:
+  - name: summer
+    months: [6, 7, 8, 9]
+    demand_charges:
+      - {name: distribution, usd_per_kw_month: 3.148, bess_shaveable: false, min_billed_share_of_contract: 0.85}
+      - {name: transmission_on_peak, usd_per_kw_month: 2.371, bess_shaveable: true, min_billed_share_of_contract: 0.85}
+      - {name: generation_on_peak, usd_per_kw_month: 7.246, bess_shaveable: true, min_billed_share_of_contract: 0.60}
+      - {name: pjm_capacity_on_peak, usd_per_kw_month: 1.397, bess_shaveable: true}
+      - {name: off_peak_excess_over_90pct, usd_per_kw_month: 0.461, bess_shaveable: false, billed_share: 0.10}
+    energy_charges:                       # generation + distribution 0.000231 + Fuel Rider A 0.037648
+      - {period: on_peak, usd_per_kwh: 0.042527, hour_share: 0.357142857}
+      - {period: off_peak, usd_per_kwh: 0.041178, hour_share: 0.642857143}
+  - name: winter
+    months: [1, 2, 3, 4, 5, 10, 11, 12]
+    demand_charges:
+      - {name: distribution, usd_per_kw_month: 3.148, bess_shaveable: false, min_billed_share_of_contract: 0.85}
+      - {name: transmission_on_peak, usd_per_kw_month: 2.371, bess_shaveable: true, min_billed_share_of_contract: 0.85}
+      - {name: generation_on_peak, usd_per_kw_month: 7.246, bess_shaveable: true, min_billed_share_of_contract: 0.60}
+      - {name: pjm_capacity_on_peak, usd_per_kw_month: 1.397, bess_shaveable: true}
+      - {name: off_peak_excess_over_90pct, usd_per_kw_month: 0.461, bess_shaveable: false, billed_share: 0.10}
+    energy_charges:
+      - {period: on_peak, usd_per_kwh: 0.042527, hour_share: 0.446428571}
+      - {period: off_peak, usd_per_kwh: 0.041178, hour_share: 0.553571429}
