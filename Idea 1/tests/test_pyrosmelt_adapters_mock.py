@@ -1,4 +1,5 @@
 """Every adapter, offline: httpx.MockTransport, in-memory GeoTIFFs and synthetic CSV/Parquet."""
+import asyncio
 import io
 import zipfile
 from datetime import date, datetime, timezone
@@ -14,13 +15,16 @@ from pyproj import Transformer
 from rasterio.transform import from_origin
 
 from pyrosmelt.adapters import _http
+from pyrosmelt.adapters import savant_benchmark as savant
 from pyrosmelt.adapters.airnow_live import AirNowLiveAdapter
 from pyrosmelt.adapters.eea_so2 import EeaSo2Adapter
 from pyrosmelt.adapters.epa_aqs_so2 import EpaAqsSo2Adapter
 from pyrosmelt.adapters.nasa_firms import NasaFirmsAdapter
 from pyrosmelt.adapters.noaa_asos_wind import NoaaAsosWindAdapter
+from pyrosmelt.adapters.savant_benchmark import SavantBenchmarkAdapter
 from pyrosmelt.adapters.sentinel2_swir import Sentinel2SwirAdapter
-from pyrosmelt.engine import EngineParams
+from pyrosmelt.adapters.statutory_events import StatutoryEventsAdapter
+from pyrosmelt.engine import EngineParams, run_daily_series
 
 CONFIG = yaml.safe_load(Path("config/engine_params.yaml").read_text(encoding="utf-8"))
 PARAMS = EngineParams(**CONFIG)
@@ -149,29 +153,100 @@ FIRMS = """latitude,longitude,bright_ti4,scan,track,acq_date,acq_time,satellite,
 """
 
 
-async def test_firms_keyless_covers_last_week_only(monkeypatch):
+AREAS = {"USA": {"country": "United_States", "box": [-111, 32, -81, 42]}}
+TODAY = date(2026, 12, 31)
+COVERAGE = "data_id,min_date,max_date\nVIIRS_NOAA20_SP,2018-04-01,2026-09-30\nVIIRS_NOAA20_NRT,2026-10-01,2026-12-31\n"
+
+
+def fire_adapter(c, tmp_path):
+    return NasaFirmsAdapter(c, 1.5, tmp_path, AREAS, TODAY)
+
+
+async def test_firms_keyless_covers_last_week_only(monkeypatch, tmp_path):
     monkeypatch.delenv("NASA_FIRMS_MAP_KEY", raising=False)
     async with client(lambda r: httpx.Response(200, text=FIRMS) if "noaa-20" in str(r.url) else httpx.Response(404)) as c:
-        adapter = NasaFirmsAdapter(c, 1.5)
-        found, warnings = await adapter.fetch("X", LAT, LON, date(2026, 12, 1), date(2026, 12, 30), "USA", date(2026, 12, 31))
-        old, _ = await adapter.fetch("X", LAT, LON, date(2025, 1, 1), date(2025, 2, 1), "USA", date(2026, 12, 31))
-    assert [f.frp_mw for f in found] == [3.2] and old == []  # daytime and distant fires dropped
-    assert "unset" in warnings[0] and sum("404" in w for w in warnings) == 2
+        found, warnings = await fire_adapter(c, tmp_path).fetch("X", LAT, LON, date(2026, 12, 1), date(2026, 12, 30), "USA")
+        early, _ = await fire_adapter(c, tmp_path).fetch("X", LAT, LON, date(2026, 5, 1), date(2026, 5, 9), "USA")
+    assert [f.frp_mw for f in found] == [3.2] and early == []  # daytime and distant fires dropped
+    assert "unset" in warnings[0] and warnings[1:] == ["firms_request_failed: HTTP 404"]
 
 
-async def test_firms_keyed_requests_never_log_the_key(monkeypatch):
+async def test_firms_finished_years_need_no_key_and_are_downloaded_once(monkeypatch, tmp_path):
+    monkeypatch.delenv("NASA_FIRMS_MAP_KEY", raising=False)
+    urls = []
+
+    def handler(request):
+        urls.append(str(request.url))
+        return httpx.Response(200, text=FIRMS.replace("2026-12-28", "2025-03-04"))
+
+    async with client(handler) as c:
+        adapter, window = fire_adapter(c, tmp_path), (date(2025, 1, 1), date(2025, 12, 31), "USA")
+        (found, warnings), _ = await asyncio.gather(adapter.fetch("X", LAT, LON, *window), adapter.fetch("Y", LAT, LON, *window))
+        again, _ = await fire_adapter(c, tmp_path).fetch("X", LAT, LON, *window)  # a new run reads the disk
+    assert len(urls) == 2 and all("viirs-" in u and "2025_United_States" in u for u in urls)
+    assert len(found) == len(again) == 1 and warnings == []  # both files hold the same fire
+
+
+async def test_firms_key_asks_the_archive_that_holds_the_day(monkeypatch, tmp_path):
     monkeypatch.setenv("NASA_FIRMS_MAP_KEY", "SECRET")
     urls = []
 
     def handler(request):
         urls.append(str(request.url))
-        return httpx.Response(200, text="Invalid MAP_KEY.") if len(urls) == 1 else httpx.Response(403)
+        table = FIRMS if urls[-1].endswith("2026-12-26") else FIRMS.splitlines()[0]
+        return httpx.Response(200, text=COVERAGE if "availability" in urls[-1] else table)
 
     async with client(handler) as c:
-        found, warnings = await NasaFirmsAdapter(c, 1.5).fetch(
-            "X", LAT, LON, date(2026, 12, 1), date(2026, 12, 12), None, date(2026, 12, 31))
-    assert found == [] and len(urls) == 9 and all("SECRET" in u for u in urls)
-    assert warnings and not any("SECRET" in w for w in warnings)
+        found, warnings = await fire_adapter(c, tmp_path).fetch("X", LAT, LON, date(2026, 9, 20), date(2026, 12, 30), "USA")
+    area = [u for u in urls if "/area/" in u]
+    assert len(area) == 6 + 7 + 6 + 7 and all(("_SP" in u) == ("2026-09" in u) for u in area)
+    assert all(u.count("-111,32,-81,42") == 1 and int(u.split("/")[-2]) <= 5 for u in area)
+    assert len(found) == 1 and warnings == []
+    assert {p.name for p in tmp_path.iterdir()} == {f"firms_USA_2026_{m}.parquet" for m in ("09", "10", "11")}  # December is still open
+
+
+async def test_firms_uses_the_keyed_archive_until_last_years_files_are_out(monkeypatch, tmp_path):
+    """On 1 January NASA has no yearly file for the year that just ended. Its days must not turn into silence."""
+    urls = []
+
+    def handler(request):
+        urls.append(url := str(request.url))
+        if "data/country" in url:
+            return httpx.Response(404)
+        if "availability" in url:
+            return httpx.Response(200, text=COVERAGE.replace("2026-12-31", "2027-01-01"))
+        two_satellites = FIRMS + FIRMS.splitlines()[1].replace("N20", "N21")
+        return httpx.Response(200, text=two_satellites if url.endswith("2026-12-26") else FIRMS.splitlines()[0])
+
+    window = (date(2026, 11, 1), date(2026, 12, 31), "USA")
+    async with client(handler) as c:
+        monkeypatch.setenv("NASA_FIRMS_MAP_KEY", "SECRET")
+        adapter = NasaFirmsAdapter(c, 1.5, tmp_path, AREAS, date(2027, 1, 1))
+        found, warnings = await adapter.fetch("X", LAT, LON, *window)
+        asked = len(urls)
+        nights = await adapter.satellites_by_night(*window)
+        monkeypatch.delenv("NASA_FIRMS_MAP_KEY")
+        keyless = NasaFirmsAdapter(c, 1.5, tmp_path / "other", AREAS, date(2027, 1, 1))
+        nothing, complaint = await keyless.fetch("X", LAT, LON, *window)
+        no_nights = await keyless.satellites_by_night(*window)
+    assert len(found) == 2 and warnings == [] and nights == {date(2026, 12, 28): 2}
+    assert len(urls) == asked + 2  # the night count asks for nothing new; the keyless run tries the two yearly files
+    assert nothing == [] and complaint == ["firms_request_failed: HTTP 404"] and no_nights == {}  # no data, so nothing to call silent
+
+
+async def test_firms_never_logs_the_key(monkeypatch, tmp_path, caplog):
+    monkeypatch.setenv("NASA_FIRMS_MAP_KEY", "SECRET")
+    window = (date(2026, 12, 1), date(2026, 12, 12), "USA")
+    with caplog.at_level("INFO"):
+        async with client(lambda r: httpx.Response(200, text="Invalid MAP_KEY.")) as c:
+            _, invalid = await fire_adapter(c, tmp_path).fetch("X", LAT, LON, *window)
+        async with client(lambda r: httpx.Response(200, text=COVERAGE) if "availability" in str(r.url) else httpx.Response(200, text="Exceeded")) as c:
+            found, refused = await fire_adapter(c, tmp_path).fetch("X", LAT, LON, *window)
+        async with client(lambda r: httpx.Response(403)) as c:
+            _, blocked = await fire_adapter(c, tmp_path).fetch("X", LAT, LON, *window)
+    assert found == [] and list(tmp_path.iterdir()) == []  # a failed month is not kept
+    assert "is the key valid" in invalid[0] and "not a fire table" in refused[0] and blocked == ["firms_request_failed: HTTP 403"]
+    assert "SECRET" not in caplog.text and not any("SECRET" in w for w in invalid + refused + blocked)
 
 
 # ---- EPA AQS ---------------------------------------------------------------
@@ -317,3 +392,165 @@ async def test_sentinel2_settled_windows_are_cached(tmp_path):
             adapter = Sentinel2SwirAdapter(c, PARAMS, CONFIG["sentinel2"], tmp_path / "cache", today)
             passes, _ = await adapter.fetch("X", LAT, LON, 100.0, *window)
             assert len(calls) == expected_calls and passes[0].is_clear  # fresh windows are never cached
+
+
+async def test_sentinel2_scene_kept_only_in_the_paid_archive_is_skipped_and_still_cached(tmp_path):
+    item = stac_item(tmp_path, "S2A_T1_20261212", "2026-12-12T16:51:57Z")
+    paid = stac_item(tmp_path, "S2B_T1_20261209", "2026-12-09T16:51:57Z")
+    paid["assets"]["scl"]["href"] = "s3://sentinel-s2-l2a/SCL.jp2"
+    async with client(lambda r: httpx.Response(200, json={"features": [paid, item], "links": []})) as c:
+        adapter = Sentinel2SwirAdapter(c, PARAMS, CONFIG["sentinel2"], tmp_path / "cache", date(2026, 12, 31))
+        passes, _ = await adapter.fetch("X", LAT, LON, 100.0, date(2026, 12, 1), date(2026, 12, 13))
+    assert not passes[0].is_valid and passes[0].warnings == ["no_open_file: S2B_T1_20261209"]
+    assert passes[1].is_clear and len(list((tmp_path / "cache").rglob("*.parquet"))) == 1
+
+
+# ---- statutory notices ------------------------------------------------------
+STATUTORY = yaml.safe_load(Path("config/a1_statutory_events.yaml").read_text(encoding="utf-8"))
+MICHIGAN = {"Results": [
+    {"Path": "/x/SearchData/2025/03/25/10/00/Cleveland-Cliffs-Dearborn-Works",
+     "Html": "<div><h3>Cleveland-Cliffs Steel LLC</h3><ul><li><strong>Site address: </strong>4001 Miller Rd, Dearborn, MI</li>"
+             "<li><strong>County:</strong> Wayne</li><li><strong>Type of company action:</strong> Layoff</li>"
+             "<li><strong>Layoff date:</strong> 7/15/2025</li><li><strong>Number of jobs impacted:</strong> 1,600</li></ul></div>"},
+    {"Path": "/x/SearchData/2025/10/29/12/34/Vista-Maria",
+     "Html": '<div><a class="content-title-link" href="/n.pdf">Vista Maria</a></div><div><p><strong>City:</strong> Dearborn Heights<br />'
+             "<strong>Layoff date:</strong> December 19, 2025<br /><strong>Number of jobs impacted:</strong> 154</p></div>"},
+    {"Path": "/x/SearchData/2025/11/01/00/00/No-Title-Here", "Html": "<div>Layoff date: 13/45/2025</div>"},
+    {"Path": "/x/About", "Html": "<h3>Not a notice</h3>"},
+]}
+INDIANA = """<table><tr><th>Company</th></tr>
+<tr><td>ArcelorMittal USA, LLC dba ArcelorMittal Burns Harbor</td><td>Burns Harbor</td><td>715</td><td>4/13/2020</td><td>4/12/2020</td>
+<td>331110</td><td>Iron and Steel Mills</td><td>LO</td><td></td></tr>
+<tr><td>ArcelorMittal Burns Harbor Revised (4/21/20)</td><td>Burns Harbor</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td></td></tr>
+<tr><td>Dexter Axle</td><td>Elkhart</td><td>51</td><td>10/29/2026</td><td>No date</td><td>336350</td><td>Parts</td><td>CL</td><td></td></tr></table>"""
+
+
+def breakdown_pdf(lines):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    with plt.rc_context({"pdf.fonttype": 42}):
+        fig = plt.figure()
+        for i, line in enumerate(lines):
+            fig.text(0.05, 0.9 - 0.1 * i, line)
+        out = io.BytesIO()
+        fig.savefig(out, format="pdf")
+        plt.close(fig)
+    return out.getvalue()
+
+
+FORM = ["Company Name : US STEEL - EDGAR THOMSON PLANT", "Name of Person Reporting Breakdown : JANE DOE",
+        "Nature of Breakdown : VESSEL F BOOMER", "Date and time of Breakdown : 02/23/2025 07:00:00 AM"]
+
+
+def register(pdf):
+    def handler(request):
+        host = request.url.host
+        if "michigan" in host:
+            return httpx.Response(200, json=MICHIGAN)
+        if "in.gov" in host:
+            return httpx.Response(200, text=INDIANA)
+        return httpx.Response(200, content=pdf) if "usrfiles" in host else httpx.Response(403)
+
+    return handler
+
+
+async def test_statutory_registers_are_read_and_matched():
+    async with client(register(breakdown_pdf(FORM))) as c:
+        notices, sources = await StatutoryEventsAdapter(c, STATUTORY).fetch_notices()
+    by_company = {n.company: n for n in notices}
+    cliffs = by_company["Cleveland-Cliffs Steel LLC"]
+    assert (cliffs.site_id, cliffs.effective_date, cliffs.jobs_affected) == ("CLF_DEARBORN", date(2025, 7, 15), 1600)
+    assert cliffs.event_time_utc == datetime(2025, 3, 25, tzinfo=UTC) and cliffs.details == "Layoff"
+    maria = by_company["Vista Maria"]
+    assert maria.site_id == "UNMATCHED" and maria.effective_date == date(2025, 12, 19)
+    assert by_company["No Title Here"].effective_date is None
+    burns = by_company["ArcelorMittal USA, LLC dba ArcelorMittal Burns Harbor"]
+    assert burns.site_id == "CLF_BURNS_HARBOR" and burns.details == "Layoff" and by_company["Dexter Axle"].effective_date is None
+    edgar = by_company["US STEEL - EDGAR THOMSON PLANT"]
+    assert edgar.site_id == "USS_EDGAR_THOMSON" and edgar.event_time_utc == datetime(2025, 2, 23, 12, tzinfo=UTC)
+    assert edgar.details == "VESSEL F BOOMER" and not any("JANE DOE" in n.model_dump_json() for n in notices)
+    status = {s.source_id: (s.status, s.notices_read, s.notices_matched) for s in sources}
+    assert status == {"MI_LEO_WARN": ("OK", 3, 1), "IN_DWD_WARN": ("OK", 2, 1), "PA_ACHD_BREAKDOWN_22951": ("OK", 1, 1),
+                      "AZ_ADEQ_EXCESS_EMISSIONS": ("BLOCKED", 0, 0)}
+    assert next(s.detail for s in sources if s.status == "BLOCKED") == "HTTP 403"
+
+
+@pytest.mark.parametrize("pdf", [b"not a pdf", None])
+async def test_unreadable_breakdown_form_is_blocked_not_guessed(pdf):
+    async with client(register(pdf or breakdown_pdf(["Some other form"]))) as c:
+        notices, sources = await StatutoryEventsAdapter(c, STATUTORY).fetch_notices()
+    assert not any(n.notice_type == "EXCESS_EMISSION" for n in notices)
+    assert {s.source_id for s in sources if s.status == "BLOCKED"} == {"PA_ACHD_BREAKDOWN_22951", "AZ_ADEQ_EXCESS_EMISSIONS"}
+
+
+async def test_empty_register_and_reopened_site_are_reported():
+    async with client(lambda r: httpx.Response(200, json={"Results": []})) as c:
+        _, sources = await StatutoryEventsAdapter(c, STATUTORY).fetch_notices()
+    detail = {s.source_id: s.detail for s in sources}
+    assert detail["MI_LEO_WARN"] == "no rows" and "write a reader" in detail["AZ_ADEQ_EXCESS_EMISSIONS"]
+
+
+async def test_only_reviewed_anchor_events_reach_the_filter():
+    async with client(lambda r: httpx.Response(500)) as c:
+        adapter = StatutoryEventsAdapter(c, STATUTORY)
+        (anchor,) = adapter.anchors("CLF_DEARBORN_BF", date(2025, 1, 1), date(2025, 12, 31))
+        assert anchor.event_time_utc == anchor.knowledge_time_utc == datetime(2025, 7, 15, tzinfo=UTC) and anchor.reading == 0.0
+        assert adapter.anchors("CLF_DEARBORN_BF", date(2025, 8, 1), date(2025, 12, 31)) == []
+        assert adapter.anchors("CLF_BURNS_HARBOR_BFC", date(2026, 1, 1), date(2026, 12, 31)) == []  # press only, not a filing
+
+
+# ---- SAVANT ------------------------------------------------------------------
+def savant_reference():
+    row = dict(published=date(2025, 5, 1), global_basis="published", row_basis="published")
+    return {
+        "url_base": "https://savant.test/", "attribution": "SAVANT",
+        "months": [
+            {"month": "2025-01", "global": 0.1, "row": 0.099, "url": "jan", **row},
+            {"month": "2025-02", "global": 0.137, "row": 0.2, "url": "feb", **row},
+            {"month": "2025-12", "global": 0.15, "row": 0.3, "url": "down", **row},
+            {"month": "2026-01", "global": None, "global_basis": None, "row": 0.14, "row_basis": "derived", "url": "x", "published": date(2026, 2, 9)},
+        ],
+        "named_plants": [
+            {"plant_id": p, "month": "2025-01", "savant_state": "INACTIVE", "note": "n", "published": date(2025, 2, 9), "url": "jan"}
+            for p in ("COLD", "HOT", "UNSEEN")
+        ],
+    }
+
+
+async def test_savant_articles_are_checked_against_the_config():
+    pages = {"/jan/": "inactive at <b>10%</b> and 9.9%", "/feb/": "rose to 13.75% then 20 %"}
+
+    def handler(request):
+        text = pages.get(request.url.path)
+        return httpx.Response(200, text=text) if text else httpx.Response(404)
+
+    async with client(handler) as c:
+        got = await SavantBenchmarkAdapter(c, savant_reference()).confirm_published()
+    assert got == {"2025-01": "CONFIRMED", "2025-02": "NOT_FOUND", "2025-12": "BLOCKED: HTTP 404", "2026-01": "DERIVED_ONLY"}
+
+
+def test_savant_month_arithmetic():
+    assert savant.month_end("2025-12") == datetime(2025, 12, 31, 23, 59, 59, tzinfo=UTC)
+    daily = run_daily_series("P", date(2025, 1, 30), date(2025, 2, 2), [], [], {}, None, PARAMS, "t", "primary_copper_smelter")
+    assert savant.monthly_means(daily) == {"2025-01": 0.5, "2025-02": 0.5}
+    share = savant.inactive_share({"A": {"2025-01": 1.0, "2025-02": 0.5}, "B": {"2025-01": 0.0}}, {"A": 300.0, "B": 100.0, "C": 9.0})
+    assert share == {"2025-01": 0.25}  # February is dropped because B has no estimate
+    assert savant.inactive_share({}, {}) == {}
+    got = savant.agreement({"a": 0.1, "b": 0.2, "c": 0.3}, {"a": 0.2, "b": 0.3, "c": 0.4, "d": 0.9, "e": None})
+    assert got.months == 3 and got.correlation == pytest.approx(1.0) and got.mean_difference == pytest.approx(-0.1)
+    assert savant.agreement({"a": 0.1}, {"a": 0.2}).correlation is None and savant.agreement({}, {"a": 0.2}).months == 0
+
+
+def test_savant_crosscheck_rows():
+    adapter = SavantBenchmarkAdapter(None, savant_reference())
+    index = adapter.crosscheck_index({"2025-01": 0.3}, 2, {"2025-01": "CONFIRMED"}, "engine")
+    assert index[0]["difference_to_row"] == pytest.approx(0.201) and index[1]["engine_inactive_share"] is None
+    assert index[0]["knowledge_time_utc"] == datetime(2025, 5, 1, 23, 59, 59, tzinfo=UTC)
+    assert index[0]["source_attribution"] == "engine; SAVANT" and index[0]["url"] == "https://savant.test/jan/"
+    means = {"COLD": {"2025-01": 0.1}, "HOT": {"2025-01": 0.9}, "UNSEEN": {"2025-01": 0.1}}
+    passes = {"COLD": {"2025-01": (4, 0)}, "HOT": {"2025-01": (4, 4)}, "UNSEEN": {"2025-01": (1, 0)}}
+    named = adapter.crosscheck_plants(means, passes, 0.5, 2, "engine")
+    assert [(r["engine_state"], r["agree"]) for r in named] == [("INACTIVE", True), ("ACTIVE", False), ("NO_VERDICT", None)]

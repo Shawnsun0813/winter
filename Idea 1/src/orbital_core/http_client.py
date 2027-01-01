@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 from typing import Any
 
 import httpx
 
 USER_AGENT = "orbital-lab/2.0"
+logging.getLogger("httpx").setLevel(logging.WARNING)  # at INFO it prints every URL, and some hold an API key
 RETRY_STATUS = {429, 500, 502, 503, 504}
 
 

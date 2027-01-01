@@ -1,25 +1,23 @@
-# CLAUDE.md — Operational Brain (`orbital_lab` v2.0)
+# CLAUDE.md — Operational Brain (`orbital_lab` v2.5)
 
-You are building **`orbital_lab` (v2.0)** — a Spec-Driven Development (SDD) Space + Ground Multi-Sensor Physical Fundamentals Engine for heavy industry (`pyrosmelt`, **P0**) and aerospace/auto delivery hubs (`aeroport_sar`, **P1**).
+You are building/upgrading **`orbital_lab` (v2.5)** — a Spec-Driven Development (SDD) Space + Ground Multi-Sensor Physical Fundamentals Engine for heavy industry (`pyrosmelt`, **P0**) and aerospace/auto/Ro-Ro hubs (`aeroport_sar`, **P1**).
 
 ## Mandatory SDD Reading Order (Read Before Editing Any File)
-1. `CONSTITUTION.md` — Immutable governance & 4-clause `ANTI-DRIFT EXECUTION LOCK`.
-2. `SPEC.md` — Scope, `P0` vs `P1` split, non-goals, and *Given / When / Then* acceptance criteria.
-3. `PLAN.md` — Directory layout, `pyproject.toml`, Pydantic contracts, YAML schemas, and deterministic equations.
-4. `TASKS.md` — Sequential `[ ]` checklist (execute strictly in order, marking `[x]` as verified).
-5. `DIAGNOSTICS.md` — Log every schema quirk, cloud gap, missing station, or unobservable site here (NEVER delete sites or halt `P0`).
+1. `CONSTITUTION.md` — Immutable governance & 5-clause `ANTI-DRIFT & ANTI-DOWNGRADE LOCK`.
+2. `SPEC.md` — Scope, `P0` vs `P1` build order, non-goals, and empirical *Given / When / Then* acceptance criteria.
+3. `PLAN.md` — Directory layout, Pydantic contracts, Kalman state-space math, equity tonnage integration, daily ADS-B + conservation residual, and Zeebrugge AIS/port adapter.
+4. `TASKS.md` — Sequential `[ ]` checklist (mark `[x]` ONLY after BOTH coverage AND empirical gates pass; mark `[!] BLOCKED` if an API key or upstream host blocks live verification).
+5. `DIAGNOSTICS.md` — Log empirical readings, calibration checks, and genuine external blockers (never hide shortcuts here).
 
-## Non-Negotiable Operational Rules
-- **No `source_pkgs` in `pyproject.toml`**: Keep `[tool.coverage.run]` free of `source_pkgs` so CLI/plot files do not dilute the 100% engine coverage gate.
-- **Exact Coverage Gate Command**:
+## Non-Negotiable Anti-Downgrade Rules
+- **No `source_pkgs` in `pyproject.toml`**: Keep `[tool.coverage.run]` free of `source_pkgs`.
+- **Exact Dual Verification Commands**:
   ```bash
-  pytest --cov=orbital_core.geometry --cov=pyrosmelt.engine --cov=aeroport_sar.engine --cov-report=term-missing --cov-fail-under=100
+  pytest --cov=orbital_core.geometry --cov=pyrosmelt.engine --cov=aeroport_sar.engine --cov=aeroport_sar.conservation --cov-report=term-missing --cov-fail-under=100
+  python -m orbital_cli verify-gates
   ```
-- **Isolate P0 and P1**: Build and verify `orbital_core` + `pyrosmelt` (A1) completely before touching `aeroport_sar` (A2). Never mix A1 and A2 signals. Never mathematically blend clean `ADS-B` flow counts with noisy `Sentinel-1 SAR` backscatter.
-- **Historical vs. Live $\text{SO}_2$**: Use zero-auth EPA AQS `hourly_42401_{YEAR}.zip` (stream/filter to target FIPS `<2 MB` Parquet) + EEA UTD for historical backtests; use `EPA AirNow API` only for recent/live windows (graceful fallback when `AIRNOW_API_KEY` is unset).
-- **Archive Bounds**: `adsblol/globe_history` daily archives start **`2023-11-19`** (do NOT fetch pre-`2023-11-19` dates and NEVER download multi-GB full-globe tarballs — enforce `<= 25 MB` payload cap). `Sentinel-1 RTC` starts **`2017-01-01`** (capturing pre-2019-03 737 MAX baseline).
-- **Remote-Sensing Guardrails**: Reproject WGS84 to `src.crs` before windowing (`<250 KB` `/vsicurl/` Range reads only); handle Sentinel-2 Baseline `04.00` `-0.1` offset without double-subtracting; mask clouds on the `[100m, 400m]` annular ring (never inside `hot_core`); enforce Americas UTC midnight-safe PIT lookup (`staleness_days <= 1`).
-- **Environment**: Create/use `.venv` (`Python 3.11+`), install editable (`pip install -e ".[dev]"`). Run all math deterministically in Python; never use LLM for math.
-
-## First Terminal Action
-Initialize the repo skeleton and `.venv`, implement `orbital_core` + `pyrosmelt` adapters (`sentinel2_swir`, `nasa_firms`, `epa_aqs_so2`, `airnow_live`, `eea_so2`, `noaa_asos_wind`) and `pyrosmelt/engine.py`, pass 100% engine coverage, and immediately run the **Avilés BF-B (`2025-06-01..2026-05-01`)** and **Burns Harbor BF-C (`2026-12-01..2026-12-30`)** ground-truth benchmark tests. Output actual overpass dates, clear-sky counts, wind-gated $\text{SO}_2$ readings, and log gaps in `DIAGNOSTICS.md`.
+- **True State-Space Filter (A1)**: Implement 1D Kalman update `(z_mean, z_var)` with sensor variances `R_swir`, `R_viirs`, `R_so2`, process noise `Q`, and `z_low/z_high` derived from posterior `sqrt(z_var)` clipped to `[0, 1]`. No `if/else` overwrite heuristics.
+- **Equity Tonnage Integration (A1)**: Populate `nameplate_capacity_tpy` (`K_p`) in `config/a1_global_atlas.yaml` & `config/a1_ground_truth_events.yaml`; integrate `e_{i,p}(t) * (K_p / 365) * z_{p,t}` into `equity_production_tonnes` (`CLF`, `FCX`, `SCCO`) in `output/a1_quarterly_signals.yaml`.
+- **Statutory & Macro Anchors (A1)**: Implement `statutory_events.py` (State 24h Excess Emission Reports + WARN Act single-day outage anchors) and `savant_benchmark.py` (Earth-i SAVANT monthly macro cross-calibration).
+- **Daily ADS-B + Conservation + Zeebrugge AIS (A2)**: Process **every day** (`>= 2023-11-19`) with targeted geofence/callsign streaming (never 1-in-5 day sparse snapshots that break delivery counts). Keep primary `ADS-B` and `SAR` series strictly unblended, compute `I_t = I_{t-1} + P_t - O_t` diagnostics in `aeroport_sar/conservation.py`, and add `zeebrugge_ais.py` for Ro-Ro berth/AIS draft deltas.
+- **Real-Time API Keys**: Check `AIRNOW_API_KEY` and `NASA_FIRMS_MAP_KEY` at startup; if unset, log clearly and mark live-feed tasks `[!] BLOCKED` instead of `[x]`.

@@ -97,6 +97,9 @@ class Sentinel2SwirAdapter:
         max_gap = float(self.cfg["max_core_nodata_ratio"])
         item, scl, warnings = group[0], None, []
         for candidate in group:
+            if candidate["assets"]["scl"]["href"].startswith("s3://"):  # listed, but only in the paid archive
+                warnings.append(f"no_open_file: {candidate['id']}")
+                continue
             read = await self._read(candidate["assets"]["scl"]["href"], extent, geoms, budget)
             if read.data is not None and read.nodata_ratio <= max_gap:
                 item, scl = candidate, read

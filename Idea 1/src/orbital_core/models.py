@@ -85,6 +85,52 @@ class SensorObservationBase(BaseModel):
         return self
 
 
+class DailyUtilization(SensorObservationBase):
+    """A1 contract: one day of the Kalman filter for one furnace or smelter."""
+
+    day: date
+    utilization: LowMidHighRange
+    z_mean: float = Field(ge=0.0, le=1.0)
+    z_var: float = Field(ge=0.0)
+    z_var_predicted: float = Field(ge=0.0)  # before today's readings, so narrowing can be checked
+    kalman_gain: float = Field(ge=0.0, le=1.0)  # share of the predicted variance removed today; 0 = nothing observed
+    statutory_anchor_flag: bool = False
+    sensors_used: tuple[str, ...] = ()
+    pit_safe: bool = True
+
+
+class QuarterlySignal(SensorObservationBase):
+    """A1 contract: one furnace or smelter, one quarter."""
+
+    quarter: str
+    days: int
+    utilization: LowMidHighRange
+    equity_weighted_utilization: LowMidHighRange
+    nameplate_capacity_tpy: float = Field(gt=0.0)
+    equity_production_tonnes: LowMidHighRange
+    equity_capacity_tonnes: float = Field(ge=0.0)
+    issuer_ticker: str | None = None
+    sensor_days: dict[str, int]
+    observed_day_share: float = Field(ge=0.0, le=1.0)
+    pit_safe: bool
+
+
+class IssuerQuarter(SensorObservationBase):
+    """A1 contract: one listed issuer, one quarter, all its covered units added up."""
+
+    issuer_ticker: str
+    quarter: str
+    product: str
+    days: int
+    units: list[str]
+    nameplate_capacity_tpy: float = Field(gt=0.0)
+    equity_production_tonnes: LowMidHighRange
+    equity_capacity_tonnes: float = Field(gt=0.0)
+    equity_weighted_utilization: LowMidHighRange
+    observed_day_share: float = Field(ge=0.0, le=1.0)
+    pit_safe: bool
+
+
 class AdsbDailyFlow(SensorObservationBase):
     """P1 contract: one day of terrestrial ADS-B flights at one hub."""
 

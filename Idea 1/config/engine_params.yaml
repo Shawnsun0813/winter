@@ -25,20 +25,40 @@ optical:
   delta_b12_min: 0.10              # B12 above the 90th percentile of the ring
   delta_b12_ring_percentile: 90.0
 state_space:
-  staleness_days_max: 1
-  swir_half_width: 0.05
+  staleness_days_max: 1            # an observation is used once, on the first day it is known, and never if older than this
   viirs_min_frp_mw: 1.5
-  viirs_mid_floor: 0.85
-  viirs_low_floor: 0.70
   viirs_radius_km: 1.5
-  so2_prev_weight: 0.75
-  so2_new_weight: 0.25
-  so2_half_width: 0.15
-  hold_low_step: 0.06              # nothing observed: mid stays put, only the range widens each day
-  hold_high_step: 0.04
-  initial_low: 0.0
-  initial_mid: 0.50                # neutral start; the earlier 0.80 assumed a running furnace
-  initial_high: 1.0
+  min_reference_hit_rate: 0.30     # a site that rarely looks hot while running teaches nothing when it looks cold: optics are switched off
+kalman:                            # 1D filter: every day P = min(P_max, P + Q), then one update per new observation. See DIAGNOSTICS.md section 6
+  Q: 0.003                         # about 1 on/off switch per 330 plant-days in the benchmark cohort
+  R_statutory: 0.0001              # dated shutdown in an official notice
+  R_swir: 0.08                     # mean squared error of the heat score on known-on and known-off benchmark days
+  R_viirs: 0.16                    # assumed at twice R_swir; cannot be measured without NASA_FIRMS_MAP_KEY
+  R_so2: 1.64                      # measured 0.234, times 7 because each daily reading reuses the same 7-day window
+  P_max: 0.25                      # largest variance an on/off variable can have
+  z_initial: 0.50
+  P_initial: 0.25
+  viirs_reading: 1.0               # a night fire means running; a night without one is not a reading, see night_fire_silence
+  band_k: 1.645                    # 90 percent interval
+detection:                         # observation equation y = p_false + (p_det - p_false) * z. FROZEN 2026-12-31, before the 2023-2025 company reports were compared
+  # p_det: share of clear passes that look hot while running, 2021-2022, one vote per unit (config/a1_detection_baseline.yaml).
+  # p_false: share of empty-ground passes that look hot, measured in P0.5. Never fit these to production figures.
+  steel_blast_furnace: {p_det: 0.907, p_false: 0.013}      # 7 furnaces, 0.73 to 1.00
+  primary_copper_smelter: {p_det: 0.901, p_false: 0.013}   # 5 smelters, 0.77 to 1.00
+  so2: {p_det: 0.604, p_false: 0.009}                      # average reading at Hayden, 2018 against 2021-2022. Huelva failed so2.min_contrast
+night_fire_silence:                # fires that stay away for long are weak evidence of a stop. FROZEN 2027-01-01, before the 2026 quarterly reports were read
+  min_satellites: 2                # fewer satellites with data that night = the night is skipped. No data is not the same as no fire
+  # Longest run of silent nights while the plant was known to run, 2021-2022 only. Only a longer run counts, as y = 0 with
+  # noise R_viirs x (days + 1). A plant that is not listed never gets such a reading. See PLAN.md section 4.
+  longest_while_running: {FCX_MIAMI_AZ: 15}    # from 2022-07-04, monsoon clouds. Next longest: 9
+issuers:
+  tickers: [CLF, FCX, SCCO]
+  window_start: 2023-01-01         # one common window, so that units can be added up
+  days_per_year: 365.25
+savant:
+  window_start: 2024-01-01
+  inactive_below: 0.50             # monthly mean estimate under this counts as an inactive month at one plant
+  min_clear_passes: 2              # fewer clear passes in the month = no verdict for a named plant
 so2:
   half_cone_deg: 30.0
   wind_speed_min_ms: 1.5
@@ -48,6 +68,7 @@ so2:
   min_valid_hours: 4
   upwind_offset_min_deg: 90.0
   min_reference_delta: 1.0         # below this known-on excess, the monitor cannot see the plant
+  min_contrast: 0.20               # running minus stopped average reading. Below this the monitor cannot tell a stop (Huelva 0.05, Hayden 0.60)
   eea_utc_offset_hours: 1          # EEA files are stamped UTC+1
   utd_publication_latency_hours: 3.0
 wind:

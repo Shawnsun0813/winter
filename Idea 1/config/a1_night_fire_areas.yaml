@@ -1,0 +1,6 @@
+# Where to ask NASA FIRMS for night fires. NASA charges a request by its days, not by its size, so one box serves all plants of a region.
+# country = NASA's yearly country file (no key needed), used for finished years. box = west, south, east, north, used for this year.
+USA_contiguous_and_Hawaii: {country: United_States, box: [-111.2, 32.8, -81.0, 42.6]}
+Europe: {country: Spain, box: [-7.2, 37.0, -5.5, 43.8]}
+SouthEast_Asia: {country: Indonesia, box: [112.5, -7.3, 112.8, -7.0]}
+South_America: {country: Peru, box: [-71.6, -17.7, -71.1, -17.3]}

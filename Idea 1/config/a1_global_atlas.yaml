@@ -3,6 +3,9 @@
 # Smelter list: USGS Open-File Report 03-075 (public domain); its coordinates are rough or wrong, so positions were
 # re-located with OpenStreetMap (ODbL) and Sentinel-2. Kansanshi (built after 2003) is an addition.
 # so2_station: nearest open monitor (US: EPA AQS active since 2025-12; Europe: EEA reporting SO2 in 2022 or later). null = no open feed integrated.
+# nameplate_capacity_tpy (K_p), tonnes a year. Steel = hot metal capacity of the furnaces that ran in 2023-2026 (GEM). Copper = anode or
+# smelter capacity from company filings, Earth-i SAVANT articles or, where nothing newer is open, USGS 2003. capacity_basis says which.
+# issuer_ticker = the listed company that owns or controls the plant today. null = state-owned or not listed.
 plants:
 - plant_id: CLF_BURNS_HARBOR
   name: Cleveland-Cliffs Burns Harbor
@@ -14,6 +17,10 @@ plants:
   core_radius_m: 1000
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: BF C, D operating
+  issuer_ticker: CLF
+  nameplate_capacity_tpy: 4960000
+  capacity_basis: "hot metal capacity, BF C 2480000 + BF D 2480000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station:
     id: 18-127-0028
     network: EPA_AQS
@@ -29,6 +36,10 @@ plants:
   core_radius_m: 1000
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: BF 5, 6 operating
+  issuer_ticker: CLF
+  nameplate_capacity_tpy: 2810000
+  capacity_basis: "hot metal capacity, BF 5 1440000 + BF 6 1370000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station:
     id: 39-035-0038
     network: EPA_AQS
@@ -44,6 +55,10 @@ plants:
   core_radius_m: 1000
   coordinate_source: USGS OFR 03-075 listing, position refined on Sentinel-2
   status_note: BF C mothballed
+  issuer_ticker: CLF
+  nameplate_capacity_tpy: 2500000
+  capacity_basis: "hot metal capacity, BF C 2500000 (idled July 2025, counted because it ran inside the data window)"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station:
     id: 26-163-0099
     network: EPA_AQS
@@ -59,6 +74,10 @@ plants:
   core_radius_m: 1200
   coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
   status_note: BF 7 operating; 3, 4 mothballed
+  issuer_ticker: CLF
+  nameplate_capacity_tpy: 4200000
+  capacity_basis: "hot metal capacity, BF 7 4200000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station:
     id: 18-089-0034
     network: EPA_AQS
@@ -74,6 +93,10 @@ plants:
   core_radius_m: 1200
   coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
   status_note: BF 3 operating
+  issuer_ticker: CLF
+  nameplate_capacity_tpy: 2090000
+  capacity_basis: "hot metal capacity, BF 3 2090000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station:
     id: 39-017-0020
     network: EPA_AQS
@@ -89,6 +112,10 @@ plants:
   core_radius_m: 1000
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: BF 4, 6, 8, 14 operating
+  issuer_ticker: '5401.T'
+  nameplate_capacity_tpy: 6495000
+  capacity_basis: "hot metal capacity, BF 14 2540000 + BF 4 1360000 + BF 6 1234000 + BF 8 1361000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station:
     id: 18-089-0022
     network: EPA_AQS
@@ -104,6 +131,10 @@ plants:
   core_radius_m: 1000
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: BF 1, 3 operating
+  issuer_ticker: '5401.T'
+  nameplate_capacity_tpy: 2770000
+  capacity_basis: "hot metal capacity, BF 1 1500000 + BF 3 1270000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station:
     id: 42-003-1301
     network: EPA_AQS
@@ -119,6 +150,10 @@ plants:
   core_radius_m: 1000
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: BF B operating; A mothballed
+  issuer_ticker: '5401.T'
+  nameplate_capacity_tpy: 1270000
+  capacity_basis: "hot metal capacity, BF B 1270000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station:
     id: 29-510-0085
     network: EPA_AQS
@@ -134,6 +169,10 @@ plants:
   core_radius_m: 1200
   coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
   status_note: BF 2, 4 operating; 3 mothballed
+  issuer_ticker: MT
+  nameplate_capacity_tpy: 2929000
+  capacity_basis: "hot metal capacity, BF 2 1186000 + BF 4 1743000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station: null
 - plant_id: AM_LAZARO_CARDENAS
   name: ArcelorMittal Lazaro Cardenas
@@ -145,6 +184,10 @@ plants:
   core_radius_m: 1200
   coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
   status_note: BF 1 operating
+  issuer_ticker: MT
+  nameplate_capacity_tpy: 1452000
+  capacity_basis: "hot metal capacity, BF 1 1452000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station: null
 - plant_id: AM_TUBARAO
   name: ArcelorMittal Tubarao
@@ -156,6 +199,10 @@ plants:
   core_radius_m: 1200
   coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
   status_note: BF 1-3 operating
+  issuer_ticker: MT
+  nameplate_capacity_tpy: 7280000
+  capacity_basis: "hot metal capacity, BF 1 3280000 + BF 2 1200000 + BF 3 2800000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station: null
 - plant_id: TERNIUM_SANTA_CRUZ
   name: Ternium Brasil Santa Cruz
@@ -167,6 +214,10 @@ plants:
   core_radius_m: 1200
   coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
   status_note: BF 1, 2 operating
+  issuer_ticker: TX
+  nameplate_capacity_tpy: 5300000
+  capacity_basis: "hot metal capacity, BF 1 2650000 + BF 2 2650000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station: null
 - plant_id: AM_GIJON
   name: ArcelorMittal Asturias (Gijon)
@@ -178,6 +229,10 @@ plants:
   core_radius_m: 1000
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: BF A, B operating
+  issuer_ticker: MT
+  nameplate_capacity_tpy: 4700000
+  capacity_basis: "hot metal capacity, BF A 2500000 + BF B 2200000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station:
     id: ES2132A
     network: EEA
@@ -193,6 +248,10 @@ plants:
   core_radius_m: 1000
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: BF A, B operating
+  issuer_ticker: MT
+  nameplate_capacity_tpy: 5000000
+  capacity_basis: "hot metal capacity, BF A 2700000 + BF B 2300000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station:
     id: BETR721
     network: EEA
@@ -208,6 +267,10 @@ plants:
   core_radius_m: 1200
   coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
   status_note: BF 3, 4 operating; 2 mothballed
+  issuer_ticker: MT
+  nameplate_capacity_tpy: 5400000
+  capacity_basis: "hot metal capacity, BF 3 1800000 + BF 4 3600000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station:
     id: FR10017
     network: EEA
@@ -223,6 +286,10 @@ plants:
   core_radius_m: 1000
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: BF 1, 2 operating
+  issuer_ticker: MT
+  nameplate_capacity_tpy: 5000000
+  capacity_basis: "hot metal capacity, BF 1 2500000 + BF 2 2500000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station:
     id: FR03043
     network: EEA
@@ -238,6 +305,10 @@ plants:
   core_radius_m: 1000
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: BF 1, 2, 8 operating; 9 mothballed
+  issuer_ticker: TKA.DE
+  nameplate_capacity_tpy: 9700000
+  capacity_basis: "hot metal capacity, BF 1 3650000 + BF 2 4050000 + BF 8 2000000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station:
     id: NL00722
     network: EEA
@@ -253,6 +324,10 @@ plants:
   core_radius_m: 1000
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: BF 5, 6, A operating
+  issuer_ticker: VOE.VI
+  nameplate_capacity_tpy: 5000000
+  capacity_basis: "hot metal capacity, BF 5 850000 + BF 6 850000 + BF A 3300000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station:
     id: AT4S416
     network: EEA
@@ -268,6 +343,10 @@ plants:
   core_radius_m: 1000
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: BF 6, 7 operating
+  issuer_ticker: TATASTEEL.NS
+  nameplate_capacity_tpy: 6500000
+  capacity_basis: "hot metal capacity, BF 6 2500000 + BF 7 4000000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station:
     id: NL00553
     network: EEA
@@ -283,6 +362,10 @@ plants:
   core_radius_m: 1200
   coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
   status_note: BF 2, 4 operating; 1 mothballed; 5 retired
+  issuer_ticker: null
+  nameplate_capacity_tpy: 4000000
+  capacity_basis: "hot metal capacity, BF 2 2000000 + BF 4 2000000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station:
     id: IT1660A
     network: EEA
@@ -298,6 +381,10 @@ plants:
   core_radius_m: 1200
   coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
   status_note: BF 1-3 operating
+  issuer_ticker: '5401.T'
+  nameplate_capacity_tpy: 4500000
+  capacity_basis: "hot metal capacity, BF 1 1300000 + BF 2 1700000 + BF 3 1500000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station:
     id: SK0267A
     network: EEA
@@ -313,6 +400,10 @@ plants:
   core_radius_m: 1200
   coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
   status_note: BF 2, 4 operating
+  issuer_ticker: '5401.T'
+  nameplate_capacity_tpy: 9200000
+  capacity_basis: "hot metal capacity, BF 2 4100000 + BF 4 5100000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station: null
 - plant_id: JFE_FUKUYAMA
   name: JFE Fukuyama
@@ -324,6 +415,10 @@ plants:
   core_radius_m: 1200
   coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
   status_note: BF 3, 4, 5 operating
+  issuer_ticker: '5411.T'
+  nameplate_capacity_tpy: 13438000
+  capacity_basis: "hot metal capacity, BF 3 3875000 + BF 4 4543000 + BF 5 5020000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station: null
 - plant_id: JFE_KURASHIKI
   name: JFE Kurashiki
@@ -335,6 +430,10 @@ plants:
   core_radius_m: 1200
   coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
   status_note: BF 2, 3, 4 operating
+  issuer_ticker: '5411.T'
+  nameplate_capacity_tpy: 11284000
+  capacity_basis: "hot metal capacity, BF 2 3684000 + BF 3 3800000 + BF 4 3800000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station: null
 - plant_id: POSCO_POHANG
   name: POSCO Pohang
@@ -346,6 +445,10 @@ plants:
   core_radius_m: 1200
   coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
   status_note: BF 2-4 operating; 1 retired
+  issuer_ticker: '005490.KS'
+  nameplate_capacity_tpy: 12900000
+  capacity_basis: "hot metal capacity, BF 2 2300000 + BF 3 5300000 + BF 4 5300000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station: null
 - plant_id: POSCO_GWANGYANG
   name: POSCO Gwangyang
@@ -357,6 +460,10 @@ plants:
   core_radius_m: 1200
   coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
   status_note: BF 1-5 operating
+  issuer_ticker: '005490.KS'
+  nameplate_capacity_tpy: 24750000
+  capacity_basis: "hot metal capacity, BF 1 5650000 + BF 2 4500000 + BF 3 4600000 + BF 4 5000000 + BF 5 5000000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station: null
 - plant_id: TATA_JAMSHEDPUR
   name: Tata Steel Jamshedpur
@@ -368,6 +475,10 @@ plants:
   core_radius_m: 1200
   coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
   status_note: BF C, E, F operating; D mothballed
+  issuer_ticker: TATASTEEL.NS
+  nameplate_capacity_tpy: 11045000
+  capacity_basis: "hot metal capacity, BF C 700000 + BF E 975000 + BF F 1570000 + BF G 1800000 + BF H 3000000 + BF I 3000000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station: null
 - plant_id: JSW_VIJAYANAGAR
   name: JSW Vijayanagar
@@ -379,6 +490,10 @@ plants:
   core_radius_m: 1200
   coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
   status_note: BF operating
+  issuer_ticker: JSWSTEEL.NS
+  nameplate_capacity_tpy: 4500000
+  capacity_basis: "hot metal capacity, BF 4500000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station: null
 - plant_id: KRAKATAU_POSCO
   name: Krakatau POSCO Cilegon
@@ -390,6 +505,10 @@ plants:
   core_radius_m: 1200
   coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
   status_note: BF 1 operating
+  issuer_ticker: '005490.KS'
+  nameplate_capacity_tpy: 3000000
+  capacity_basis: "hot metal capacity, BF 3000000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station: null
 - plant_id: BSL_PORT_KEMBLA
   name: BlueScope Port Kembla
@@ -401,6 +520,10 @@ plants:
   core_radius_m: 1000
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: BF 5 operating; 6 mothballed
+  issuer_ticker: BSL.AX
+  nameplate_capacity_tpy: 3000000
+  capacity_basis: "hot metal capacity, BF 5 3000000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station: null
 - plant_id: AM_VANDERBIJLPARK
   name: ArcelorMittal Vanderbijlpark
@@ -412,6 +535,10 @@ plants:
   core_radius_m: 1200
   coordinate_source: Global Energy Monitor wiki (CC BY 4.0)
   status_note: BF C, D operating
+  issuer_ticker: ACL.JO
+  nameplate_capacity_tpy: 3200000
+  capacity_basis: "hot metal capacity, BF C 1300000 + BF D 1900000"
+  capacity_source: "Global Energy Monitor wiki (CC BY 4.0)"
   so2_station: null
 - plant_id: FCX_MIAMI_AZ
   name: Freeport-McMoRan Miami
@@ -423,6 +550,10 @@ plants:
   core_radius_m: 700
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: not in GEM; status not verified for this atlas
+  issuer_ticker: FCX
+  nameplate_capacity_tpy: 222000
+  capacity_basis: "highest yearly anode output in the last three 10-Ks (2023); Freeport publishes no capacity, SAVANT uses 180000"
+  capacity_source: "https://www.sec.gov/Archives/edgar/data/831259/000083125926000012/fcx-20251231.htm"
   so2_station:
     id: 04-007-0013
     network: EPA_AQS
@@ -438,6 +569,10 @@ plants:
   core_radius_m: 700
   coordinate_source: USGS OFR 03-075 listing, position refined on Sentinel-2
   status_note: not in GEM; status not verified for this atlas
+  issuer_ticker: GMEXICOB.MX
+  nameplate_capacity_tpy: 136000
+  capacity_basis: "smelter capacity, idle"
+  capacity_source: "https://earthi.space/savant-use-cases/one-fifth-of-global-copper-smelter-capacity-inactive-in-may-2024/"
   so2_station:
     id: 04-007-1001
     network: EPA_AQS
@@ -453,6 +588,10 @@ plants:
   core_radius_m: 700
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: not in GEM; status not verified for this atlas
+  issuer_ticker: RIO
+  nameplate_capacity_tpy: 320000
+  capacity_basis: "smelter capacity"
+  capacity_source: "https://earthi.space/savant-use-cases/global-copper-smelting-surges-again-in-december/"
   so2_station:
     id: 49-035-1007
     network: EPA_AQS
@@ -468,6 +607,10 @@ plants:
   core_radius_m: 700
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: not in GEM; status not verified for this atlas
+  issuer_ticker: GLEN.L
+  nameplate_capacity_tpy: 215000
+  capacity_basis: "smelter capacity"
+  capacity_source: "https://earthi.space/savant-use-cases/would-tariffs-revive-the-us-copper-industry/"
   so2_station: null
 - plant_id: GLEN_ALTONORTE
   name: Glencore Altonorte
@@ -479,6 +622,10 @@ plants:
   core_radius_m: 700
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: not in GEM; status not verified for this atlas
+  issuer_ticker: GLEN.L
+  nameplate_capacity_tpy: 310000
+  capacity_basis: "smelter capacity"
+  capacity_source: "https://earthi.space/savant-use-cases/taking-copper-stock-the-good-the-bad-and-the-ugly/"
   so2_station: null
 - plant_id: CODELCO_CHUQUICAMATA
   name: Codelco Chuquicamata
@@ -490,6 +637,10 @@ plants:
   core_radius_m: 700
   coordinate_source: USGS OFR 03-075 listing, position refined on Sentinel-2
   status_note: not in GEM; status not verified for this atlas
+  issuer_ticker: null
+  nameplate_capacity_tpy: 450000
+  capacity_basis: "smelter capacity"
+  capacity_source: "https://earthi.space/savant-use-cases/global-copper-smelting-surges-again-in-december/"
   so2_station: null
 - plant_id: CODELCO_CALETONES
   name: Codelco Caletones
@@ -501,6 +652,10 @@ plants:
   core_radius_m: 700
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: not in GEM; status not verified for this atlas
+  issuer_ticker: null
+  nameplate_capacity_tpy: 400000
+  capacity_basis: "smelter capacity"
+  capacity_source: "https://earthi.space/savant-use-cases/global-copper-smelting-surges-again-in-december/"
   so2_station: null
 - plant_id: SCC_ILO
   name: Southern Copper Ilo
@@ -512,6 +667,10 @@ plants:
   core_radius_m: 700
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: not in GEM; status not verified for this atlas
+  issuer_ticker: SCCO
+  nameplate_capacity_tpy: 386000
+  capacity_basis: "nominal 1376050 t of concentrate a year times the 2023 anode yield (362.9 kt from 1292.9 kt); SAVANT uses 360000"
+  capacity_source: "https://www.sec.gov/Archives/edgar/data/1001838/000110465926021492/scco-20251231x10k.htm"
   so2_station: null
 - plant_id: FCX_ATLANTIC_HUELVA
   name: Atlantic Copper Huelva
@@ -523,6 +682,10 @@ plants:
   core_radius_m: 700
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: not in GEM; status not verified for this atlas
+  issuer_ticker: FCX
+  nameplate_capacity_tpy: 300000
+  capacity_basis: "design capacity"
+  capacity_source: "https://www.sec.gov/Archives/edgar/data/831259/000083125926000012/fcx-20251231.htm"
   so2_station:
     id: ES1328A
     network: EEA
@@ -538,6 +701,10 @@ plants:
   core_radius_m: 700
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: not in GEM; status not verified for this atlas
+  issuer_ticker: NDA.DE
+  nameplate_capacity_tpy: 450000
+  capacity_basis: "smelter capacity"
+  capacity_source: "https://earthi.space/savant-use-cases/global-copper-smelting-activity-increases-for-fourth-consecutive-month/"
   so2_station:
     id: DEHB002
     network: EEA
@@ -553,6 +720,10 @@ plants:
   core_radius_m: 700
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: not in GEM; status not verified for this atlas
+  issuer_ticker: BOL.ST
+  nameplate_capacity_tpy: 240000
+  capacity_basis: "smelter capacity in 2003, no newer open figure found"
+  capacity_source: "USGS Open-File Report 03-075 (public domain, 2003)"
   so2_station:
     id: FI00356
     network: EEA
@@ -568,6 +739,10 @@ plants:
   core_radius_m: 700
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: not in GEM; status not verified for this atlas
+  issuer_ticker: KGH.WA
+  nameplate_capacity_tpy: 540000
+  capacity_basis: "both lines together"
+  capacity_source: "https://earthi.space/savant-use-cases/global-copper-smelting-activity-increases-for-fourth-consecutive-month/"
   so2_station:
     id: PL0212A
     network: EEA
@@ -583,6 +758,10 @@ plants:
   core_radius_m: 700
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: not in GEM; status not verified for this atlas
+  issuer_ticker: '5016.T'
+  nameplate_capacity_tpy: 470000
+  capacity_basis: "smelter capacity in 2003, no newer open figure found"
+  capacity_source: "USGS Open-File Report 03-075 (public domain, 2003)"
   so2_station: null
 - plant_id: MMC_NAOSHIMA
   name: Mitsubishi Materials Naoshima
@@ -594,6 +773,10 @@ plants:
   core_radius_m: 700
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: not in GEM; status not verified for this atlas
+  issuer_ticker: '5711.T'
+  nameplate_capacity_tpy: 270000
+  capacity_basis: "smelter capacity in 2003, no newer open figure found"
+  capacity_source: "USGS Open-File Report 03-075 (public domain, 2003)"
   so2_station: null
 - plant_id: LS_ONSAN
   name: LS MnM Onsan
@@ -605,6 +788,10 @@ plants:
   core_radius_m: 700
   coordinate_source: USGS OFR 03-075 listing, position refined on Sentinel-2
   status_note: not in GEM; status not verified for this atlas
+  issuer_ticker: '006260.KS'
+  nameplate_capacity_tpy: 680000
+  capacity_basis: "refined copper capacity"
+  capacity_source: "https://www.fastmarkets.com/insights/ls-mnm-to-cut-concentrate-intake-by-15-in-2027-on-maintenance-lme-week/"
   so2_station: null
 - plant_id: BIRLA_DAHEJ
   name: Hindalco Birla Copper Dahej
@@ -616,6 +803,10 @@ plants:
   core_radius_m: 800
   coordinate_source: USGS OFR 03-075 listing, position refined on Sentinel-2
   status_note: not in GEM; status not verified for this atlas
+  issuer_ticker: HINDALCO.NS
+  nameplate_capacity_tpy: 500000
+  capacity_basis: "smelting capacity"
+  capacity_source: "https://www.hindalco.com/about-us/manufacturing/dahej"
   so2_station: null
 - plant_id: FCX_GRESIK_PT_SMELTING
   name: PT Smelting Gresik
@@ -627,6 +818,10 @@ plants:
   core_radius_m: 700
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: not in GEM; status not verified for this atlas
+  issuer_ticker: FCX
+  nameplate_capacity_tpy: 398200
+  capacity_basis: "highest yearly anode output in the last three 10-Ks (2024); the stated capacity is 1.3 million t of concentrate a year"
+  capacity_source: "https://www.sec.gov/Archives/edgar/data/831259/000083125926000012/fcx-20251231.htm"
   so2_station: null
 - plant_id: GLEN_MOUNT_ISA
   name: Glencore Mount Isa
@@ -638,6 +833,10 @@ plants:
   core_radius_m: 700
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: not in GEM; status not verified for this atlas
+  issuer_ticker: GLEN.L
+  nameplate_capacity_tpy: 300000
+  capacity_basis: "smelter capacity"
+  capacity_source: "https://earthi.space/press/global-copper-smelting-eases-in-april-amid-expected-seasonal-patterns-in-china/"
   so2_station: null
 - plant_id: FQM_KANSANSHI
   name: First Quantum Kansanshi
@@ -649,4 +848,66 @@ plants:
   core_radius_m: 700
   coordinate_source: OpenStreetMap contributors (ODbL) furnace or smelter object
   status_note: not in GEM; status not verified for this atlas
+  issuer_ticker: FM.TO
+  nameplate_capacity_tpy: 300000
+  capacity_basis: "smelter capacity"
+  capacity_source: "https://earthi.space/press/copper-smelting-in-china-continues-to-strengthen-as-decline-in-row-accelerates/"
   so2_station: null
+# Furnaces and smelters that are added up into quarterly equity tonnes for CLF, FCX and SCCO. Units of one plant sum to its K_p above.
+# Tonnage is measured at the furnace, not over the plant circle: Dearborn's plant circle still showed heat after its furnace stopped.
+# equity = issuer's economic share over time. so2 is listed only where the benchmark proved that the monitor sees the plant.
+# running_reference = months in which the unit is known (or assumed) to have run. It decides whether the optics can be trusted.
+# viirs_isolates_unit = false where other hot equipment shares the 375 m VIIRS pixels. Dearborn has one furnace,
+# but its fires centred 640 m south of it, and weak ones came back on 6 nights in 2026 with the furnace idle: logged, not used.
+# Even where true, fires are used only if they show on at least state_space.min_reference_hit_rate of the days while the plant runs
+# (Miami 0.63 does; Gresik 0.02, Huelva 0 and Ilo 0.24 do not).
+# Days when each issuer unit was known to run: config/a1_detection_baseline.yaml (2021-2022 only).
+issuer_units:
+- {unit_id: CLF_BURNS_HARBOR_BFC, plant_id: CLF_BURNS_HARBOR, issuer_ticker: CLF, product: hot_metal, process: steel_blast_furnace, nameplate_capacity_tpy: 2480000,
+   lat: 41.63633, lon: -87.14110, core_radius_m: 65, position_source: "OpenStreetMap Blast Furnace C",
+   viirs_isolates_unit: false, firms_region: USA_contiguous_and_Hawaii,
+   so2: null, asos_station: null, equity: [{effective_from: 2000-01-01, equity_share: 1.0}]}
+- {unit_id: CLF_BURNS_HARBOR_BFD, plant_id: CLF_BURNS_HARBOR, issuer_ticker: CLF, product: hot_metal, process: steel_blast_furnace, nameplate_capacity_tpy: 2480000,
+   lat: 41.63756, lon: -87.14111, core_radius_m: 65, position_source: "OpenStreetMap Blast Furnace D",
+   viirs_isolates_unit: false, firms_region: USA_contiguous_and_Hawaii,
+   so2: null, asos_station: null, equity: [{effective_from: 2000-01-01, equity_share: 1.0}]}
+- {unit_id: CLF_CLEVELAND_C5, plant_id: CLF_CLEVELAND, issuer_ticker: CLF, product: hot_metal, process: steel_blast_furnace, nameplate_capacity_tpy: 1440000,
+   lat: 41.46321, lon: -81.67405, core_radius_m: 55, position_source: "OpenStreetMap C-5 Blast Furnace",
+   viirs_isolates_unit: false, firms_region: USA_contiguous_and_Hawaii,
+   so2: null, asos_station: null, equity: [{effective_from: 2000-01-01, equity_share: 1.0}]}
+- {unit_id: CLF_CLEVELAND_C6, plant_id: CLF_CLEVELAND, issuer_ticker: CLF, product: hot_metal, process: steel_blast_furnace, nameplate_capacity_tpy: 1370000,
+   lat: 41.46311, lon: -81.67543, core_radius_m: 65, position_source: "OpenStreetMap C-6 Blast Furnace",
+   viirs_isolates_unit: false, firms_region: USA_contiguous_and_Hawaii,
+   so2: null, asos_station: null, equity: [{effective_from: 2000-01-01, equity_share: 1.0}]}
+- {unit_id: CLF_DEARBORN_BF, plant_id: CLF_DEARBORN, issuer_ticker: CLF, product: hot_metal, process: steel_blast_furnace, nameplate_capacity_tpy: 2500000,
+   lat: 42.3035, lon: -83.1570, core_radius_m: 250, position_source: "inferred from Sentinel-2 heat, same circle as the benchmark",
+   viirs_isolates_unit: false, firms_region: USA_contiguous_and_Hawaii,
+   so2: null, asos_station: null, equity: [{effective_from: 2000-01-01, equity_share: 1.0}]}
+- {unit_id: CLF_INDIANA_HARBOR_BF7, plant_id: CLF_INDIANA_HARBOR, issuer_ticker: CLF, product: hot_metal, process: steel_blast_furnace, nameplate_capacity_tpy: 4200000,
+   lat: 41.6833, lon: -87.4245, core_radius_m: 100, position_source: "Sentinel-2 heat 2025-2026, furnace visible on USDA NAIP photo 2025-08-01",
+   viirs_isolates_unit: false, firms_region: USA_contiguous_and_Hawaii,
+   so2: null, asos_station: null, equity: [{effective_from: 2000-01-01, equity_share: 1.0}]}
+- {unit_id: CLF_MIDDLETOWN_BF3, plant_id: CLF_MIDDLETOWN, issuer_ticker: CLF, product: hot_metal, process: steel_blast_furnace, nameplate_capacity_tpy: 2090000,
+   lat: 39.4850, lon: -84.3860, core_radius_m: 100, position_source: "Sentinel-2 heat 2025-2026, furnace visible on USDA NAIP photo 2025-06-01",
+   viirs_isolates_unit: false, firms_region: USA_contiguous_and_Hawaii,
+   so2: null, asos_station: null, equity: [{effective_from: 2000-01-01, equity_share: 1.0}]}
+- {unit_id: FCX_MIAMI_AZ, plant_id: FCX_MIAMI_AZ, issuer_ticker: FCX, product: copper_anode, process: primary_copper_smelter, nameplate_capacity_tpy: 222000,
+   lat: 33.4155, lon: -110.8585, core_radius_m: 700, position_source: "same circle as the benchmark",
+   viirs_isolates_unit: true, firms_region: USA_contiguous_and_Hawaii,
+   so2: null, asos_station: null, equity: [{effective_from: 2000-01-01, equity_share: 1.0}]}
+- {unit_id: FCX_ATLANTIC_HUELVA, plant_id: FCX_ATLANTIC_HUELVA, issuer_ticker: FCX, product: copper_anode, process: primary_copper_smelter, nameplate_capacity_tpy: 300000,
+   lat: 37.2275, lon: -6.9480, core_radius_m: 700, position_source: "same circle as the benchmark",
+   viirs_isolates_unit: true, firms_region: Europe,
+   so2: {source: eea, country: ES, station: SP_21041015_1_38, name: ES1328A, lat: 37.2526, lon: -6.9422, sees_stops: false}, asos_station: null,
+   equity: [{effective_from: 2000-01-01, equity_share: 1.0}]}
+- {unit_id: FCX_GRESIK_PT_SMELTING, plant_id: FCX_GRESIK_PT_SMELTING, issuer_ticker: FCX, product: copper_anode, process: primary_copper_smelter, nameplate_capacity_tpy: 398200,
+   lat: -7.13666, lon: 112.63921, core_radius_m: 700, position_source: "same circle as the benchmark",
+   viirs_isolates_unit: true, firms_region: SouthEast_Asia,
+   so2: null, asos_station: null,
+   equity: [{effective_from: 2000-01-01, effective_to: 2024-06-29, equity_share: 0.1926}, {effective_from: 2024-06-30, equity_share: 0.3218}]}
+- {unit_id: SCC_ILO, plant_id: SCC_ILO, issuer_ticker: SCCO, product: copper_anode, process: primary_copper_smelter, nameplate_capacity_tpy: 386000,
+   lat: -17.501, lon: -71.36, core_radius_m: 700, position_source: "same circle as the atlas",
+   viirs_isolates_unit: true, firms_region: South_America,
+   so2: null, asos_station: null, equity: [{effective_from: 2000-01-01, equity_share: 1.0}]}
+# Smelters and furnaces of these three issuers that this atlas does not contain, so their tonnes are missing from the totals:
+#   CLF: Lake Erie (Stelco, Canada). FCX: PTFI's own new smelter at Manyar, 54100 t in 2025. SCCO: La Caridad, Mexico, 272700 t in 2025.

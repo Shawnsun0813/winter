@@ -1,0 +1,55 @@
+# Earth-i SAVANT, free monthly articles on copper smelting activity. Share of monitored capacity that was INACTIVE, as decimals.
+# Values are as first published. SAVANT revises later (June 2024: 0.199 at first, 0.186 a year on).
+# basis: published = the number is in the linked article. derived = worked out from a month-on-month change, sometimes in the next article.
+# row = Rest of World, that is without China. It is the fair comparison, because this atlas has no Chinese plants.
+attribution: "Earth-i SAVANT Global Copper Monitoring Index, monthly press articles (earthi.space)"
+url_base: "https://earthi.space/"
+months:
+  - {month: 2024-04, global: 0.187, global_basis: published, row: null, row_basis: null, published: 2024-05-14, url: savant-use-cases/copper-smelter-inactivity-reaches-2024-peak-in-april-before-easing}
+  - {month: 2024-05, global: 0.208, global_basis: published, row: null, row_basis: null, published: 2024-06-13, url: savant-use-cases/one-fifth-of-global-copper-smelter-capacity-inactive-in-may-2024}
+  - {month: 2024-06, global: 0.199, global_basis: published, row: null, row_basis: null, published: 2024-07-10, url: savant-use-cases/global-copper-smelter-capacity-inactivity-exceeds-recent-years-in-h1-2024}
+  - {month: 2024-07, global: 0.171, global_basis: published, row: null, row_basis: null, published: 2024-08-14, url: savant-use-cases/global-copper-smelter-capacity-activity-stays-below-normal-seasonal-levels}
+  - {month: 2024-08, global: 0.152, global_basis: published, row: null, row_basis: null, published: 2024-09-12, url: savant-use-cases/august-sees-global-copper-smelter-activity-increase-for-third-consecutive-month}
+  - {month: 2024-09, global: 0.142, global_basis: published, row: null, row_basis: null, published: 2024-10-17, url: savant-use-cases/global-copper-smelting-activity-increases-for-fourth-consecutive-month}
+  - {month: 2024-10, global: 0.161, global_basis: published, row: null, row_basis: null, published: 2024-11-12, url: savant-use-cases/copper-smelting-activity-in-china-slumps-in-october}
+  - {month: 2024-11, global: 0.134, global_basis: published, row: 0.121, row_basis: derived, published: 2025-01-15, url: savant-use-cases/copper-smelting-activity-rebounds-strongly-in-november}
+  - {month: 2024-12, global: 0.115, global_basis: derived, row: 0.104, row_basis: published, published: 2025-01-15, url: savant-use-cases/global-copper-smelting-surges-again-in-december}
+  - {month: 2025-01, global: 0.086, global_basis: published, row: 0.099, row_basis: published, published: 2025-02-12, url: savant-use-cases/rampant-activity-in-china-drives-global-copper-smelting-to-highest-level-in-nearly-2-years}
+  - {month: 2025-02, global: 0.088, global_basis: derived, row: 0.115, row_basis: published, published: 2025-03-12, url: savant-use-cases/global-copper-smelting-activity-declines-for-the-first-time-in-four-months-despite-continued-china-strength}
+  - {month: 2025-03, global: 0.126, global_basis: published, row: 0.149, row_basis: published, published: 2025-04-09, url: savant-use-cases/decline-in-global-copper-smelting-accelerates-as-activity-falls-by-the-most-in-almost-2-years}
+  - {month: 2025-04, global: 0.137, global_basis: published, row: 0.159, row_basis: published, published: 2025-05-15, url: savant-use-cases/global-copper-smelting-slows-for-third-month-as-china-defies-market-pressures}
+  - {month: 2025-05, global: 0.130, global_basis: published, row: 0.162, row_basis: derived, published: 2025-06-18, url: savant-use-cases/china-drives-global-rebound-in-copper-smelting-snapping-three-month-slump}
+  - {month: 2025-06, global: 0.139, global_basis: published, row: 0.185, row_basis: derived, published: 2025-07-15, url: press/copper-smelting-in-china-continues-to-strengthen-as-decline-in-row-accelerates}
+  - {month: 2025-07, global: 0.136, global_basis: published, row: 0.164, row_basis: published, published: 2025-08-13, url: press/copper-smelting-strengthens-as-custom-plants-look-to-build-inventory-ahead-of-mating-season}
+  - {month: 2025-08, global: 0.118, global_basis: published, row: 0.145, row_basis: published, published: 2025-09-30, url: press/copper-smelting-activity-continues-to-defy-market-conditions-and-seasonal-trends}
+  - {month: 2025-09, global: 0.135, global_basis: published, row: 0.182, row_basis: published, published: 2025-10-21, url: press/china-bucks-global-slowdown-in-copper-smelting-as-regional-trends-split}
+  - {month: 2025-10, global: 0.151, global_basis: published, row: 0.160, row_basis: published, published: 2025-11-25, url: press/global-copper-smelting-hits-2025-low-as-chinese-output-slumps}
+  - {month: 2025-11, global: 0.153, global_basis: published, row: null, row_basis: null, published: 2025-12-09, url: press/global-copper-smelting-hits-lowest-point-of-2025-in-november-as-asia-inactivity-surges}
+  - {month: 2025-12, global: 0.118, global_basis: published, row: null, row_basis: null, published: 2026-01-14, url: press/global-copper-smelting-surges-as-china-drives-sharp-drop-in-inactive-capacity}
+  - {month: 2026-01, global: 0.143, global_basis: published, row: null, row_basis: null, published: 2026-02-11, url: press/global-copper-smelting-at-lowest-level-on-record-for-january}
+  - {month: 2026-02, global: 0.121, global_basis: published, row: 0.180, row_basis: published, published: 2026-03-10, url: press/china-drives-february-rebound-as-global-copper-smelting-activity-climbs}
+  - {month: 2026-03, global: 0.117, global_basis: published, row: 0.181, row_basis: derived, published: 2026-04-15, url: press/copper-smelting-rises-again-in-march-as-china-registers-record-active-capacity}
+  - {month: 2026-04, global: 0.163, global_basis: published, row: 0.199, row_basis: published, published: 2026-05-12, url: press/global-copper-smelting-eases-in-april-amid-expected-seasonal-patterns-in-china}
+  - {month: 2026-05, global: null, global_basis: null, row: 0.142, row_basis: derived, published: 2026-06-18, url: press/may-sees-chinese-copper-smelters-less-active-than-row-as-acid-prices-drive-divergence}
+# Months in which SAVANT names a smelter in this atlas and says whether it was running.
+named_plants:
+  - {plant_id: AURUBIS_HAMBURG, month: 2024-06, savant_state: INACTIVE, note: "shows as closed, early May to early July", published: 2024-07-10, url: savant-use-cases/global-copper-smelter-capacity-inactivity-exceeds-recent-years-in-h1-2024}
+  - {plant_id: AURUBIS_HAMBURG, month: 2024-08, savant_state: ACTIVE, note: "returned after maintenance", published: 2024-09-12, url: savant-use-cases/august-sees-global-copper-smelter-activity-increase-for-third-consecutive-month}
+  - {plant_id: KGHM_GLOGOW, month: 2024-09, savant_state: INACTIVE, note: "offline since the middle of August", published: 2024-10-17, url: savant-use-cases/global-copper-smelting-activity-increases-for-fourth-consecutive-month}
+  - {plant_id: KGHM_GLOGOW, month: 2024-11, savant_state: ACTIVE, note: "an uninterrupted month", published: 2024-12-10, url: savant-use-cases/copper-smelting-activity-rebounds-strongly-in-november}
+  - {plant_id: GLEN_MOUNT_ISA, month: 2024-08, savant_state: ACTIVE, note: "very strong operating performance", published: 2024-09-12, url: savant-use-cases/august-sees-global-copper-smelter-activity-increase-for-third-consecutive-month}
+  - {plant_id: JX_SAGANOSEKI, month: 2024-08, savant_state: ACTIVE, note: "very strong operating performance", published: 2024-09-12, url: savant-use-cases/august-sees-global-copper-smelter-activity-increase-for-third-consecutive-month}
+  - {plant_id: BOLIDEN_RONNSKAR, month: 2024-08, savant_state: ACTIVE, note: "uninterrupted operating profile", published: 2024-09-12, url: savant-use-cases/august-sees-global-copper-smelter-activity-increase-for-third-consecutive-month}
+  - {plant_id: CODELCO_CHUQUICAMATA, month: 2024-12, savant_state: INACTIVE, note: "stoppage of about 25 days", published: 2025-01-15, url: savant-use-cases/global-copper-smelting-surges-again-in-december}
+  - {plant_id: FCX_MIAMI_AZ, month: 2025-03, savant_state: INACTIVE, note: "periods without operational signatures", published: 2025-04-09, url: savant-use-cases/decline-in-global-copper-smelting-accelerates-as-activity-falls-by-the-most-in-almost-2-years}
+  - {plant_id: RIO_GARFIELD, month: 2025-03, savant_state: INACTIVE, note: "periods without operational signatures", published: 2025-04-09, url: savant-use-cases/decline-in-global-copper-smelting-accelerates-as-activity-falls-by-the-most-in-almost-2-years}
+  - {plant_id: GLEN_ALTONORTE, month: 2025-04, savant_state: INACTIVE, note: "inactive for over 3 weeks by 10 April", published: 2025-04-10, url: savant-use-cases/taking-copper-stock-the-good-the-bad-and-the-ugly}
+  - {plant_id: SCC_ILO, month: 2025-04, savant_state: INACTIVE, note: "production suspended over supply issues, cited from news", published: 2025-04-10, url: savant-use-cases/taking-copper-stock-the-good-the-bad-and-the-ugly}
+  - {plant_id: CODELCO_CHUQUICAMATA, month: 2025-05, savant_state: ACTIVE, note: "strong operating signals", published: 2025-06-18, url: savant-use-cases/china-drives-global-rebound-in-copper-smelting-snapping-three-month-slump}
+  - {plant_id: CODELCO_CALETONES, month: 2025-05, savant_state: ACTIVE, note: "strong operating signals", published: 2025-06-18, url: savant-use-cases/china-drives-global-rebound-in-copper-smelting-snapping-three-month-slump}
+  - {plant_id: FQM_KANSANSHI, month: 2025-06, savant_state: INACTIVE, note: "ongoing maintenance", published: 2025-07-15, url: press/copper-smelting-in-china-continues-to-strengthen-as-decline-in-row-accelerates}
+  - {plant_id: CODELCO_CALETONES, month: 2025-08, savant_state: INACTIVE, note: "temporary shutdown after a fatal accident in late July", published: 2025-09-30, url: press/copper-smelting-activity-continues-to-defy-market-conditions-and-seasonal-trends}
+  - {plant_id: FCX_GRESIK_PT_SMELTING, month: 2026-01, savant_state: INACTIVE, note: "temporary shuttering after the Grasberg mud rush", published: 2026-02-11, url: press/global-copper-smelting-at-lowest-level-on-record-for-january}
+  - {plant_id: GLEN_MOUNT_ISA, month: 2026-02, savant_state: INACTIVE, note: "no operating signals, furnace rebricking", published: 2026-03-10, url: press/china-drives-february-rebound-as-global-copper-smelting-activity-climbs}
+  - {plant_id: GLEN_MOUNT_ISA, month: 2026-03, savant_state: INACTIVE, note: "outage ongoing", published: 2026-04-15, url: press/copper-smelting-rises-again-in-march-as-china-registers-record-active-capacity}
+  - {plant_id: GLEN_MOUNT_ISA, month: 2026-05, savant_state: ACTIVE, note: "returned at the end of April", published: 2026-05-12, url: press/global-copper-smelting-eases-in-april-amid-expected-seasonal-patterns-in-china}

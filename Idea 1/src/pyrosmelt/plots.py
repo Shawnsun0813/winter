@@ -25,7 +25,7 @@ TIER_NAMES = {
 CREDIT = "Drafted by Claude (Anthropic), based on the direction of Shixuan Sun."
 SOURCES = (
     "Sources: modified Copernicus Sentinel-2 data via Element84 Earth Search; NASA FIRMS; US EPA AQS; EEA; "
-    "NOAA ASOS via IEM; Open-Meteo; Global Energy Monitor (CC BY 4.0); USGS OFR 03-075; OpenStreetMap contributors."
+    "NOAA ASOS via IEM; Open-Meteo; company and state notices; Global Energy Monitor (CC BY 4.0); USGS OFR 03-075; OpenStreetMap contributors."
 )
 
 
@@ -47,6 +47,9 @@ def _site_panel(ax, result, wide: bool) -> None:
     dark = [p for p in clear if p.hot_pixel_count == 0]
     ax.scatter([p.event_time_utc.date() for p in hot], [1.12] * len(hot), s=34, color=ORANGE, edgecolor="white", linewidth=0.8, zorder=3)
     ax.scatter([p.event_time_utc.date() for p in dark], [1.12] * len(dark), s=30, facecolor="white", edgecolor=MUTED, linewidth=1.2, zorder=3)
+    notice = [d for d in result.daily if d.statutory_anchor_flag]
+    ax.scatter([d.day for d in notice], [d.z_mean for d in notice], s=70, marker="v", color=INK, edgecolor="white", linewidth=0.8,
+               zorder=4, clip_on=False)
     _style(ax)
     ax.set_ylim(-0.03, 1.62)
     ax.set_yticks([0, 0.5, 1.0])
@@ -82,17 +85,18 @@ def plot_ground_truth(results: list, path: Path) -> None:
         _site_panel(fig.add_subplot(slots[i]), result, wide=i < 2)
     fig.suptitle("Can free satellites see a furnace go down? Eight test sites, day by day", x=0.05, y=0.977, ha="left",
                  fontsize=16, fontweight="bold", color=INK)
-    fig.text(0.05, 0.948, "Estimated activity from 0 (cold) to 1 (firing). On days with no reading the line keeps its last value and only "
-             "the band widens.", fontsize=10, color=MUTED)
+    fig.text(0.05, 0.948, "Estimated activity from 0 (cold) to 1 (firing). Each reading moves the line by an amount that depends on how noisy "
+             "the sensor is. With no reading, only the band widens.", fontsize=10, color=MUTED)
     fig.legend(
         handles=[
             Line2D([], [], color=BLUE, linewidth=2, label="Activity estimate"),
-            Patch(color=BAND, label="Low to high range"),
+            Patch(color=BAND, label="90 percent range"),
             Line2D([], [], marker="o", linestyle="", color=ORANGE, markeredgecolor="white", markersize=7, label="Clear pass, hot pixels seen"),
             Line2D([], [], marker="o", linestyle="", markerfacecolor="white", markeredgecolor=MUTED, markersize=6.5, label="Clear pass, no hot pixels"),
             Line2D([], [], color=INK, linewidth=1, linestyle=(0, (3, 2)), label="Reported event"),
+            Line2D([], [], marker="v", linestyle="", color=INK, markeredgecolor="white", markersize=9, label="Official layoff notice"),
         ],
-        loc="upper left", bbox_to_anchor=(0.045, 0.943), ncol=5, frameon=False, fontsize=9, labelcolor=MUTED,
+        loc="upper left", bbox_to_anchor=(0.045, 0.943), ncol=6, frameon=False, fontsize=9, labelcolor=MUTED,
     )
     fig.text(0.05, 0.022, "\n".join(textwrap.wrap(SOURCES, 190)) + "\n" + CREDIT, fontsize=7.5, color=MUTED, va="bottom")
     fig.savefig(path, dpi=300)

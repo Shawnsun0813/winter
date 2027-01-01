@@ -1,0 +1,16 @@
+kind,unit_id,quarter,against,low,mid,high,always_on,reported,error,always_on_error,our_change,reported_change,agrees
+direction,SCC_ILO,2026Q1,year earlier,,,,,,,,0.0,0.22245431957606798,
+direction,SCC_ILO,2026Q2,year earlier,,,,,,,,0.0,0.08208132603903007,
+direction,SCC_ILO,2026Q2,quarter earlier,,,,,,,,0.0,-0.04653212461328149,
+direction,SCC_ILO,2026Q3,year earlier,,,,,,,,0.10403073367857574,0.17770335961974726,True
+direction,SCC_ILO,2026Q3,quarter earlier,,,,,,,,0.0,-0.04023845007451565,
+level,SCC_ILO,2026Q1,,39315.37468826381,95112.9363449692,95112.9363449692,95112.9363449692,91603,0.03831682745072973,0.03831682745072973,,,True
+state,FCX_ATLANTIC_HUELVA,2026Q1,,0.0,0.5,1.0,,running,,,,,
+state,FCX_ATLANTIC_HUELVA,2026Q2,,0.0,0.5,1.0,,running,,,,,
+state,FCX_ATLANTIC_HUELVA,2026Q3,,0.0,0.5,1.0,,running,,,,,
+state,FCX_GRESIK_PT_SMELTING,2026Q1,,0.0,0.5,1.0,,reduced rates,,,,,
+state,FCX_GRESIK_PT_SMELTING,2026Q2,,0.0,0.5,1.0,,at capacity by the end of the quarter,,,,,
+state,FCX_GRESIK_PT_SMELTING,2026Q3,,0.0,0.5,1.0,,running,,,,,
+state,FCX_MIAMI_AZ,2026Q1,,0.7482900951444867,1.0,1.0,,running,,,,,True
+state,FCX_MIAMI_AZ,2026Q2,,0.6996660999104026,0.947018221424258,0.9958977918923093,,running,,,,,True
+state,FCX_MIAMI_AZ,2026Q3,,0.7508237662131912,1.0,1.0,,running,,,,,True

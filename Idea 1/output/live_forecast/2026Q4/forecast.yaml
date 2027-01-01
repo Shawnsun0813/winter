@@ -1,0 +1,329 @@
+# Do not edit. Activity and shares are decimals, production is metric tonnes (steel: hot metal, copper: anode).
+# Issuer tonnes are at the equity share and cover only the plants listed, not the whole company.
+quarter: 2026Q4
+kind: live forecast, frozen before the companies reported this quarter
+event_time_utc: '2026-12-31T23:59:59+00:00'
+knowledge_time_utc: '2026-12-31T23:59:59+00:00'
+generated_at_utc: '2027-01-01T13:45:44.134930+00:00'
+source_attribution: Contains modified Copernicus Sentinel-2 data via Element84 Earth
+  Search; NASA FIRMS; EPA AQS or EEA; NOAA ASOS or Open-Meteo
+scoring_rules:
+- Compare the issuer and smelter tonnes with the first figure that the company publishes
+  for this quarter.
+- A figure inside low to high is a hit. Also give the miss of mid, next to the miss
+  of always_on.
+- 'Direction: sign of change_from_last_quarter and change_from_last_year against the
+  reported change. Plants marked blind are not scored.'
+- No parameter may be changed between this record and its score.
+issuers:
+  CLF:
+    product: hot_metal
+    units:
+    - CLF_BURNS_HARBOR_BFC
+    - CLF_BURNS_HARBOR_BFD
+    - CLF_CLEVELAND_C5
+    - CLF_CLEVELAND_C6
+    - CLF_DEARBORN_BF
+    - CLF_INDIANA_HARBOR_BF7
+    - CLF_MIDDLETOWN_BF3
+    equity_production_tonnes:
+      low: 1602438.9109697659
+      mid: 3342756.5895045483
+      high: 3892080.1261699623
+    observed_day_share: 0.11319181894559967
+    pit_safe: true
+    always_on_tonnes: 4171170.431211499
+  FCX:
+    product: copper_anode
+    units:
+    - FCX_MIAMI_AZ
+    - FCX_ATLANTIC_HUELVA
+    - FCX_GRESIK_PT_SMELTING
+    equity_production_tonnes:
+      low: 38721.17915276523
+      mid: 107532.62708469563
+      high: 163600.23049451262
+    observed_day_share: 0.24125210375512607
+    pit_safe: true
+    always_on_tonnes: 163758.93201916496
+  SCCO:
+    product: copper_anode
+    units:
+    - SCC_ILO
+    equity_production_tonnes:
+      low: 27427.103643925788
+      mid: 97226.55715263519
+      high: 97226.55715263519
+    observed_day_share: 0.010869565217391304
+    pit_safe: true
+    always_on_tonnes: 97226.55715263519
+units:
+  CLF_BURNS_HARBOR_BFC:
+    issuer_ticker: CLF
+    product: hot_metal
+    blind: false
+    activity:
+      low: 0.4140741512112637
+      mid: 0.8947171503137895
+      high: 0.9926336018526779
+    tonnes_at_100_percent:
+      low: 258658.88662658978
+      mid: 558901.204697041
+      high: 620066.4821319836
+    always_on_tonnes: 624668.0355920603
+    equity_share_last_day: 1.0
+    change_from_last_quarter: -0.10528284968621049
+    change_from_last_year: -0.10528284968621049
+    days_judged_stopped: 15
+    lowest_day:
+      day: 2026-10-26
+      mid: 0.4780036162251195
+    days_with_reading: 11
+    last_reading: 2026-12-25
+    readings:
+      S2_SWIR: 11
+  CLF_BURNS_HARBOR_BFD:
+    issuer_ticker: CLF
+    product: hot_metal
+    blind: false
+    activity:
+      low: 0.43192907202938047
+      mid: 0.8670943520715748
+      high: 0.9750344115746163
+    tonnes_at_100_percent:
+      low: 269812.2849396946
+      mid: 541646.125581521
+      high: 609072.8305129759
+    always_on_tonnes: 624668.0355920603
+    equity_share_last_day: 1.0
+    change_from_last_quarter: -0.13290564792842519
+    change_from_last_year: -0.13290564792842519
+    days_judged_stopped: 15
+    lowest_day:
+      day: 2026-10-26
+      mid: 0.43328330500167084
+    days_with_reading: 10
+    last_reading: 2026-12-25
+    readings:
+      S2_SWIR: 10
+  CLF_CLEVELAND_C5:
+    issuer_ticker: CLF
+    product: hot_metal
+    blind: false
+    activity:
+      low: 0.48048849439245067
+      mid: 0.9971700666528301
+      high: 1.0
+    tonnes_at_100_percent:
+      low: 174278.2087258367
+      mid: 361684.02581838996
+      high: 362710.47227926075
+    always_on_tonnes: 362710.47227926075
+    equity_share_last_day: 1.0
+    change_from_last_quarter: -0.0010503202392824207
+    change_from_last_year: 0.0007292928686050137
+    days_judged_stopped: 0
+    lowest_day:
+      day: 2026-10-20
+      mid: 0.8737499680816412
+    days_with_reading: 12
+    last_reading: 2026-12-21
+    readings:
+      S2_SWIR: 12
+  CLF_CLEVELAND_C6:
+    issuer_ticker: CLF
+    product: hot_metal
+    blind: false
+    activity:
+      low: 0.47894891325083205
+      mid: 0.9972054936930496
+      high: 1.0
+    tonnes_at_100_percent:
+      low: 165275.07467798734
+      mid: 344114.38856967003
+      high: 345078.71321013005
+    always_on_tonnes: 345078.71321013005
+    equity_share_last_day: 1.0
+    change_from_last_quarter: -0.0027945063069504394
+    change_from_last_year: -0.0027945063069504394
+    days_judged_stopped: 0
+    lowest_day:
+      day: 2026-10-20
+      mid: 0.8737499680816412
+    days_with_reading: 12
+    last_reading: 2026-12-21
+    readings:
+      S2_SWIR: 12
+  CLF_DEARBORN_BF:
+    issuer_ticker: CLF
+    product: hot_metal
+    blind: false
+    activity:
+      low: 0.0
+      mid: 0.0
+      high: 0.5888657919130751
+    tonnes_at_100_percent:
+      low: 0.0
+      mid: 0.0
+      high: 370812.13453800755
+    always_on_tonnes: 629705.6810403833
+    equity_share_last_day: 1.0
+    change_from_last_quarter: 0.0
+    change_from_last_year: -5.9615335711162555e-05
+    days_judged_stopped: 92
+    lowest_day:
+      day: 2026-10-01
+      mid: 0.0
+    days_with_reading: 7
+    last_reading: 2026-12-09
+    readings:
+      S2_SWIR: 7
+  CLF_INDIANA_HARBOR_BF7:
+    issuer_ticker: CLF
+    product: hot_metal
+    blind: false
+    activity:
+      low: 0.45314728703223967
+      mid: 0.9794157556654851
+      high: 1.0
+    tonnes_at_100_percent:
+      low: 479387.0272669607
+      mid: 1036129.3579442668
+      high: 1057905.544147844
+    always_on_tonnes: 1057905.544147844
+    equity_share_last_day: 1.0
+    change_from_last_quarter: -0.02058424433451489
+    change_from_last_year: -0.01625173986828654
+    days_judged_stopped: 0
+    lowest_day:
+      day: 2026-10-26
+      mid: 0.8737499680816412
+    days_with_reading: 9
+    last_reading: 2026-12-12
+    readings:
+      S2_SWIR: 9
+  CLF_MIDDLETOWN_BF3:
+    issuer_ticker: CLF
+    product: hot_metal
+    blind: false
+    activity:
+      low: 0.4844433552351646
+      mid: 0.9503214743494344
+      high: 1.0
+    tonnes_at_100_percent:
+      low: 255027.42873269663
+      mid: 500281.4868936598
+      high: 526433.9493497604
+    always_on_tonnes: 526433.9493497604
+    equity_share_last_day: 1.0
+    change_from_last_quarter: -0.04179821399822237
+    change_from_last_year: -0.044776985120843715
+    days_judged_stopped: 0
+    lowest_day:
+      day: 2026-12-02
+      mid: 0.6828309730873481
+    days_with_reading: 15
+    last_reading: 2026-12-26
+    readings:
+      S2_SWIR: 15
+  FCX_MIAMI_AZ:
+    issuer_ticker: FCX
+    product: copper_anode
+    blind: false
+    activity:
+      low: 0.692465270541887
+      mid: 0.958765035384111
+      high: 0.9971618815178581
+    tonnes_at_100_percent:
+      low: 38721.17915276523
+      mid: 53612.09331330618
+      high: 55759.1629517337
+    always_on_tonnes: 55917.864476386036
+    equity_share_last_day: 1.0
+    change_from_last_quarter: -0.04123496461588905
+    change_from_last_year: -0.03834642297047952
+    days_judged_stopped: 0
+    lowest_day:
+      day: 2026-11-05
+      mid: 0.522146595303307
+    days_with_reading: 65
+    last_reading: 2026-12-31
+    readings:
+      VIIRS_NIGHT: 61
+      S2_SWIR: 15
+      VIIRS_SILENCE: 1
+  FCX_ATLANTIC_HUELVA:
+    issuer_ticker: FCX
+    product: copper_anode
+    blind: true
+    activity:
+      low: 0.0
+      mid: 0.5
+      high: 1.0
+    tonnes_at_100_percent:
+      low: 0.0
+      mid: 37782.340862423
+      high: 75564.681724846
+    always_on_tonnes: 75564.681724846
+    equity_share_last_day: 1.0
+    change_from_last_quarter: 0.0
+    change_from_last_year: 0.0
+    days_judged_stopped: 0
+    lowest_day:
+      day: 2026-10-01
+      mid: 0.5
+    days_with_reading: 0
+    last_reading: null
+    readings: {}
+  FCX_GRESIK_PT_SMELTING:
+    issuer_ticker: FCX
+    product: copper_anode
+    blind: true
+    activity:
+      low: 0.0
+      mid: 0.5
+      high: 1.0
+    tonnes_at_100_percent:
+      low: 0.0
+      mid: 50149.760438056124
+      high: 100299.52087611225
+    always_on_tonnes: 100299.52087611225
+    equity_share_last_day: 0.3218
+    change_from_last_quarter: 0.0
+    change_from_last_year: 0.0
+    days_judged_stopped: 0
+    lowest_day:
+      day: 2026-10-01
+      mid: 0.5
+    days_with_reading: 0
+    last_reading: null
+    readings: {}
+  SCC_ILO:
+    issuer_ticker: SCCO
+    product: copper_anode
+    blind: false
+    activity:
+      low: 0.28209477376503417
+      mid: 1.0
+      high: 1.0
+    tonnes_at_100_percent:
+      low: 27427.103643925784
+      mid: 97226.55715263519
+      high: 97226.55715263519
+    always_on_tonnes: 97226.55715263519
+    equity_share_last_day: 1.0
+    change_from_last_quarter: 0.0
+    change_from_last_year: 0.0
+    days_judged_stopped: 0
+    lowest_day:
+      day: 2026-10-01
+      mid: 1.0
+    days_with_reading: 1
+    last_reading: 2026-10-10
+    readings:
+      S2_SWIR: 1
+inputs_sha256:
+  config/engine_params.yaml: ed22e7023bacf4b3b09328f109ed0f089703bb8cf21799b5487666a75a4539d7
+  config/a1_global_atlas.yaml: 1c3b69984957f2bcec62f883408f149c07b93d8ca79a48b494f2f674e222302c
+  config/a1_statutory_events.yaml: a07c2a02be504d0001fca37a86a9daafac7f612fb754a74d85651fc94c90fc77
+  src/pyrosmelt/engine.py: faa8db068723bf8e41160e54566b2b9687e8cc80bc279d1ac2a7b98fd1abb6b3

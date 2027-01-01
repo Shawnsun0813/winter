@@ -1,0 +1,39 @@
+# Smelter output as reported by the companies. First block: thousand tonnes of copper anode a year, at 100 percent ownership.
+# Read ONLY by `orbital_cli check-reports`, the out-of-sample check. Never by the engine or the calibration
+# (tests/test_detection.py enforces this). Never tune a parameter on these numbers.
+source_fcx: https://www.sec.gov/Archives/edgar/data/831259/000083125926000012/fcx-20251231.htm
+source_scco: https://www.sec.gov/Archives/edgar/data/1001838/000110465926021492/scco-20251231x10k.htm
+anode_kt:
+  FCX_MIAMI_AZ: {2023: 222.0, 2024: 214.0, 2025: 209.3}
+  FCX_ATLANTIC_HUELVA: {2023: 261.9, 2024: 247.6, 2025: 249.3}
+  FCX_GRESIK_PT_SMELTING: {2023: 251.3, 2024: 398.2, 2025: 230.3}
+  SCC_ILO: {2023: 362.9, 2024: 359.4, 2025: 305.2}
+
+# ---- quarters. Collected on 2027-01-01, after the parameters and the 2026Q4 forecast were frozen (2027-01-01 13:45:44 UTC).
+quarterly:
+  quarters: [2026Q1, 2026Q2, 2026Q3]
+  flat_below: 0.01      # if our average activity moves by less than this, we made no call on direction
+  # Southern Copper reports one smelter total a quarter: Ilo (Peru) plus La Caridad (Mexico, not in our atlas). Tonnes, line "Smelted".
+  # 2025Q1 and 2026Q1 are the half-year total minus the second quarter. SEC refuses scripts that leave no contact address, so the
+  # figures were read through a search index of the releases, not in the originals. Check by sums: the quarters add up to the
+  # published 412,999 t for nine months of 2025, and the changes come out at the published 8.2, 15.0, 17.8 and 15.8 percent.
+  company_smelted_t:
+    SCCO: {2025Q1: 136437, 2025Q2: 146964, 2025Q3: 129598, 2026Q1: 166788, 2026Q2: 159027, 2026Q3: 152628}
+  company_plant: {SCCO: SCC_ILO}
+  # The only quarterly figure for Ilo alone: ministry data (MINEM) quoted by a regional newspaper, fine copper smelted January to March.
+  smelter_t:
+    SCC_ILO: {2026Q1: 91603}
+  # Freeport gives no quarterly tonnes for any smelter in its 10-Qs or earnings releases of 2026, only words about stops.
+  # running = the filing describes the plant and mentions no stop or cut in that quarter. That is weaker than a figure.
+  states:
+    FCX_MIAMI_AZ: {2026Q1: running, 2026Q2: running, 2026Q3: running}
+    FCX_ATLANTIC_HUELVA: {2026Q1: running, 2026Q2: running, 2026Q3: running}
+    FCX_GRESIK_PT_SMELTING: {2026Q1: "reduced rates", 2026Q2: "at capacity by the end of the quarter", 2026Q3: running}
+  sources:
+  - https://www.sec.gov/Archives/edgar/data/1001838/000110465926117588/scco-ex99d1.htm         # 2026Q3, 152,628 t
+  - https://www.sec.gov/Archives/edgar/data/1001838/000110465926085515/scco-20260721xex99d1.htm # 2026Q2, first halves of 2026 and 2025
+  - https://www.sec.gov/Archives/edgar/data/1001838/000110465925103333/scco-20251028xex99d1.htm # 2025Q3, nine months of 2025
+  - https://prensaregional.pe/la-produccion-metalica-de-southern-peru-en-moquegua-ilo-y-tacna-al-primer-trimestre-2026/
+  - https://s22.q4cdn.com/529358580/files/doc_financials/10-Q/FCX-Q126-10-Q.pdf
+  - https://s22.q4cdn.com/529358580/files/doc_financials/10-Q/FCX-Q226-10-Q.pdf
+  - https://s22.q4cdn.com/529358580/files/doc_financials/10-Q/FCX-Q326-10-Q.pdf

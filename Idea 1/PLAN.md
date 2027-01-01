@@ -1,4 +1,4 @@
-# PLAN.md — Technical Architecture & Data Contracts (`orbital_lab` v2.0)
+# PLAN.md — Technical Architecture & Data Contracts (`orbital_lab` v2.5)
 
 ## 1. Repository Layout
 
@@ -13,110 +13,92 @@ orbital_lab/
 ├── .cursor/rules/sdd-lock.mdc
 ├── pyproject.toml
 ├── config/
-│   ├── engine_params.yaml
-│   ├── a1_global_atlas.yaml           # 40-50 GEM steel BF + USGS OFR 03-075 Cu smelters (non-China)
-│   ├── a1_ground_truth_events.yaml    # Avilés BF-B, Burns Harbor BF-C, Cleveland C-6, Dearborn, Miami, Huelva, Gresik
-│   └── a2_aprons.yaml                 # KMWH, KRNT, KPAE, KBFI, TSLA Austin, PORT_ZEEBRUGGE
+│   ├── engine_params.yaml             # Kalman (Q, R_swir, R_viirs, R_so2), 4-gate optical params, A2 params
+│   ├── a1_global_atlas.yaml           # 40-50 non-China GEM + USGS plants WITH nameplate_capacity_tpy & issuer_ticker
+│   ├── a1_ground_truth_events.yaml    # 8 benchmark plants (Gijon 43.52463,-5.73583) + equity schedules + K_p
+│   ├── a1_statutory_events.yaml       # State 24h Excess Emission Reports + WARN Act single-day anchors
+│   ├── a1_savant_reference.yaml       # Earth-i SAVANT free monthly macro dispersion index benchmarks
+│   ├── a1_detection_baseline.yaml     # Known-running days 2021-2022 behind the detection rates
+│   ├── a1_reported_production.yaml    # 10-K and 10-Q smelter output 2023-2026, read only by the out-of-sample check
+│   └── a2_aprons.yaml                 # KMWH, KRNT, KPAE, KBFI, TSLA Austin, PORT_ZEEBRUGGE (ICO)
 ├── src/
 │   ├── orbital_core/
-│   │   ├── __init__.py
-│   │   ├── env.py                     # GDAL HTTP Range env setup (/vsicurl/)
-│   │   ├── models.py                  # Pydantic v2 base contracts
-│   │   ├── geometry.py                # 100% cov: UTM buffer, ENL, annular ring, spherical plume azimuth
-│   │   └── stac_window.py             # CRS-safe rasterio windowed COG reader (<250 KB/pass)
+│   │   ├── env.py, http_client.py, models.py, geometry.py, stac_window.py
 │   ├── pyrosmelt/                     # P0 — Sub-Project A1
-│   │   ├── __init__.py
 │   │   ├── adapters/
-│   │   │   ├── sentinel2_swir.py      # Element84 Earth Search v1 (sentinel-2-l2a B12/B11/B8A/SCL)
-│   │   │   ├── nasa_firms.py          # NASA FIRMS VIIRS 375m nighttime FRP (keyless graceful fallback)
-│   │   │   ├── epa_aqs_so2.py         # Historical zero-auth EPA AirData hourly_42401_{YEAR}.zip
-│   │   │   ├── airnow_live.py         # Live/recent EPA AirNow API (AIRNOW_API_KEY graceful fallback)
-│   │   │   ├── eea_so2.py             # EU EEA Up-To-Date hourly SO2 (Huelva, Avilés/Gijón)
-│   │   │   └── noaa_asos_wind.py      # Nearest-airport NOAA ASOS/ISD hourly wind (Open-Meteo fallback)
-│   │   ├── engine.py                  # 100% cov: TAI, wind-gated SO2 state-space, equity schedule
-│   │   └── plots.py                   # 300-DPI observability matrix & ground-truth benchmark curves
+│   │   │   ├── sentinel2_swir.py      # Element84 Earth Search (B12/B11/B8A/SCL, no double -0.1 offset)
+│   │   │   ├── nasa_firms.py          # NASA FIRMS VIIRS 375m (flags BLOCKED if NASA_FIRMS_MAP_KEY unset)
+│   │   │   ├── epa_aqs_so2.py         # Archival EPA AirData hourly_42401_{YEAR}.zip (<2MB Parquet cache)
+│   │   │   ├── airnow_live.py         # Live EPA AirNow API (flags BLOCKED if AIRNOW_API_KEY unset)
+│   │   │   ├── eea_so2.py             # EU EEA E1a/UTD hourly SO2 (UTC+1 -> UTC)
+│   │   │   ├── noaa_asos_wind.py      # NOAA ASOS/IEM hourly wind (Open-Meteo fallback)
+│   │   │   ├── statutory_events.py    # State 24h Excess Emission & WARN Act outage parser/ingestor
+│   │   │   └── savant_benchmark.py    # Earth-i SAVANT monthly macro index loader & correlation check
+│   │   ├── engine.py                  # 100% cov: 4-gate optical + 1D Kalman state-space + equity tonnage
+│   │   └── plots.py
 │   ├── aeroport_sar/                  # P1 — Sub-Project A2
-│   │   ├── __init__.py
 │   │   ├── adapters/
-│   │   │   ├── adsb_lol.py            # adsb.lol targeted traces (>= 2023-11-19, <= 25 MB cap)
-│   │   │   ├── sentinel1_rtc.py       # Microsoft Planetary Computer (sentinel-1-rtc linear gamma0)
-│   │   │   └── open_meteo_era5.py     # ERA5 hourly precip/snow/temp dry-tarmac gate
-│   │   ├── engine.py                  # 100% cov: ADS-B flow stats + separate SAR linear-power Z-score
-│   │   └── plots.py                   # Dual-panel orthogonal plots (NO blended score)
+│   │   │   ├── adsb_lol.py            # Daily (>= 2023-11-19) full-day geofenced trace streaming (NO 1-in-5 skip)
+│   │   │   ├── sentinel1_rtc.py       # Planetary Computer S1 RTC linear gamma0 (ENL >= 600)
+│   │   │   ├── open_meteo_era5.py     # ERA5 precip/snow/lying-snow/temp dry gate
+│   │   │   └── zeebrugge_ais.py       # Port of Antwerp-Bruges Ro-Ro berth calls / coastal VHF AIS draft delta
+│   │   ├── engine.py                  # 100% cov: Unblended ADS-B flow + separate SAR dB/Z-score
+│   │   ├── conservation.py            # 100% cov: Separate stock-flow residual r_t = ΔI_t - (P_hat_t - O_t)
+│   │   └── plots.py
 │   └── orbital_cli/
-│       ├── __init__.py
-│       └── main.py                    # `benchmark-a1`, `atlas-scan`, `run-a1`, `run-a2`
-├── tests/
-│   ├── test_geometry.py
-│   ├── test_pyrosmelt_engine.py
-│   ├── test_pyrosmelt_adapters_mock.py
-│   ├── test_aeroport_engine.py
-│   └── test_aeroport_adapters_mock.py
-├── data_cache/
-├── diagnostics/
-└── output/
+│       ├── main.py, a2.py, verify_gates.py  # `benchmark-a1`, `atlas-scan`, `run-a1`, `run-a2`, `verify-gates`
+└── tests/
 ```
 
 ## 2. `pyproject.toml` Specification (NO `source_pkgs`!)
-- Python `>=3.11`; `src/` layout exposing `orbital_core`, `pyrosmelt`, `aeroport_sar`, `orbital_cli`.
-- Runtime deps: `pydantic>=2.6`, `pyyaml>=6.0`, `numpy>=1.26`, `scipy>=1.12`, `pandas>=2.2`, `pyarrow>=15.0`, `shapely>=2.0`, `pyproj>=3.6`, `rasterio>=1.3.9`, `pystac-client>=0.7.5`, `planetary-computer>=1.0.0`, `httpx>=0.27`, `matplotlib>=3.8`.
-- Dev deps: `pytest>=8.0`, `pytest-asyncio>=0.23`, `pytest-cov>=5.0`.
-- **Mandatory `[tool.coverage.run]`**:
-  ```toml
-  [tool.pytest.ini_options]
-  pythonpath = ["src"]
-  asyncio_mode = "auto"
-
-  [tool.coverage.run]
-  branch = false
-  ```
-  (NEVER add `source_pkgs` — it drags CLI/plot files into `--cov-fail-under=100`.)
+- Python `>=3.11`; `src/` layout; `[tool.coverage.run]` sets `branch = false` only (NEVER `source_pkgs`).
 
 ## 3. Core Pydantic v2 Contracts (`src/orbital_core/models.py`)
-1. `LowMidHighRange(low: float, mid: float, high: float)`: Validates `math.isfinite` and `low <= mid <= high` (tol `1e-9`).
-2. `EquityPeriod(effective_from: date, effective_to: date | None, equity_share: float [0.0..1.0])` + `resolve_equity_share(schedule, on_date) -> float`.
-3. `ObservabilityTier = Literal["TIER_1_SWIR_CLEAR", "TIER_2_SO2_AUGMENTED", "TIER_3_DARK_ENCLOSED_BLINDSPOT"]`.
-4. `SensorObservationBase`: `site_id: str`, `event_time_utc: datetime`, `knowledge_time_utc: datetime`, `generated_at_utc: datetime`, `source_attribution: str`, `is_valid: bool`, `warnings: list[str]`.
-5. `DualSeriesA2Output`: Stores **`adsb_flow_series: list[AdsbDailyFlow]`** and **`sar_stock_series: list[SarPassZScore]`** as strictly separate fields (NO merged field permitted).
+1. `LowMidHighRange(low, mid, high)` (`low <= mid <= high`, finite).
+2. `EquityPeriod(effective_from, effective_to, equity_share)` + `resolve_equity_share`.
+3. `SensorObservationBase`: `site_id`, `event_time_utc`, `knowledge_time_utc`, `generated_at_utc`, `source_attribution`, `is_valid`, `warnings`.
+4. `DailyUtilization` (extended): adds `z_var: float`, `kalman_gain: float`, `statutory_anchor_flag: bool`.
+5. `QuarterlySignal` (extended): adds `nameplate_capacity_tpy: float`, `equity_production_tonnes: LowMidHighRange`, `issuer_ticker: str | None`.
+6. `DualSeriesA2Output`: keeps `adsb_flow_series` and `sar_stock_series` strictly separate (extra fields forbidden); `ConservationDiagnosticRow` lives in its own output table.
 
-## 4. `orbital_core` Geometry & Cloud Windowing (`100%` Coverage)
-- `determine_utm_crs(lon, lat) -> CRS`
-- `erode_geometry_meters(geom_wgs84: Polygon | MultiPolygon, erosion_m: float = 30.0) -> tuple[Polygon | MultiPolygon, float]`
-- `compute_sar_polygon_enl_and_se_db(net_area_m2, cell_area_m2=459.0, single_pixel_enl=4.4) -> tuple[float, float]`
-  - $\text{ENL}_{\text{poly}} = 4.4 \times (\text{net\_area\_m2} / 459.0)$, $\sigma_{\text{speckle, dB}} = 4.3429448 / \sqrt{\text{ENL}_{\text{poly}}}$ (gate: `ENL >= 600.0`, i.e., `net_area_m2 >= 62,600 m²`).
-- `build_annular_ring_meters(core_wgs84, inner_m=100.0, outer_m=400.0) -> Polygon`
-- `compute_forward_azimuth_deg(lon1, lat1, lon2, lat2) -> float` (compass bearing `[0, 360)` plant $\to$ monitor).
-- `is_monitor_downwind(plant_to_monitor_bearing_deg, met_wind_from_deg, half_cone_deg=30.0) -> bool`:
-  - `plume_to_deg = (met_wind_from_deg + 180.0) % 360.0`
-  - Returns `abs(((plume_to_deg - plant_to_monitor_bearing_deg + 180.0) % 360.0) - 180.0) <= half_cone_deg`.
-- `stac_window.py`: Sets `GDAL_DISABLE_READDIR_ON_OPEN=EMPTY_DIR`, `GDAL_HTTP_MERGE_CONSECUTIVE_RANGES=YES`, `CPL_VSIL_CURL_ALLOWED_EXTENSIONS=.tif,.tiff`; ALWAYS reprojects WGS84 geometry to `src.crs` before `rasterio.windows.from_bounds(..., boundless=True)`.
+## 4. Sub-Project A1 (`pyrosmelt`) Mathematical Upgrade (`100%` Coverage)
+- **4-Gate Optical Detector**: A 20 m pixel is hot iff `TAI >= 0.32`, `B12 >= 0.35`, `NHI_SWIR = (B12 - B11)/(B12 + B11) >= 0.30`, and `B12 - P90(ring B12) >= 0.10`. Mask clouds strictly on `[100m, 400m]` ring (`SCL in {4,5,6} >= 0.85`).
+- **1D Scalar Kalman State-Space Filter (`step_kalman`)**:
+  - Prediction step each day: $z_{t|t-1} = z_{t-1|t-1}$, $P_{t|t-1} = \min(P_{\max},\, P_{t-1|t-1} + Q)$.
+  - Measurement update (applied sequentially for each valid fresh observation on day $t$, NEVER static `if/else` box overwrite). Changed on 2026-12-31 with the owner's approval: the observation equation now carries a detection rate per process class.
+    $$y_{m,t} = b_m + H_m\, z_t + v_{m,t}, \qquad H_m = p^{\text{det}}_m - p^{\text{false}}_m, \quad b_m = p^{\text{false}}_m$$
+    $$K_t = \frac{H_m \tilde P_t}{H_m^2 \tilde P_t + R_{m,t}}, \quad z_{t|t} = \text{clip}_{[0,1]}\big(z_{t|t-1} + K_t (y_{m,t} - b_m - H_m z_{t|t-1})\big), \quad P_{t|t} = P_{t|t-1}\Big(1 - \frac{H_m^2 \tilde P_t}{H_m^2 \tilde P_t + \max(R_{m,t}, R_m)}\Big)$$
+  - **SO2, VIIRS, statutory notices**: $\tilde P_t = P_{t|t-1}$ and $R_{m,t} = R_m$, the textbook case.
+  - **Clear Sentinel-2 pass** (asymmetric): $y = 1$ if any pixel passes the 4-gate detector, else $0$. With $n$ days since the last reading,
+    $$\tilde P_t = \min\big(P_{t|t-1},\; z(1-z) + nQ\big), \qquad R_{\text{SWIR},t} = z\,p^{\text{det}}(1-p^{\text{det}}) + (1-z)\,p^{\text{false}}(1-p^{\text{false}}), \qquad z = z_{t|t-1}$$
+    An on/off plant cannot vary more than $z(1-z)$ around $z$, and chance decides part of every yes/no reading. So one cold pass over a running plant is weak evidence, repeated cold passes push the estimate to a stop, and one hot pass over a stopped plant is strong evidence. The form was chosen on synthetic plants, by distance to the exact two-state Bayes answer, before any company report was compared.
+  - **SO2**: same equation with the average reading on running and stopped days as $p^{\text{det}}$ and $p^{\text{false}}$, and fixed $R_{\text{SO2}}$. A monitor whose two averages differ by less than `so2.min_contrast` cannot see a stop, and its readings are logged but not used (Huelva). **VIIRS and statutory notices**: $H = 1$, $b = 0$.
+  - **Night fires that stay away** (weak evidence of a stop). Added on 2027-01-01 with the owner's approval. Let $s_t$ be the number of silent nights in a row. A fire of `viirs_min_frp_mw` or more sets it back to 0. A night counts as silent only if at least `min_satellites` satellites delivered data for the region, because no data is not the same as no fire; other nights are skipped.
+    $$s_t \le S_p:\ \text{no reading}, \qquad s_t > S_p:\ y = 0,\; H = 1,\; b = 0,\; R = (S_p + 1)\,R_{\text{VIIRS}}$$
+    1. One silent night, or any streak that clouds caused while the plant was known to run, changes nothing. $S_p$ is the longest silent streak on the known-running days of 2021-2022 (`night_fire_silence` in `config/engine_params.yaml`, Miami: 15). It is a value per plant, because cloud is local. NEVER fit it to 2023 or later, or to production figures.
+    2. Each daily reading looks back over the same $S_p + 1$ nights, so its noise is multiplied by that number, as for SO2. A full extra window of silence then weighs as much as one VIIRS reading.
+    3. It applies only to a plant that shows fires on at least 0.30 of its running days, has no neighbouring furnace in the same pixels, and has known-running days in 2021-2022 to measure $S_p$ on. Today that is Miami alone.
+    4. Silence is not a look at the plant: it does not reset $n$ in the Sentinel-2 formula above.
+  - Base noise stays ordered: $R_{\text{SWIR}} < R_{\text{VIIRS}} < R_{\text{SO2}}$ in `config/engine_params.yaml`. Because the variance shrinks with $\max(R_{m,t}, R_m)$, $\tilde P \le P$ and $H \le 1$, the posterior variance is never smaller than under the old formula: the range is not narrowed artificially.
+  - **Calibration lock for `detection`** (`config/a1_detection_baseline.yaml`, `orbital_cli calibrate-detection`):
+    1. $p^{\text{det}}$ comes only from the share of hot passes among clear passes in 2021-2022, on days when the unit was publicly known to run. One vote per unit, one value per process class, never per plant.
+    2. $p^{\text{false}}$ is the empty-ground alarm rate already measured in P0.5 (0.013, `DIAGNOSTICS.md` 2.3).
+    3. NEVER fit any of them to company production figures. They are frozen before the 2023-2025 reports are compared (`config/a1_reported_production.yaml`, `orbital_cli check-reports`).
+    4. Units below the optics gate (enclosed roofs such as Gresik) get no optical reading, so their range stays $[0, 1]$.
+  - Statutory outage anchor (`a1_statutory_events.yaml`, e.g., Excess Emission shutdown or WARN Act idle date): applies high-precision observation $y = 0.0$ with $R_{	ext{stat}} \ll R_{	ext{SWIR}}$ on the exact filing date.
+  - Uncertainty band: `low = clip(z - k * sqrt(P))`, `mid = z`, `high = clip(z + k * sqrt(P))` (`k = 1.645` for 90% interval).
+- **Quarterly Equity Production Tonnage**:
+  $$	ext{Prod}_{i,q} = \sum_{p \in i} \sum_{t \in q} e_{i,p}(t) \cdot rac{K_p}{365.25} \cdot z_{p,t}$$
+  computed across `[low, mid, high]` and rolled up by `(issuer_ticker, quarter)` for `CLF`, `FCX`, `SCCO`, then cross-checked against `a1_savant_reference.yaml` in `output/a1_savant_crosscheck.csv`.
 
-## 5. Sub-Project A1 (`pyrosmelt`) Technical Design (`P0`)
-- **Sentinel-2 L2A (`sentinel2_swir.py`)**: Reads ONLY `swir22 (B12)`, `swir16 (B11)`, `nir08 (B8A)`, `scl`. Checks `earthsearch:boa_offset_applied` and `s2:processing_baseline >= 4.0` to apply `-0.1` offset exactly once. Evaluates `SCL in {4, 5, 6} >= 0.85` strictly on `[100m, 400m]` annular ring (never over glowing `hot_core`).
-- **Historical vs. Live $\text{SO}_2$ Separation**:
-  - `epa_aqs_so2.py`: Streams `https://aqs.epa.gov/aqsweb/airdata/hourly_42401_{YEAR}.zip`, immediately filters to target `State Code` + `County Code` FIPS (`04-007`, `04-021`, `18-127`, `39-035`, `26-163`), caches `<2 MB` Parquet under `data_cache/`. Explicit metadata flag: `is_archival_lagged=True`.
-  - `eea_so2.py`: Queries EEA Up-To-Date hourly $\text{SO}_2$ endpoint/Parquet for Spain (`Huelva`, `Avilés/Gijón`). Logs HTTP quirks in `DIAGNOSTICS.md` without halting optical reads.
-  - `airnow_live.py`: Queries `EPA AirNow API` using `os.getenv("AIRNOW_API_KEY")`. If unset, logs warning and returns `is_valid=False` cleanly.
-  - `noaa_asos_wind.py`: Pulls nearest-airport hourly `wind_speed_10m` and `wind_direction_10m` (primary NOAA ASOS/ISD, fallback cached Open-Meteo ERA5 hourly wind).
-- **Deterministic Thermal + Wind-Gated $\text{SO}_2$ Engine (`pyrosmelt/engine.py`, 100% cov)**:
-  - $\text{TAI}_t = \max_{i \in \text{core}} \frac{\rho_{\text{B12}} - \rho_{\text{B8A}}}{\rho_{\text{B12}} + \rho_{\text{B8A}}}$; optical firing score $s_{\text{opt},t} \in [0, 1]$ (`0.0` at $\text{TAI} \le 0.08$, `1.0` at $\text{TAI} \ge 0.32$ and $\text{B12}_{\text{peak}} \ge 0.35$, linear ramp between).
-  - Midnight-safe PIT lookup: On UTC day `d`, evaluate latest `obs` with `knowledge_time_utc <= 23:59:59Z(d)`; treat `staleness_days <= 1` as fresh so Americas afternoon passes (`18:00 UTC + 6h`) are never orphaned.
-  - Priority order (conditional state-space observation operators, NO arbitrary static blend):
-    1. Fresh `Sentinel-2 SWIR` (`staleness <= 1d`): anchors `mid = s_opt`, `[mid - 0.05, mid + 0.05]`.
-    2. Fresh nighttime `VIIRS` (`staleness <= 1d`, `FRP >= 1.5 MW`): `mid = max(prev_mid, 0.85)`, `[max(prev_low, 0.70), 1.0]`.
-    3. Cloud-gap / enclosed-roof downwind convective $\text{SO}_2$ (`09:00–17:00` local solar time, `wind_speed >= 1.5 m/s`, `±30°` downwind cone, `>= 4` valid hours in trailing 7d, subtracting upwind `>90°` background median): Kalman update `mid = 0.75 * prev_mid + 0.25 * s_so2`, `[max(0, mid - 0.15), min(1, mid + 0.15)]`.
-    4. Unobserved gap: drift `mid = 0.98 * prev_mid + 0.02 * 0.80`, widen `[prev_low - 0.06, prev_high + 0.04]`.
-  - Daily equity-weighted quarterly aggregation using `resolve_equity_share(schedule, d)` (`FCX_GRESIK_PT_SMELTING`: `0.1926` through `2024-06-29`, `0.3218` from `2024-06-30`).
-- **Config YAML Anchor Values (`config/a1_ground_truth_events.yaml`)**:
-  - `MT_ASTURIAS_BF_B` (`43.5554, -5.9045`, `2025-06-01..2026-05-01`), `CLF_BURNS_HARBOR_BFC` (`41.6300, -87.1450`, `2026-12-01..2026-12-30`), `CLF_CLEVELAND_C6`, `CLF_DEARBORN_BF`, `FCX_MIAMI_AZ`, `ASARCO_HAYDEN_AZ`, `FCX_ATLANTIC_HUELVA`, `FCX_GRESIK_PT_SMELTING`.
-
-## 6. Sub-Project A2 (`aeroport_sar`) Technical Design (`P1`)
-- **`adsb_lol.py` (Primary Clean Flow Series)**:
-  - Hard-enforce `date >= 2023-11-19` (`adsblol/globe_history` archive inception; earlier dates return `available=False` with warning).
-  - Query targeted airport hubs (`KRNT`, `KPAE`, `KBFI`, `KMWH`) and Boeing ferry/test callsigns (`BOE*`) with a strict `<= 25 MB` HTTP payload cap (never download full-globe multi-GB tarballs).
-  - Classify & count daily/rolling-14d test flights vs airline delivery ferry departures (`LowMidHighRange` uncertainty bands for partial receiver coverage if applicable).
-- **`sentinel1_rtc.py` + `open_meteo_era5.py` (Separate Static Stock Series)**:
-  - Runs `2017-01-01` onward (except `TSLA_GIGA_TEXAS_LOT`: `2022-07-01`).
-  - Erode aprons inward `25–30 m`; enforce `ENL >= 600`; reject passes failing 6h dry-surface ERA5 gate (`precip <= 0.5 mm`, `snow == 0`, `temp >= 1.0 °C`).
-  - Average strictly in **linear power $\gamma^0_{\text{VV}}$** before converting to dB; compute expanding PIT Z-score within identical `(site_id, orbit_state, relative_orbit)`.
-- **Dual-Series Output (`plots.py`)**: Two vertically stacked panels — Panel 1: clean `ADS-B` test/delivery flights (`>= 2023-11-19`); Panel 2: `Sentinel-1 SAR` apron storage Z-score (`>= 2017-01-01`). **Zero fused/mixed index.**
+## 5. Sub-Project A2 (`aeroport_sar`) Technical Upgrade (`100%` Coverage)
+- **Full-Daily Geofenced ADS-B (`adsb_lol.py`)**:
+  - Iterate **every calendar day** (`>= 2023-11-19`) rather than 1-in-5 day sparse sampling.
+  - Stream/filter daily archive traces strictly inside the Washington Boeing geofence (`46.8..48.2°N, -122.8..-119.0°W`) and Boeing/airline-delivery aircraft list, caching compact daily Parquet (`<200 KB/day`) under `data_cache/adsb_daily/`.
+  - Must capture full daily ground-to-air departures from `KBFI`, `KPAE`, `KRNT`, `KMWH` (empirical gate: 2025 captured WA deliveries `>= 40`, not 3).
+- **Zeebrugge Port-Call / AIS Outflow (`zeebrugge_ais.py`)**:
+  - Ingest public Ro-Ro vessel calls / coastal AIS draft deltas at `PORT_ZEEBRUGGE_ICO_RORO` into `output/a2_zeebrugge_ais_series.parquet` (explicit `[!] BLOCKED` if live endpoint requires paid key, never silently dropped).
+- **Separate Conservation Residual (`aeroport_sar/conservation.py`)**:
+  - Compute rolling 14-day / 30-day stock change $\Delta I_t^{	ext{SAR}}$ (from linear-power dB calibrated to aircraft-equivalent scale) against cumulative ADS-B outflow $O_t^{	ext{ADS-B}}$ and trailing baseline build rate $\hat{P}_t$:
+    $$r_t = \Delta I_t^{	ext{SAR}} - (\hat{P}_t - O_t^{	ext{ADS-B}})$$
+  - Flag `RAMP_BOTTLENECK` vs `DELIVERY_HOLD_PILEUP` regimes in `output/a2_conservation_diagnostics.parquet` while keeping primary `a2_adsb_flow_series.parquet` and `a2_sar_stock_series.parquet` 100% orthogonal.

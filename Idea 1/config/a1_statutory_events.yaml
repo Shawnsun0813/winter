@@ -1,0 +1,74 @@
+# Official shutdown notices: WARN Act filings (mass layoffs) and state or county excess-emission / breakdown reports.
+# An event moves the estimate only when anchor is true: the notice must name the furnace AND a date on which it stops.
+# effective_date = the day the filter reads y = 0.0 with R_statutory (one day only).
+# knowledge_date = the day the public could first know. A WARN notice comes about 60 days before the layoffs, so pinning
+# the estimate to zero on the filing day would switch off a furnace that is still running.
+sources:
+  - source_id: MI_LEO_WARN
+    type: WARN_ACT
+    state: MI
+    reader: michigan_json
+    url: "https://www.michigan.gov/leo/sxa/search/results/?s=%7B8E97AB1D-D2D4-47F8-8CC4-3F1039C8854F%7D&itemid=%7BBE81F7C2-36A8-4FDE-853C-B05B6E090055%7D&sig=&v=%7B1FFFCC21-5151-4A2B-ABFC-F7FE4E5C9783%7D&p=1000&e=0"
+    attribution: "Michigan Department of Labor and Economic Opportunity, WARN notices"
+  - source_id: IN_DWD_WARN
+    type: WARN_ACT
+    state: IN
+    reader: indiana_table
+    url: "https://www.in.gov/dwd/warn-notices/current-warn-notices/"
+    attribution: "Indiana Department of Workforce Development, WARN notices"
+  - source_id: PA_ACHD_BREAKDOWN_22951
+    type: EXCESS_EMISSION
+    state: PA
+    reader: achd_breakdown_pdf
+    plant_id: USS_EDGAR_THOMSON
+    url: "https://f3af3372-cc3c-49dc-8a58-c1398d3ea598.usrfiles.com/ugd/f3af33_08104d6631d648248b6b3d43bff8f615.pdf"
+    attribution: "Allegheny County Health Department breakdown report 22951, released to the Group Against Smog and Pollution"
+  - source_id: AZ_ADEQ_EXCESS_EMISSIONS
+    type: EXCESS_EMISSION
+    state: AZ
+    reader: reachability        # Miami and Hayden. The site answers scripts with HTTP 403, so it is only probed and reported as BLOCKED
+    url: "https://azdeq.gov/"
+    attribution: "Arizona Department of Environmental Quality"
+# Which live notices belong to a plant in the atlas. Both patterns must match (upper and lower case ignored).
+plant_matches:
+  - {plant_id: CLF_BURNS_HARBOR, company: "cleveland.?cliffs|arcelormittal", place: "burns harbor"}
+  - {plant_id: CLF_INDIANA_HARBOR, company: "cleveland.?cliffs|arcelormittal", place: "east chicago"}
+  - {plant_id: CLF_DEARBORN, company: "cleveland.?cliffs|ak steel", place: "dearborn"}
+  - {plant_id: USS_GARY, company: "u\\.? ?s\\.? steel|united states steel", place: "gary"}
+events:
+  - event_id: DEARBORN_WARN_2025
+    type: WARN_ACT
+    plant_id: CLF_DEARBORN
+    unit_ids: [CLF_DEARBORN_BF]
+    knowledge_date: 2025-03-25
+    effective_date: 2025-07-15
+    anchor: true
+    reading: 0.0
+    label: "WARN notice: blast furnace, steel shop and casters idled, about 600 layoffs"
+    source: "https://www.wxyz.com/news/600-dearborn-steelworkers-to-be-laid-off-as-cleveland-cliffs-cites-weak-us-auto-production"
+    note: >-
+      Company statement and WARN dates come from press reports. The state's own online list starts on 2024-11-19 and does not
+      contain this notice, so the filing itself has not been seen. On 2025-07-28 trade press still wrote that the company "has
+      commenced plans" to idle, and Sentinel-2 saw heat until 2025-07-24, so the furnace probably went cold about a week later.
+  - event_id: EDGAR_THOMSON_BREAKDOWN_2025
+    type: EXCESS_EMISSION
+    plant_id: USS_EDGAR_THOMSON
+    unit_ids: []
+    knowledge_date: 2025-02-25
+    effective_date: 2025-02-23
+    anchor: false
+    reading: null
+    label: "Breakdown report: blast in steelmaking vessel F tore off wall sheeting, charging slowed"
+    source: "https://www.gasp-pgh.org/what-should-happen-after-an-incident-at-mon-valley-works-gasp-records-request-provides-new-details"
+    note: "Real filing, but it reports a slowed steel shop and not a stopped blast furnace, so it must not pin anything to zero."
+  - event_id: BURNS_HARBOR_C_LEAK_2026
+    type: EXCESS_EMISSION
+    plant_id: CLF_BURNS_HARBOR
+    unit_ids: [CLF_BURNS_HARBOR_BFC]
+    knowledge_date: 2026-12-18
+    effective_date: 2026-12-18
+    anchor: false
+    reading: null
+    label: "Molten iron leak, furnace C offline"
+    source: "https://www.steelorbis.com/steel-news/latest-news/cleveland-cliffs-blast-furnace-c-at-burns-harbor-remains-offline-after-molten-iron-leak-1499572.htm"
+    note: "Known from the press only. No state malfunction report was found online by 2026-12-31. Set anchor to true once one is."

@@ -1,0 +1,107 @@
+# Baseline for the detection rates in engine_params.yaml (`detection`). Written before any rate was computed.
+#
+# Rules (PLAN.md section 4):
+#   1. Only 2021-2022, and only days when the unit was publicly known to run. Dated stoppages are cut out, with a margin.
+#      A plant with no dated stoppage record for these years is not used, because "running" could not be shown.
+#   2. No production figure of any company is used, here or in the code that reads this file.
+#   3. A rate belongs to a process class, never to one plant. Each unit has one vote, so sunny sites do not dominate.
+#   4. A unit counts only if it passes the optics gate (state_space.min_reference_hit_rate). Enclosed plants stay blind.
+#   5. The rates were frozen in engine_params.yaml before the 2023-2025 company reports were compared.
+# `orbital_cli calibrate-detection` recomputes them and writes the passes and SO2 days it used to diagnostics/.
+min_clear_passes: 10
+units:
+- unit_id: CLF_BURNS_HARBOR_BFC
+  process: steel_blast_furnace
+  calibrates: true
+  running: [{start: 2021-01-01, end: 2021-09-30}, {start: 2022-01-01, end: 2022-12-31}]
+  cut_out: "2021Q4: outages on both furnaces, exact days not published"
+  source: https://www.steelmarketupdate.com/2021/10/22/cliffs-ends-reline-at-indiana-harbor-no-7-pulls-other-outages-into-q4
+- unit_id: CLF_BURNS_HARBOR_BFD
+  process: steel_blast_furnace
+  calibrates: true
+  running: [{start: 2021-01-01, end: 2021-09-30}, {start: 2022-01-01, end: 2022-12-31}]
+  cut_out: "2021Q4: outages on both furnaces, exact days not published"
+  source: https://www.steelmarketupdate.com/2021/10/22/cliffs-ends-reline-at-indiana-harbor-no-7-pulls-other-outages-into-q4
+- unit_id: CLF_CLEVELAND_C5
+  process: steel_blast_furnace
+  calibrates: true
+  running: [{start: 2021-01-01, end: 2022-02-28}]
+  cut_out: "From March 2022: reline of 80 to 90 days, and a second report in November 2022 of a stop of over 100 days"
+  source: https://steelmarketupdate.com/2022/02/09/in-process-cleveland-works-outage
+- unit_id: CLF_CLEVELAND_C6
+  process: steel_blast_furnace
+  calibrates: true
+  running: [{start: 2021-01-01, end: 2022-10-31}]
+  cut_out: "From November 2022: a Cleveland furnace, not named, was reported to go down for over 100 days"
+  source: https://www.argusmedia.com/en/news/2301333-cliffs-cleveland-furnace-down-for-over-100-days
+- unit_id: CLF_DEARBORN_BF
+  process: steel_blast_furnace
+  calibrates: true
+  running: [{start: 2021-01-01, end: 2021-09-30}, {start: 2022-01-01, end: 2022-12-31}]
+  cut_out: "2021Q4: outage on the hot end, exact days not published"
+  source: https://www.steelmarketupdate.com/2021/10/22/cliffs-ends-reline-at-indiana-harbor-no-7-pulls-other-outages-into-q4
+- unit_id: CLF_INDIANA_HARBOR_BF7
+  process: steel_blast_furnace
+  calibrates: true
+  running: [{start: 2021-01-01, end: 2021-08-31}, {start: 2021-11-01, end: 2022-12-31}]
+  cut_out: "2021-09-01 to October 2021: 45-day partial reline"
+  source: https://www.steelmarketupdate.com/2021/10/22/cliffs-ends-reline-at-indiana-harbor-no-7-pulls-other-outages-into-q4
+- unit_id: CLF_MIDDLETOWN_BF3
+  process: steel_blast_furnace
+  calibrates: true
+  running: [{start: 2021-01-01, end: 2021-02-28}, {start: 2021-04-01, end: 2022-12-31}]
+  cut_out: "March 2021: maintenance stop, reported complete on 2021-03-30"
+  source: https://www.spglobal.com/platts/en/market-insights/latest-news/metals/033021-cleveland-cliffs-completes-scheduled-ohio-blast-furnace-maintenance
+- unit_id: FCX_MIAMI_AZ
+  process: primary_copper_smelter
+  calibrates: true
+  running: [{start: 2021-07-01, end: 2022-12-31}]
+  cut_out: "First half of 2021: major turnaround, completed in the second quarter"
+  source: https://www.sec.gov/Archives/edgar/data/831259/000083125921000029/fcx-20210630.htm
+- unit_id: SCC_ILO
+  process: primary_copper_smelter
+  calibrates: true
+  running: [{start: 2021-01-01, end: 2021-09-30}, {start: 2022-01-01, end: 2022-02-27}, {start: 2022-05-03, end: 2022-12-31}]
+  cut_out: "2021Q4: maintenance every second year. 2022-02-28 to 2022-05-02: Cuajone mine blocked, concentrate supply in doubt"
+  source: https://www.bloomberglinea.com/2022/05/04/southern-peru-tras-54-dias-de-paralizacion-mina-cuajone-reinicia-operaciones/
+- unit_id: AURUBIS_HAMBURG
+  process: primary_copper_smelter
+  calibrates: true
+  running: [{start: 2021-01-01, end: 2022-05-03}, {start: 2022-06-29, end: 2022-12-31}]
+  cut_out: "2022-05-04 to 2022-06-28: maintenance shutdown"
+  source: https://aurubis.com/en/media/press-releases/press-releases-2022/maintenance-shutdown-at-aurubis-plant-in-hamburg-completed-successfully
+- unit_id: GLEN_MOUNT_ISA
+  process: primary_copper_smelter
+  calibrates: true
+  running: [{start: 2021-01-01, end: 2022-04-30}, {start: 2022-07-01, end: 2022-12-31}]
+  cut_out: "May and June 2022: six-week rebrick"
+  source: https://www.glencore.com.au/operations-and-projects/qld-metals/media-and-insights/news/mount-isa-mines-copper-smelter-rebrick-completed
+- unit_id: CODELCO_CALETONES
+  process: primary_copper_smelter
+  calibrates: true
+  running: [{start: 2022-04-01, end: 2022-12-31}]
+  cut_out: "2022-02-26 plus 27 days: yearly maintenance. 2021 left out, no dated record found"
+  source: https://www.portalminero.com/mantencion-general-anual-en-el-teniente-culmino-cero-falta
+# The two units below are blind to optics. They are listed so that the optics gate is judged on the same years.
+- unit_id: FCX_ATLANTIC_HUELVA
+  process: primary_copper_smelter
+  calibrates: false
+  running: [{start: 2021-01-01, end: 2022-03-31}, {start: 2022-07-01, end: 2022-12-31}]
+  cut_out: "2022Q2: major turnaround"
+  source: https://www.sec.gov/Archives/edgar/data/831259/000083125922000009/fcx-20211231.htm
+- unit_id: FCX_GRESIK_PT_SMELTING
+  process: primary_copper_smelter
+  calibrates: false
+  running: [{start: 2021-01-01, end: 2022-12-31}]
+  cut_out: "No dated record found, so it does not calibrate anything"
+  source: null
+# SO2 has no clear passes, so its counterpart to a detection rate is the average reading on running and on stopped days.
+# A smelter has a vote only if the two differ by so2.min_contrast. Huelva does not (0.55 running, 0.50 stopped), so its
+# SO2 is logged and not used. That test was added after the averages were seen, and before any company report was compared.
+# Hayden stopped with the October 2019 strike and never reopened, so its running year is 2018.
+# https://en.wikipedia.org/wiki/Hayden_Smelter
+so2:
+- {site_id: FCX_ATLANTIC_HUELVA, state: running, days: [{start: 2021-01-01, end: 2022-03-31}, {start: 2022-07-01, end: 2022-12-31}]}
+- {site_id: FCX_ATLANTIC_HUELVA, state: stopped, days: [{start: 2022-04-01, end: 2022-06-30}]}   # stopped 78 of these 91 days, exact dates not published
+- {site_id: ASARCO_HAYDEN_AZ, state: running, days: [{start: 2018-01-01, end: 2018-12-31}]}
+- {site_id: ASARCO_HAYDEN_AZ, state: stopped, days: [{start: 2021-01-01, end: 2022-12-31}]}

@@ -1,12 +1,14 @@
 """Engine maths, checked against hand-computed values."""
 from datetime import date, datetime, timedelta, timezone
+from math import sqrt
 from pathlib import Path
 
 import numpy as np
 import pytest
 import yaml
+from pydantic import ValidationError
 
-from orbital_core.models import EquityPeriod, LowMidHighRange
+from orbital_core.models import EquityPeriod
 from pyrosmelt import engine as e
 
 PARAMS = e.EngineParams(**yaml.safe_load(Path("config/engine_params.yaml").read_text(encoding="utf-8")))
@@ -18,10 +20,14 @@ def at(*args):
     return datetime(*args, tzinfo=UTC)
 
 
+K = PARAMS.kalman
+BF, CU = "steel_blast_furnace", "primary_copper_smelter"
+
+
 def s2(when, tai=0.5, b12=0.6, score=1.0, clear=True, latency_h=6):
     return e.S2Pass(site_id="X", event_time_utc=when, knowledge_time_utc=when + timedelta(hours=latency_h),
                     source_attribution=SRC, item_id="i", ring_clear_ratio=1.0 if clear else 0.1, is_clear=clear,
-                    tai_max=tai if clear else None, b12_peak=b12 if clear else None, heat_score=score if clear else None)
+                    tai_max=tai if clear else None, b12_peak=b12 if clear else None, heat_score=score if clear else None, hot_pixel_count=int(clear and score >= 1.0))
 
 
 # ---- reflectance and heat --------------------------------------------------
@@ -90,17 +96,16 @@ def test_both_physical_gates_are_required(nhi, delta, expected):
 
 
 # ---- point-in-time ---------------------------------------------------------
-def test_americas_afternoon_pass_survives_midnight():
+def test_americas_afternoon_pass_survives_midnight_and_counts_once():
     late = s2(at(2026, 12, 12, 18, 30))  # known 00:30 UTC next day
-    assert e.latest_fresh([late], date(2026, 12, 12), 1) is None
-    assert e.latest_fresh([late], date(2026, 12, 13), 1) is late
-    assert e.latest_fresh([late], date(2026, 12, 14), 1) is None
+    assert [len(e.newly_known([late], date(2026, 12, d), 1)) for d in (11, 12, 13, 14)] == [0, 0, 1, 0]
 
 
-def test_latest_fresh_takes_newest_and_skips_invalid():
-    a, b = s2(at(2026, 1, 1, 10)), s2(at(2026, 1, 2, 10))
+def test_newly_known_is_sorted_and_skips_invalid_and_stale():
+    a, b = s2(at(2026, 1, 2, 8)), s2(at(2026, 1, 2, 10))
     bad = s2(at(2026, 1, 2, 11)).model_copy(update={"is_valid": False})
-    assert e.latest_fresh([a, b, bad], date(2026, 1, 2), 1) is b
+    stale = s2(at(2025, 12, 30, 10), latency_h=72)
+    assert e.newly_known([b, bad, stale, a], date(2026, 1, 2), 1) == [a, b]
 
 
 # ---- SO2 -------------------------------------------------------------------
@@ -153,59 +158,326 @@ def test_reference_delta_and_score():
     assert e.so2_firing_score(1.5, 3.0) == 0.5 and e.so2_firing_score(-1, 3.0) == 0.0
 
 
-# ---- state-space -----------------------------------------------------------
-PREV = LowMidHighRange(low=0.4, mid=0.6, high=0.8)
+# ---- Kalman filter ---------------------------------------------------------
+def reading(value, variance, sensor="S2_SWIR"):
+    return e.Measurement(sensor=sensor, value=value, variance=variance)
 
 
-@pytest.mark.parametrize(
-    "score,viirs,so2_score,expected,operator",
-    [
-        (0.5, True, 0.0, (0.45, 0.5, 0.55), "S2_SWIR"),
-        (0.0, False, None, (0.0, 0.0, 0.05), "S2_SWIR"),
-        (None, True, 0.0, (0.70, 0.85, 1.0), "VIIRS_NIGHT"),
-        (None, False, 0.0, (0.30, 0.45, 0.60), "SO2_DOWNWIND"),
-        (None, False, None, (0.34, 0.60, 0.84), "HOLD"),
-    ],
-)
-def test_sensor_priority(score, viirs, so2_score, expected, operator):
-    state, op = e.step_state(PREV, score, viirs, so2_score, PARAMS.state_space)
-    assert op == operator
-    assert (state.low, state.mid, state.high) == pytest.approx(expected)
+def test_one_reading_matches_the_textbook_update():
+    z, var = 0.6, 0.05
+    got = e.step_kalman(z, var, [reading(1.0, K.R_swir)], K)
+    predicted = 0.05 + 0.003
+    gain = predicted / (predicted + 0.08)
+    assert got.z_var_predicted == pytest.approx(predicted) and got.kalman_gain == pytest.approx(gain)
+    assert got.z_mean == pytest.approx(0.6 + gain * 0.4) and got.z_var == pytest.approx((1 - gain) * predicted)
 
 
-def test_cloud_gap_is_a_martingale():
-    """A cold furnace must still read cold after a month of cloud. Only the range may widen."""
-    state = LowMidHighRange(low=0.0, mid=0.02, high=0.07)
-    highs = []
+def test_two_sensors_combine_like_inverse_variances():
+    """Readings are fused by their noise. The old rule let the first sensor overwrite the others."""
+    s2_reading, so2_reading = reading(1.0, K.R_swir), reading(0.0, K.R_so2, "SO2_DOWNWIND")
+    got = e.step_kalman(0.5, 0.1, [s2_reading, so2_reading], K)
+    p = 0.1 + K.Q
+    weights = [1 / p, 1 / K.R_swir, 1 / K.R_so2]
+    assert got.z_mean == pytest.approx((0.5 * weights[0] + 1.0 * weights[1]) / sum(weights))
+    assert got.z_var == pytest.approx(1 / sum(weights)) and got.kalman_gain == pytest.approx(1 - got.z_var / p)
+    assert e.step_kalman(0.5, 0.1, [so2_reading, s2_reading], K) == got
+
+
+def test_noisier_sensors_move_the_estimate_less():
+    moves = [e.step_kalman(0.5, 0.1, [reading(1.0, r)], K).z_mean for r in (K.R_statutory, K.R_swir, K.R_viirs, K.R_so2)]
+    assert moves == sorted(moves, reverse=True) and moves[0] > 0.99
+
+
+def test_cloud_gap_keeps_the_mean_and_widens_the_variance():
+    """A cold furnace must still read cold after a month of cloud."""
+    z, var, seen = 0.02, 0.03, []
     for _ in range(30):
-        state, _op = e.step_state(state, None, False, None, PARAMS.state_space)
-        highs.append(state.high)
-        assert state.mid == 0.02
-    assert highs == sorted(highs) and highs[-1] == 1.0 and state.low == 0.0
+        step = e.step_kalman(z, var, [], K)
+        assert step.z_mean == 0.02 and step.kalman_gain == 0.0 and step.z_var == pytest.approx(var + K.Q)
+        z, var = step.z_mean, step.z_var
+        seen.append(e.posterior_band(z, var, K.band_k))
+    assert [b.high for b in seen] == sorted(b.high for b in seen) and all(b.low == 0.0 for b in seen)
+    for _ in range(200):
+        var = e.step_kalman(z, var, [], K).z_var
+    assert var == K.P_max
 
 
-def test_daily_series_and_quarterly_equity_switch():
+def test_band_comes_from_the_posterior_variance():
+    band = e.posterior_band(0.5, 0.01, K.band_k)
+    assert (band.low, band.mid, band.high) == pytest.approx((0.5 - 1.645 * sqrt(0.01), 0.5, 0.5 + 1.645 * sqrt(0.01)))
+    assert e.posterior_band(0.95, 0.04, K.band_k).high == 1.0
+
+
+# ---- detection rate ---------------------------------------------------------
+def look(hot, rate=PARAMS.detection[CU]):
+    return e.Measurement(sensor="S2_SWIR", value=float(hot), variance=K.R_swir, rate=rate, hit_or_miss=True)
+
+
+def follow(z, var, looks, days_between=5):
+    """The estimate after each of several passes, one every few days."""
+    path = []
+    for m in looks:
+        for _ in range(days_between - 1):
+            var = e.step_kalman(z, var, [], K).z_var
+        step = e.step_kalman(z, var, [m], K, days_between)
+        z, var = step.z_mean, step.z_var
+        path.append(z)
+    return path, var
+
+
+def test_observation_equation_by_hand():
+    rate = e.DetectionRate(p_det=0.8, p_false=0.05)  # slope 0.75
+    z, p = 0.6, 0.10 + K.Q
+    expected, chance = 0.05 + 0.75 * 0.6, 0.6 * 0.8 * 0.2 + 0.4 * 0.05 * 0.95
+    known = 0.75**2 * p  # p is below z (1 - z)
+    for hot in (True, False):
+        got = e.step_kalman(z, 0.10, [look(hot, rate)], K)
+        assert got.z_mean == pytest.approx(z + 0.75 * p / (known + chance) * (hot - expected))
+        assert chance > K.R_swir and got.kalman_gain == pytest.approx(known / (known + chance))
+        assert got.z_var == pytest.approx(p * (1 - known / (known + chance)))
+    so2_reading = e.Measurement(sensor="SO2_DOWNWIND", value=0.3, variance=K.R_so2, rate=rate)
+    gain = 0.75 * p / (known + K.R_so2)
+    assert e.step_kalman(z, 0.10, [so2_reading], K).z_mean == pytest.approx(z + gain * (0.3 - expected))
+
+
+def test_an_undecided_plant_gets_the_exact_bayes_answer():
+    rate = PARAMS.detection[CU]
+    hot, cold = (e.step_kalman(0.5, 0.25, [look(h)], K).z_mean for h in (True, False))
+    assert hot == pytest.approx(rate.p_det / (rate.p_det + rate.p_false), abs=0.001)
+    assert cold == pytest.approx((1 - rate.p_det) / (2 - rate.p_det - rate.p_false), abs=0.001)
+
+
+@pytest.mark.parametrize("process", [BF, CU])
+def test_one_cold_pass_is_weak_and_only_repeated_ones_mean_a_stop(process):
+    rate = PARAMS.detection[process]
+    _, var = follow(0.5, 0.25, [look(True, rate)] * 12)
+    path, stopped_var = follow(1.0, var, [look(False, rate)] * 5)
+    assert path[0] > 0.8 and path[1] < 0.5 and path[3] < 0.1 and path == sorted(path, reverse=True)
+    back, _ = follow(1.0, var, [look(False, rate), look(True, rate), look(True, rate)])
+    assert back[-1] > 0.95  # one miss between hits is forgotten
+    restart, _ = follow(0.0, stopped_var, [look(True, rate)])
+    assert restart[0] > 3 * (1.0 - path[0])  # a hit over a stopped plant says far more than a miss over a running one
+
+
+def test_the_more_often_a_running_plant_misses_the_less_one_miss_says():
+    drops = [1.0 - follow(1.0, 0.1, [look(False, e.DetectionRate(p_det=d, p_false=0.013))])[0][0] for d in (0.4, 0.6, 0.8, 0.95)]
+    assert drops == sorted(drops) and drops[0] < 0.05
+
+
+def test_range_is_never_narrower_than_with_a_direct_sensor():
+    """Holds for every state, uncertainty, gap and detection rate."""
+    for z in np.linspace(0, 1, 11):
+        for var in (0.001, 0.01, 0.05, 0.25):
+            for p_det in (0.3, 0.6, 0.9, 0.99):
+                for days in (1, 10, 100):
+                    direct = e.step_kalman(z, var, [reading(1.0, K.R_swir)], K).z_var
+                    got = e.step_kalman(z, var, [look(True, e.DetectionRate(p_det=p_det, p_false=0.013))], K, days)
+                    assert direct <= got.z_var + 1e-12 and got.z_var < got.z_var_predicted
+
+
+def test_a_plant_without_readings_keeps_the_full_range_and_a_sparse_quarter_goes_back_to_it():
+    start = date(2026, 7, 1)
+    blind = e.run_daily_series("X", start, start + timedelta(days=91), [], [], {}, None, PARAMS, SRC, CU)
+    assert all((d.utilization.low, d.utilization.mid, d.utilization.high) == (0.0, 0.5, 1.0) for d in blind)
+    sparse = e.run_daily_series("X", start, start + timedelta(days=91), [s2(at(2026, 7, 2, 10))], [], {}, None, PARAMS, SRC, CU)
+    widths = [d.utilization.high - d.utilization.low for d in sparse[2:]]
+    assert widths == sorted(widths) and sparse[1].utilization.low > 0.3 and sparse[-1].utilization.low < 0.2
+
+
+def test_detection_rates_must_make_sense():
+    with pytest.raises(ValidationError, match="p_false < p_det"):
+        e.DetectionRate(p_det=0.1, p_false=0.2)
+    assert set(PARAMS.detection) == {BF, CU, "so2"}
+
+
+def test_sensor_noise_must_stay_in_order():
+    with pytest.raises(ValidationError, match="R_statutory < R_swir"):
+        e.KalmanParams(**{**K.model_dump(), "R_viirs": 0.01})
+
+
+def test_night_fire_rate_counts_days_not_fires():
+    def fire(day, frp=5.0):
+        return e.ViirsNightDetection(site_id="X", event_time_utc=at(2022, 1, day, 9), knowledge_time_utc=at(2022, 1, day, 12),
+                                     source_attribution=SRC, frp_mw=frp, distance_km=0.3, satellite="N20")
+
+    periods = [(date(2022, 1, 1), date(2022, 1, 5)), (date(2022, 1, 11), date(2022, 1, 15))]
+    fires = [fire(2), fire(2), fire(3, frp=0.5), fire(8), fire(15)]  # twice in a night, too weak, outside the periods, last day
+    assert e.night_fire_rate(fires, periods, PARAMS.state_space) == pytest.approx(0.2)
+    assert e.night_fire_rate(fires, [], PARAMS.state_space) == 0.0
+
+
+def miami(nights, fires=(), passes=(), two_satellites=lambda day: True, site="FCX_MIAMI_AZ"):
+    """One reading a night from 2022-07-01 on. fires and passes list the nights on which something was seen."""
+    start = date(2022, 7, 1)
+    when = lambda n: at(2022, 7, 1, 9) + timedelta(days=n)
+    seen = [e.ViirsNightDetection(site_id=site, event_time_utc=when(n), knowledge_time_utc=when(n) + timedelta(hours=3),
+                                  source_attribution=SRC, frp_mw=5.0, distance_km=0.3, satellite="N20") for n in fires]
+    satellites = {start + timedelta(days=n): 2 if two_satellites(n) else 1 for n in range(nights)}
+    return e.run_daily_series(site, start, start + timedelta(days=nights - 1), list(passes), seen, {}, None, PARAMS, SRC, CU,
+                              satellites_by_night=satellites)
+
+
+LONGEST = PARAMS.night_fire_silence.longest_while_running["FCX_MIAMI_AZ"]
+
+
+def test_no_silence_that_clouds_caused_while_running_lowers_the_estimate():
+    daily = miami(10 + LONGEST, fires=range(10))
+    top = daily[9].z_mean
+    assert all(d.z_mean == top and d.sensors_used == () for d in daily[10:])
+
+
+def test_only_the_nights_beyond_the_longest_known_silence_pull_down_and_only_gently():
+    daily = miami(10 + LONGEST + 12, fires=range(10))
+    silent = [d for d in daily if d.sensors_used]
+    assert [d.sensors_used for d in silent[10:]] == [("VIIRS_SILENCE",)] * 12
+    before, first = daily[9 + LONGEST], daily[10 + LONGEST]
+    noise = K.R_viirs * (LONGEST + 1)
+    gain = first.z_var_predicted / (first.z_var_predicted + noise)
+    assert first.z_mean == pytest.approx(before.z_mean * (1 - gain)) and first.kalman_gain == pytest.approx(gain) and gain < 0.04
+    assert noise > K.R_so2  # the weakest reading of all
+    assert 0.6 < daily[-1].z_mean < 0.8  # 27 silent nights: doubt, not a verdict
+
+
+def test_one_fire_starts_the_count_again():
+    daily = miami(40, fires=[0, 1, 2, 18])
+    assert not any("VIIRS_SILENCE" in d.sensors_used for d in daily[:18 + LONGEST + 1])
+    assert daily[18 + LONGEST + 1].sensors_used == ("VIIRS_SILENCE",)
+
+
+def test_nights_without_satellite_data_are_not_silence():
+    assert not any(d.sensors_used for d in miami(60, two_satellites=lambda n: False))
+    assert not any(d.sensors_used for d in e.run_daily_series("FCX_MIAMI_AZ", date(2022, 7, 1), date(2022, 9, 1), [], [], {}, None, PARAMS, SRC, CU))
+    gap = miami(LONGEST + 6, two_satellites=lambda n: n not in (3, 4, LONGEST + 3))  # two gaps delay it, the third pauses it
+    assert [i for i, d in enumerate(gap) if d.sensors_used] == [LONGEST + 2, LONGEST + 4, LONGEST + 5]
+
+
+def test_silence_is_read_only_where_it_was_measured():
+    for plant in ("ASARCO_HAYDEN_AZ", "FCX_GRESIK_PT_SMELTING", "SCC_ILO"):
+        assert not any(d.sensors_used for d in miami(90, site=plant))
+
+
+def test_silence_adds_to_a_cold_pass_and_never_weakens_it():
+    cold = s2(at(2022, 7, 1, 10) + timedelta(days=10 + LONGEST + 5), score=0.0)
+    with_silence = miami(10 + LONGEST + 6, fires=range(10), passes=[cold])
+    without = miami(10 + LONGEST + 6, fires=range(10), passes=[cold], site="OTHER")
+    assert with_silence[-1].sensors_used == ("S2_SWIR", "VIIRS_SILENCE")
+    assert with_silence[-1].z_mean < without[-1].z_mean - 0.05 < 0.6
+    # Silence is not a look: on the same day, the cold pass still gets the drift of all days since the last look.
+    cold_reading = e.Measurement(sensor="S2_SWIR", value=0.0, variance=K.R_swir, rate=PARAMS.detection[CU], hit_or_miss=True)
+    quiet = e.Measurement(sensor="VIIRS_SILENCE", value=0.0, variance=2.56, is_look=False)
+    step = lambda *readings: e.step_kalman(0.999, 0.08, readings, K, days_unseen=16).z_mean
+    assert step(quiet, cold_reading) < step(cold_reading)
+    assert step(quiet.model_copy(update={"is_look": True}), cold_reading) > step(cold_reading)  # what would go wrong otherwise
+
+
+def test_a_site_that_never_looks_hot_is_not_read_optically():
+    p = PARAMS.state_space
+    hot, cold, cloudy = s2(at(2026, 1, 1, 10)), s2(at(2026, 1, 2, 10), score=0.0), s2(at(2026, 1, 3, 10), clear=False)
+    assert e.optical_hit_rate([hot, cold, cloudy]) == 0.5 and e.optics_usable([hot, cold], p)
+    assert not e.optics_usable([cold] * 5, p) and not e.optics_usable([cloudy], p)
+
+
+def anchor(when, known=None, reading=0.0):
+    return e.StatutoryAnchor(site_id="X", event_id="N1", reading=reading, event_time_utc=when,
+                             knowledge_time_utc=known or when, source_attribution="WARN_ACT N1")
+
+
+def test_statutory_notice_pins_one_day_only():
+    start = date(2025, 7, 13)
+    daily = e.run_daily_series("X", start, start + timedelta(days=4), [], [], {}, None, PARAMS, SRC, BF, [anchor(at(2025, 7, 15))])
+    assert [d.statutory_anchor_flag for d in daily] == [False, False, True, False, False]
+    assert [d.sensors_used for d in daily] == [(), (), ("STATUTORY",), (), ()]
+    assert daily[1].z_mean == 0.5 and daily[2].z_mean < 0.001 and daily[2].kalman_gain > 0.999
+    assert daily[2].z_var < K.R_statutory < daily[3].z_var < daily[4].z_var
+    assert daily[2].source_attribution.endswith("WARN_ACT N1") and daily[4].source_attribution == SRC
+    assert all(d.pit_safe for d in daily)
+    late = anchor(at(2025, 7, 15), known=at(2025, 9, 1))
+    after = e.run_daily_series("X", start, start + timedelta(days=4), [], [], {}, None, PARAMS, SRC, BF, [late])
+    assert [d.pit_safe for d in after] == [True, True, False, False, False]
+
+
+SCHEDULE = [
+    EquityPeriod(effective_from=date(2000, 1, 1), effective_to=date(2024, 6, 29), equity_share=0.1926),
+    EquityPeriod(effective_from=date(2024, 6, 30), equity_share=0.3218),
+]
+
+
+def six_days():
+    """S2 on day 1, cloud on day 2, a VIIRS fire on day 4 seen by two satellites, late SO2 on day 6."""
     start, end = date(2024, 6, 27), date(2024, 7, 2)
     passes = [s2(at(2024, 6, 27, 10)), s2(at(2024, 6, 28, 10), clear=False)]
     fire = e.ViirsNightDetection(site_id="X", event_time_utc=at(2024, 6, 30, 1), knowledge_time_utc=at(2024, 6, 30, 4),
                                  source_attribution=SRC, frp_mw=2.0, distance_km=0.2, satellite="N20")
-    weak = fire.model_copy(update={"frp_mw": 0.5, "event_time_utc": at(2024, 7, 2, 1)})
+    weak = fire.model_copy(update={"frp_mw": 0.5, "event_time_utc": at(2024, 7, 1, 1), "knowledge_time_utc": at(2024, 7, 1, 4)})
+    twin = fire.model_copy(update={"satellite": "N21"})
     signals = {date(2024, 7, 2): e.So2WeekSignal(downwind_hours=5, background_hours=5, delta=2.0, pit_safe=False)}
-    daily = e.run_daily_series("X", start, end, passes, [fire, weak], signals, 4.0, PARAMS, SRC)
-    assert [d.operator for d in daily] == ["S2_SWIR", "S2_SWIR", "HOLD", "VIIRS_NIGHT", "VIIRS_NIGHT", "SO2_DOWNWIND"]
+    return e.run_daily_series("X", start, end, passes, [fire, twin, weak], signals, 4.0, PARAMS, SRC, CU), signals
+
+
+def test_daily_series_uses_each_reading_once():
+    daily, signals = six_days()
+    assert [d.sensors_used for d in daily] == [("S2_SWIR",), (), (), ("VIIRS_NIGHT",), (), ("SO2_DOWNWIND",)]
     assert [d.pit_safe for d in daily] == [True] * 5 + [False]
-    schedule = [
-        EquityPeriod(effective_from=date(2000, 1, 1), effective_to=date(2024, 6, 29), equity_share=0.1926),
-        EquityPeriod(effective_from=date(2024, 6, 30), equity_share=0.3218),
-    ]
-    q2, q3 = e.aggregate_quarterly(daily, schedule)
-    assert (q2.quarter, q2.days, q3.quarter, q3.days) == ("2024Q2", 4, "2024Q3", 2)
-    mids = [d.utilization.mid for d in daily]
-    assert q2.equity_weighted_utilization.mid == pytest.approx((sum(mids[:3]) * 0.1926 + mids[3] * 0.3218) / 4)
-    assert q3.equity_weighted_utilization.mid == pytest.approx(q3.utilization.mid * 0.3218)
-    assert q2.pit_safe and not q3.pit_safe
+    noise = {"VIIRS_NIGHT": K.R_viirs, "SO2_DOWNWIND": K.R_so2}
+    slope = {"VIIRS_NIGHT": 1.0, "SO2_DOWNWIND": 0.604 - 0.009}
+    before = K.P_initial
+    assert daily[0].z_mean == e.step_kalman(K.z_initial, K.P_initial, [look(True)], K).z_mean
+    for d in daily:
+        assert d.z_var_predicted == pytest.approx(min(K.P_max, before + K.Q)) and d.utilization.mid == d.z_mean
+        if d.sensors_used:
+            assert d.z_var < d.z_var_predicted
+            for sensor in set(d.sensors_used) & set(noise):
+                known = slope[sensor] ** 2 * d.z_var_predicted
+                assert d.kalman_gain == pytest.approx(known / (known + noise[sensor]))
+        else:
+            assert d.kalman_gain == 0.0 and d.z_var == d.z_var_predicted > before
+        before = d.z_var
     # Without a usable reference, SO2 is ignored rather than guessed.
-    assert e.run_daily_series("X", end, end, [], [], signals, None, PARAMS, SRC)[0].operator == "HOLD"
+    end = date(2024, 7, 2)
+    assert e.run_daily_series("X", end, end, [], [], signals, None, PARAMS, SRC, CU)[0].sensors_used == ()
+
+
+# ---- quarterly equity tonnes -----------------------------------------------
+def test_quarterly_tonnes_follow_the_equity_switch():
+    daily, _ = six_days()
+    q2, q3 = e.aggregate_quarterly(daily, SCHEDULE, 365_250.0, 365.25, "FCX")
+    assert (q2.quarter, q2.days, q3.quarter, q3.days) == ("2024Q2", 4, "2024Q3", 2)
+    mids = [d.z_mean for d in daily]
+    # 365,250 t a year is 1,000 t a day; the share changes on the fourth day.
+    expected = 1000 * (sum(mids[:3]) * 0.1926 + mids[3] * 0.3218)
+    assert q2.equity_production_tonnes.mid == pytest.approx(expected)
+    assert q2.equity_weighted_utilization.mid == pytest.approx(expected / 4000)
+    assert q2.equity_capacity_tonnes == pytest.approx(1000 * (3 * 0.1926 + 0.3218))
+    lows = [d.utilization.low for d in daily]
+    assert q3.equity_production_tonnes.low == pytest.approx(1000 * 0.3218 * sum(lows[4:]))
+    assert q3.utilization.mid == pytest.approx(sum(mids[4:]) / 2) and q3.nameplate_capacity_tpy == 365_250.0
+    assert q2.sensor_days == {"S2_SWIR": 1, "VIIRS_NIGHT": 1} and q2.observed_day_share == 0.5
+    assert q2.pit_safe and not q3.pit_safe and q2.issuer_ticker == "FCX"
+
+
+def test_issuer_rollup_adds_units_and_ignores_unlisted_owners():
+    daily, _ = six_days()
+    big, small, private = (e.aggregate_quarterly(daily, SCHEDULE, k, 365.25, t)[0]
+                           for k, t in ((300_000.0, "FCX"), (100_000.0, "FCX"), (900_000.0, None)))
+    blind = small.model_copy(update={"observed_day_share": 0.0, "pit_safe": False, "source_attribution": "other"})
+    (issuer,) = e.rollup_issuers([("copper_anode", big), ("copper_anode", blind), ("copper_anode", private)])
+    assert (issuer.issuer_ticker, issuer.quarter, issuer.units) == ("FCX", "2024Q2", ["X", "X"])
+    for side in ("low", "mid", "high"):
+        both = getattr(big.equity_production_tonnes, side) + getattr(small.equity_production_tonnes, side)
+        assert getattr(issuer.equity_production_tonnes, side) == pytest.approx(both)
+        assert getattr(issuer.equity_weighted_utilization, side) == pytest.approx(both / issuer.equity_capacity_tonnes)
+    assert issuer.nameplate_capacity_tpy == 400_000.0
+    assert issuer.observed_day_share == pytest.approx(0.5 * 0.75) and not issuer.pit_safe
+    assert issuer.source_attribution == f"other; {SRC}"
+
+
+def test_issuer_rollup_refuses_to_mix_products_or_periods():
+    daily, _ = six_days()
+    q = e.aggregate_quarterly(daily, SCHEDULE, 1000.0, 365.25, "FCX")[0]
+    with pytest.raises(ValueError, match="differ"):
+        e.rollup_issuers([("copper_anode", q), ("hot_metal", q)])
+    with pytest.raises(ValueError, match="differ"):
+        e.rollup_issuers([("copper_anode", q), ("copper_anode", q.model_copy(update={"days": 3}))])
 
 
 # ---- unit separation --------------------------------------------------------
@@ -246,6 +518,20 @@ def test_atlas_registry_obeys_the_spec():
                                              "Indonesia", "Australia", "Africa"}
 
 
+def test_every_plant_has_capacity_and_issuer_units_add_up():
+    atlas = yaml.safe_load(Path("config/a1_global_atlas.yaml").read_text(encoding="utf-8"))
+    capacity = {p["plant_id"]: p["nameplate_capacity_tpy"] for p in atlas["plants"]}
+    assert all(k > 0 for k in capacity.values())
+    assert all("issuer_ticker" in p and p["capacity_basis"] and p["capacity_source"] for p in atlas["plants"])
+    units = atlas["issuer_units"]
+    assert {u["issuer_ticker"] for u in units} == {"CLF", "FCX", "SCCO"}
+    for plant in {u["plant_id"] for u in units}:
+        assert sum(u["nameplate_capacity_tpy"] for u in units if u["plant_id"] == plant) == capacity[plant]
+    gresik = [EquityPeriod(**p) for u in units if u["unit_id"] == "FCX_GRESIK_PT_SMELTING" for p in u["equity"]]
+    assert e.resolve_equity_share(gresik, date(2024, 6, 29)) == 0.1926
+    assert e.resolve_equity_share(gresik, date(2024, 6, 30)) == 0.3218
+
+
 def test_benchmark_sites_are_complete():
     sites = yaml.safe_load(Path("config/a1_ground_truth_events.yaml").read_text(encoding="utf-8"))["sites"]
     assert len(sites) == 8
@@ -253,6 +539,8 @@ def test_benchmark_sites_are_complete():
         assert s["window"]["start"] < s["window"]["end"]
         schedule = [EquityPeriod(**period) for period in s["equity"]]
         assert e.resolve_equity_share(schedule, s["window"]["start"]) > 0
+        assert s["nameplate_capacity_tpy"] > 0 and s["issuer_ticker"] and s["process"] in PARAMS.detection
+        assert all(r["start"] < r["end"] for r in s["running_reference"])
 
 
 def test_coverage_config_has_no_source_pkgs():

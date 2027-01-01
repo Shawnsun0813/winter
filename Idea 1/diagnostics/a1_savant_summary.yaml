@@ -1,0 +1,32 @@
+against_rest_of_world:
+  months: 16
+  correlation: 0.07868496481713168
+  mean_difference: -0.027400153542885004
+against_global:
+  months: 25
+  correlation: 0.5751912939804438
+  mean_difference: 0.011671529975622512
+named_plant_months: 20
+with_a_verdict: 12
+agreeing: 8
+smelters_in_our_index:
+- AURUBIS_HAMBURG
+- BOLIDEN_RONNSKAR
+- CODELCO_CALETONES
+- CODELCO_CHUQUICAMATA
+- FCX_MIAMI_AZ
+- FQM_KANSANSHI
+- GLEN_ALTONORTE
+- GLEN_HORNE
+- GLEN_MOUNT_ISA
+- JX_SAGANOSEKI
+- KGHM_GLOGOW
+- SCC_ILO
+smelters_left_out:
+  ASARCO_HAYDEN_AZ: 0.0
+  RIO_GARFIELD: 0.23369565217391305
+  FCX_ATLANTIC_HUELVA: 0.0
+  MMC_NAOSHIMA: 0.0125
+  LS_ONSAN: 0.21
+  BIRLA_DAHEJ: 0.10884353741496598
+  FCX_GRESIK_PT_SMELTING: 0.0
